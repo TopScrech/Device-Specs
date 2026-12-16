@@ -60,6 +60,8 @@ final class AuthVM {
             Task { @MainActor in
                 if success {
                     self.isAuthenticated = true
+                } else if let error = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(error.code) {
+                    return
                 } else {
                     self.errorMessage = error.map { "\($0)" } ?? "Unknown error"
                     self.alertError = true

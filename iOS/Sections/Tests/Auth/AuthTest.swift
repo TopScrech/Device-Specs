@@ -30,6 +30,24 @@ struct AuthTest: View {
     }
 }
 
+struct BiometryInfo: View {
+    @State private var vm = AuthVM()
+    
+    var body: some View {
+        LabeledContent("Biometric authentication") {
+            HStack {
+                if !vm.icon.isEmpty {
+                    Image(systemName: vm.icon)
+                        .title3()
+                }
+                
+                Text(vm.type)
+            }
+            .secondary()
+        }
+    }
+}
+
 #Preview {
     List {
         AuthTest()

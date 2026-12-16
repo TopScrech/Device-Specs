@@ -4,7 +4,7 @@ import Device
 @Observable
 final class BatteryVM {
     private let device = Device.current
-
+    
     private var liveBatteryState = ""
     private var liveBatteryLevel: String = ""
     private var liveBatteryLevelNumber: Int? = nil
@@ -12,15 +12,15 @@ final class BatteryVM {
     var batteryLevel: String {
         ValueStore.debugValue(liveBatteryLevel, override: "100%")
     }
-
+    
     var batteryState: String {
         ValueStore.debugValue(liveBatteryState, override: "Charged")
     }
-
+    
     var batteryLevelNumber: Int? {
         ValueStore.debugValue(liveBatteryLevelNumber, override: 100)
     }
-
+    
     private(set) var lowPowerMode = false
     
     @ObservationIgnored private var batteryNotificationTasks: [Task<Void, Never>] = []
@@ -66,7 +66,7 @@ final class BatteryVM {
     
     var icon: String {
         let battery = ValueStore.debugValue(liveBatteryLevelNumber ?? 0, override: 100)
-
+        
         switch battery {
         case 0...24:
             return "battery.0percent"
@@ -136,20 +136,11 @@ final class BatteryVM {
             lowPowerMode = ProcessInfo.processInfo.isLowPowerModeEnabled
             
             switch device.batteryState {
-            case .unknown:
-                liveBatteryState = "Unknown"
-                
-            case .unplugged:
-                liveBatteryState = "Unplugged"
-                
-            case .charging:
-                liveBatteryState = "Charging"
-                
-            case .full:
-                liveBatteryState = "Full"
-                
-            default:
-                liveBatteryState = "Unknown"
+            case .unknown:   liveBatteryState = "Unknown"
+            case .unplugged: liveBatteryState = "Unplugged"
+            case .charging:  liveBatteryState = "Charging"
+            case .full:      liveBatteryState = "Full"
+            default:         liveBatteryState = "Unknown"
             }
         }
     }

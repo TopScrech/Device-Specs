@@ -37,7 +37,7 @@ struct DeviceSpecs: View {
             Section("Capabilities") {
                 LabeledContent("Bluetooth", value: DeviceVM.bluetoothVersion)
 #if os(iOS) || os(visionOS)
-                AuthTest()
+                BiometryInfo()
 #endif
                 
 #if os(iOS)

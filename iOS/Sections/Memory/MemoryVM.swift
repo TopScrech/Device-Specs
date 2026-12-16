@@ -177,7 +177,10 @@ final class MemoryVM {
     
     private func format(_ total: Int, _ value: Int) -> String {
         let percentage = Double(value) / Double(total) * 100
-        let percentageString = String(format: " (%.1f%%)", percentage)
+        let rounded = (percentage * 10).rounded() / 10
+        let percentageString = rounded == rounded.rounded()
+            ? String(format: " (%.0f%%)", rounded)
+            : String(format: " (%.1f%%)", rounded)
         
         return formatBytes(value) + percentageString
     }
