@@ -15,7 +15,7 @@ enum HomeAction {
     }
 #endif
     
-    private static var openAssistantType: String {
+    static var openAssistantType: String {
         "\(Bundle.main.bundleIdentifier ?? "dev.topscrech.Device-Specs").openAssistant"
     }
 }

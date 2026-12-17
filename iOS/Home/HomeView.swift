@@ -149,8 +149,23 @@ struct HomeView: View {
                 memory.getDiskInfo()
             }
         }
+        .onChange(of: store.isAIAgentRegionAllowed, initial: true) { _, isAllowed in
+            // The assistant quick action is registered dynamically so it can be hidden where the agent is unavailable
+            UIApplication.shared.shortcutItems = isAllowed ? [
+                UIApplicationShortcutItem(
+                    type: HomeAction.openAssistantType,
+                    localizedTitle: String(localized: "Assistant"),
+                    localizedSubtitle: nil,
+                    icon: UIApplicationShortcutIcon(systemImageName: "siri")
+                )
+            ] : []
+            
+            if !isAllowed {
+                sheetChat = false
+            }
+        }
         .onChange(of: assistantRequest) { oldValue, newValue in
-            guard newValue > oldValue else {
+            guard newValue > oldValue, store.isAIAgentRegionAllowed else {
                 return
             }
             
@@ -187,12 +202,14 @@ struct HomeView: View {
                     ToolbarSpacer(placement: .topBarTrailing)
                 }
                 
-                ToolbarItem(placement: .topBarTrailing) {
-                    SFButton("siri") {
-                        sheetChat = true
+                if store.isAIAgentRegionAllowed {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        SFButton("siri") {
+                            sheetChat = true
+                        }
+                        .symbolRenderingMode(.multicolor)
+                        .keyboardShortcut("a")
                     }
-                    .symbolRenderingMode(.multicolor)
-                    .keyboardShortcut("a")
                 }
             }
         }

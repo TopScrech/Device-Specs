@@ -19,7 +19,7 @@ struct HingeSpecsView: View {
                 }
             } else {
                 Text(hasReceivedContext ? "Hinge unavailable" : "Waiting for hinge data")
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
         }
         .onHingeChange { _, newContext in

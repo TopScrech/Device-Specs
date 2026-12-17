@@ -26,6 +26,10 @@ struct AppContainer: View {
             
             switch action {
             case .openAssistant:
+                guard store.isAIAgentRegionAllowed else {
+                    return
+                }
+                
                 assistantRequest += 1
             }
         }
