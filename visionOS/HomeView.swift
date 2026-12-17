@@ -2,6 +2,8 @@ import AutoUpdate
 import ScrechKit
 
 struct HomeView: View {
+    @ObservedObject private var store = ValueStore.shared
+    
     @State private var battery = BatteryVM()
     @State private var processor = ProcessorVM()
     @State private var system = SystemVM()
@@ -82,12 +84,14 @@ struct HomeView: View {
             }
         }
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                SFButton("siri") {
-                    sheetChat = true
+            if store.isAIAgentRegionAllowed {
+                ToolbarItem(placement: .topBarTrailing) {
+                    SFButton("siri") {
+                        sheetChat = true
+                    }
+                    .symbolRenderingMode(.multicolor)
+                    .keyboardShortcut("a")
                 }
-                .symbolRenderingMode(.multicolor)
-                .keyboardShortcut("a")
             }
         }
     }

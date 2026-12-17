@@ -8,16 +8,5 @@
 	<array>
 		<string>_specs._tcp</string>
 	</array>
-	<key>UIApplicationShortcutItems</key>
-	<array>
-		<dict>
-			<key>UIApplicationShortcutItemIconSymbolName</key>
-			<string>siri</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Assistant</string>
-			<key>UIApplicationShortcutItemType</key>
-			<string>$(PRODUCT_BUNDLE_IDENTIFIER).openAssistant</string>
-		</dict>
-	</array>
 </dict>
 </plist>

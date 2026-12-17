@@ -21,7 +21,7 @@ struct UWBTestView: View {
             
             if !vm.status.isEmpty {
                 Text(vm.status)
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
             
             HStack {

@@ -18,6 +18,9 @@ struct DeviceSpecsApp: App {
     var body: some Scene {
         WindowGroup {
             AppContainer()
+                .task {
+                    await store.observeStorefront()
+                }
         }
         .environment(nav)
         .environmentObject(store)
