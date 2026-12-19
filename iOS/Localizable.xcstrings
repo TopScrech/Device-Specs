@@ -9512,6 +9512,7 @@
       "shouldTranslate" : false
     },
     "Dismiss" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -20252,6 +20253,7 @@
       }
     },
     "Open in full screen to view all specs" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
