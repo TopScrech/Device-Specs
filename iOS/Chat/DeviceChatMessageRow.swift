@@ -13,7 +13,9 @@ struct DeviceChatMessageRow: View {
                             .secondary()
                     }
 
-                    Text(message.renderedText)
+                    if !message.text.isEmpty {
+                        Text(message.renderedText)
+                    }
                 }
                 .padding()
                 .background(.gray.opacity(0.15), in: .rect(cornerRadius: 20))

@@ -31,6 +31,10 @@ struct ChatView: View {
         .toolbarTitleDisplayMode(.inline)
         .animation(.default, value: vm.messages.count)
         .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.immediately)
+        .onTapGesture {
+            focus = false
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .ornamentDismissButton()
         .onAppear {

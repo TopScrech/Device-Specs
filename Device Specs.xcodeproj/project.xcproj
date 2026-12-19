@@ -111,6 +111,7 @@
         }, {
           "target": "watchOS",
           "exclusions": [
+            "Chat/ChatHistory.swift",
             "Chat/ChatVM.swift",
             "Chat/ChatView.swift",
             "Chat/DeviceChatMessage.swift",
@@ -263,6 +264,7 @@
           "target": "tvOS",
           "exclusions": [
             "AppIcon.icon",
+            "Chat/ChatHistory.swift",
             "Chat/ChatVM.swift",
             "Chat/ChatView.swift",
             "Chat/DeviceChatMessage.swift",
@@ -367,6 +369,7 @@
           "target": "iMessage",
           "exclusions": [
             "AppIcon.icon",
+            "Chat/ChatHistory.swift",
             "Chat/ChatVM.swift",
             "Chat/ChatView.swift",
             "Chat/DeviceChatMessage.swift",

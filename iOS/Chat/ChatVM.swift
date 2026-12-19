@@ -62,8 +62,23 @@ final class ChatVM {
             GetCameraInfo()
         ]
 #endif
-        modelProvider = Self.preferredModelProvider()
-        session = Self.makeSession(for: modelProvider, tools: tools, instructions: instructions)
+        let history: ChatHistory?
+        
+        do {
+            history = try ChatHistory.load()
+        } catch {
+            Logger().error("Failed to load chat history: \(error.localizedDescription)")
+            history = nil
+        }
+        
+        if let history {
+            messages = history.messages
+            modelProvider = history.usesPrivateCloudCompute ? Self.preferredModelProvider() : .local
+            session = Self.makeSession(for: modelProvider, tools: tools, transcript: history.transcript)
+        } else {
+            modelProvider = Self.preferredModelProvider()
+            session = Self.makeSession(for: modelProvider, tools: tools, instructions: instructions)
+        }
     }
     
     func printContextSize() async {
@@ -76,6 +91,10 @@ final class ChatVM {
             logger.error("\(error.localizedDescription)")
             contextWindow = Double(localModel.contextSize)
         }
+        
+        if !messages.isEmpty {
+            await updateTranscriptTokenUsage()
+        }
     }
     
     func startNewChat() {
@@ -86,6 +105,12 @@ final class ChatVM {
         transcriptTokens = 0
         modelProvider = Self.preferredModelProvider()
         session = Self.makeSession(for: modelProvider, tools: tools, instructions: instructions)
+        
+        do {
+            try ChatHistory.delete()
+        } catch {
+            logger.error("Failed to delete chat history: \(error.localizedDescription)")
+        }
     }
     
     func sendPrompt() async {
@@ -134,6 +159,21 @@ final class ChatVM {
         }
         
         isResponding = false
+        saveHistory()
+    }
+    
+    private func saveHistory() {
+        let history = ChatHistory(
+            messages: messages,
+            transcript: session.transcript,
+            usesPrivateCloudCompute: modelProvider == .privateCloudCompute
+        )
+        
+        do {
+            try history.save()
+        } catch {
+            logger.error("Failed to save chat history: \(error.localizedDescription)")
+        }
     }
     
     private func updateTranscriptTokenUsage() async {
@@ -184,6 +224,7 @@ final class ChatVM {
         
         logger.error("\(error.localizedDescription)")
         isResponding = false
+        saveHistory()
     }
     
     private var localUnavailableReason: String? {
@@ -264,6 +305,32 @@ final class ChatVM {
         
         logger?.info("Using Foundation Models")
         return .local
+    }
+    
+    private static func makeSession(for modelProvider: ModelProvider, tools: [any Tool], transcript: Transcript) -> LanguageModelSession {
+        switch modelProvider {
+        case .local:
+            LanguageModelSession(
+                model: SystemLanguageModel.default,
+                tools: tools,
+                transcript: transcript
+            )
+            
+        case .privateCloudCompute:
+            if #available(anyAppleOS 27, *) {
+                LanguageModelSession(
+                    model: PrivateCloudComputeLanguageModel(),
+                    tools: tools,
+                    transcript: transcript
+                )
+            } else {
+                LanguageModelSession(
+                    model: SystemLanguageModel.default,
+                    tools: tools,
+                    transcript: transcript
+                )
+            }
+        }
     }
     
     private static func makeSession(for modelProvider: ModelProvider, tools: [any Tool], instructions: Instructions) -> LanguageModelSession {
