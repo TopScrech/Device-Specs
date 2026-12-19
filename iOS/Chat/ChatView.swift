@@ -33,6 +33,9 @@ struct ChatView: View {
         .scrollIndicators(.hidden)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .ornamentDismissButton()
+        .onAppear {
+            focus = true
+        }
         .task {
             await vm.printContextSize()
         }
