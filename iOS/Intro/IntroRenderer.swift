@@ -8,6 +8,7 @@ struct IntroRenderer {
     let home: IntroHomeSnapshot?
     let stage: CGRect
     let callouts: [IntroCallout]
+    let chipName: String?
     let batteryLevel: Double
     let batteryTint: Color
     
@@ -23,6 +24,7 @@ struct IntroRenderer {
             screenCorner: IntroProjection.screenCorner(in: size, zoom: pose.zoom, displayRadius: home?.displayRadius ?? 0),
             batteryCharge: batteryLevel * batteryFill,
             batteryTint: batteryTint,
+            chipName: chipName,
             glow: glow
         )
         

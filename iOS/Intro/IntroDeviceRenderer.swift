@@ -7,6 +7,7 @@ struct IntroDeviceRenderer {
     let screenCorner: CGFloat
     let batteryCharge: Double
     let batteryTint: Color
+    let chipName: String?
     let glow: (IntroStep) -> Double
     
     // MARK: - Layers
@@ -35,7 +36,7 @@ struct IntroDeviceRenderer {
             if projection.showsTop(layer: 2) {
                 drawHousing(&layer)
                 line(&layer, IntroBlueprint.backGlass, layer: 2, opacity: 0.25)
-                line(&layer, IntroBlueprint.magSafe, layer: 2, opacity: 0.35, dash: [2, 4])
+                drawMagSafe(&layer)
                 drawCameras(&layer)
             } else {
                 drawCameras(&layer)
@@ -53,16 +54,31 @@ struct IntroDeviceRenderer {
         context.drawLayer { layer in
             layer.opacity = opacity
             
-            for button in IntroButtonSide.allCases.filter(isIncluded).flatMap(IntroBlueprint.buttons) {
-                solid(
-                    &layer,
-                    button,
-                    layer: 2,
-                    from: IntroBlueprint.buttonElevation.lowerBound,
-                    to: IntroBlueprint.buttonElevation.upperBound,
-                    lineWidth: 0.8
-                )
+            for side in IntroButtonSide.allCases.filter(isIncluded) {
+                for button in IntroBlueprint.buttons(on: side) {
+                    drawButton(&layer, button, on: side)
+                }
             }
+        }
+    }
+    
+    private func drawButton(_ context: inout GraphicsContext, _ button: IntroButton, on side: IntroButtonSide) {
+        let base = projection.transform(side: side)
+        let cap = projection.transform(side: side, height: button.height)
+        let facesUser = projection.shows(side)
+        
+        block(
+            &context,
+            button.shape,
+            near: facesUser ? cap : base,
+            far: facesUser ? base : cap,
+            lineOpacity: 0.85,
+            lineWidth: 0.6,
+            faceShades: (0.32, 0.2)
+        )
+        
+        if facesUser, let inset = button.inset {
+            context.stroke(inset.applying(cap), with: .color(.white.opacity(0.45)), lineWidth: 0.5)
         }
     }
     
@@ -219,11 +235,7 @@ struct IntroDeviceRenderer {
         cavity.fill(base, with: .color(Color(white: 0.09)))
         line(&cavity, IntroBlueprint.cavity, layer: 2, elevation: floor, opacity: 0.35)
         
-        // Charging coil
-        for scale in [1, 0.9, 0.8, 0.7] {
-            let coil = IntroBlueprint.circle(IntroBlueprint.magSafeCenter, IntroBlueprint.magSafeRadius * scale)
-            line(&cavity, coil, layer: 2, elevation: floor, opacity: 0.4)
-        }
+        drawMagnets(&cavity, floor: floor)
         
         for center in IntroBlueprint.lensCenters {
             line(&cavity, IntroBlueprint.circle(center, IntroBlueprint.lensRadius), layer: 2, elevation: floor, opacity: 0.5)
@@ -231,6 +243,30 @@ struct IntroDeviceRenderer {
         }
         
         context.stroke(rim, with: .color(.white.opacity(0.6)), lineWidth: 0.8)
+    }
+    
+    /// Ring and bar printed on the back glass
+    private func drawMagSafe(_ context: inout GraphicsContext) {
+        let transform = projection.transform(layer: 2)
+        
+        for shape in [IntroMagSafe.ring, IntroMagSafe.bar] {
+            context.fill(shape.applying(transform), with: .color(Color(white: 0.72)))
+        }
+    }
+    
+    /// Magnets in a shallow tray on the inside of the back housing
+    private func drawMagnets(_ context: inout GraphicsContext, floor: CGFloat) {
+        let transform = projection.transform(layer: 2, elevation: floor)
+        
+        context.fill(IntroMagSafe.tray.applying(transform), with: .color(Color(white: 0.16)))
+        context.fill(IntroMagSafe.trayHole.applying(transform), with: .color(Color(white: 0.09)))
+        line(&context, IntroMagSafe.tray, layer: 2, elevation: floor, opacity: 0.45)
+        line(&context, IntroMagSafe.trayHole, layer: 2, elevation: floor, opacity: 0.45)
+        
+        // Lower than the gaps are wide, so the sides never reach the next magnet
+        for magnet in IntroMagSafe.magnets {
+            solid(&context, magnet, layer: 2, from: floor - 0.005, to: floor, lineOpacity: 0.3, lineWidth: 0.3, faceShades: (0.85, 0.65))
+        }
     }
     
     private func drawBoard(_ context: inout GraphicsContext) {
@@ -245,9 +281,39 @@ struct IntroDeviceRenderer {
         solid(&context, IntroBlueprint.storage, layer: 1, from: 0, to: 0.035, glow: glow(.storage))
         solid(&context, IntroBlueprint.processor, layer: 1, from: 0, to: 0.03, glow: processorGlow)
         solid(&context, IntroBlueprint.processorLid, layer: 1, from: 0.03, to: 0.06, glow: processorGlow)
+        drawChipName(&context, elevation: 0.06)
         solid(&context, IntroBlueprint.memory, layer: 1, from: 0, to: 0.035, glow: glow(.memory))
         solid(&context, IntroBlueprint.modem, layer: 1, from: 0, to: 0.025, lineOpacity: 0.55)
         solid(&context, IntroBlueprint.shield, layer: 1, from: 0, to: 0.03, lineOpacity: 0.55)
+    }
+    
+    /// Printed on the lid of the processor, so it follows the perspective of the chip
+    private func drawChipName(_ context: inout GraphicsContext, elevation: CGFloat) {
+        guard let chipName else {
+            return
+        }
+        
+        let text = context.resolve(
+            Text(chipName)
+                .font(.title.bold())
+                .foregroundStyle(.white.opacity(0.9))
+        )
+        
+        let lid = IntroBlueprint.processorLid.boundingRect
+        let unit = projection.unitScale
+        let size = text.measure(in: CGSize(width: 1000, height: 1000))
+        
+        // Keeps the same size on the lid regardless of the name and the text size setting
+        let scale = min(
+            lid.width * unit.width * 0.5 / size.width,
+            lid.height * unit.height * 0.35 / size.height
+        )
+        
+        var surface = context
+        surface.concatenate(projection.transform(layer: 1, elevation: elevation))
+        surface.translateBy(x: lid.midX, y: lid.midY)
+        surface.scaleBy(x: scale / unit.width, y: scale / unit.height)
+        surface.draw(text, at: .zero)
     }
     
     private func drawBattery(_ context: inout GraphicsContext) {
@@ -281,14 +347,40 @@ struct IntroDeviceRenderer {
         to top: CGFloat,
         glow: Double = 0,
         lineOpacity: Double = 0.85,
-        lineWidth: CGFloat = 1
+        lineWidth: CGFloat = 1,
+        faceShades: (top: Double, bottom: Double) = (0.15, 0.07)
     ) {
         let showsTop = projection.showsTop(layer: layer)
-        let near = projection.transform(layer: layer, elevation: showsTop ? top : bottom)
-        let far = projection.transform(layer: layer, elevation: showsTop ? bottom : top)
+        
+        block(
+            &context,
+            shape,
+            near: projection.transform(layer: layer, elevation: showsTop ? top : bottom),
+            far: projection.transform(layer: layer, elevation: showsTop ? bottom : top),
+            glow: glow,
+            lineOpacity: lineOpacity,
+            lineWidth: lineWidth,
+            faceShades: faceShades
+        )
+    }
+    
+    /// Extrudes a shape between two parallel planes
+    private func block(
+        _ context: inout GraphicsContext,
+        _ shape: Path,
+        near: CGAffineTransform,
+        far: CGAffineTransform,
+        glow: Double = 0,
+        lineOpacity: Double,
+        lineWidth: CGFloat,
+        faceShades: (top: Double, bottom: Double)
+    ) {
         let face = shape.applying(near)
         let depth = CGVector(dx: far.tx - near.tx, dy: far.ty - near.ty)
-        let steps = max(Int(hypot(depth.dx, depth.dy).rounded(.up)), 1)
+        let length = hypot(depth.dx, depth.dy)
+        
+        // Small parts need closer copies, their tight corners look jagged otherwise
+        let steps = max(Int(max(length, min(length * 3, 18)).rounded(.up)), 1)
         
         // Overlapping copies merge into the silhouette of the extruded shape
         var silhouette = Path()
@@ -315,7 +407,7 @@ struct IntroDeviceRenderer {
         let bounds = face.boundingRect
         
         context.fill(face, with: .linearGradient(
-            Gradient(colors: [Color(white: 0.15 + 0.3 * glow), Color(white: 0.07 + 0.2 * glow)]),
+            Gradient(colors: [Color(white: faceShades.top + 0.3 * glow), Color(white: faceShades.bottom + 0.2 * glow)]),
             startPoint: CGPoint(x: bounds.midX, y: bounds.minY),
             endPoint: CGPoint(x: bounds.midX, y: bounds.maxY)
         ))
@@ -328,13 +420,12 @@ struct IntroDeviceRenderer {
         _ shape: Path,
         layer: Int,
         elevation: CGFloat = 0,
-        opacity: Double,
-        dash: [CGFloat] = []
+        opacity: Double
     ) {
         context.stroke(
             shape.applying(projection.transform(layer: layer, elevation: elevation)),
             with: .color(.white.opacity(opacity)),
-            style: StrokeStyle(lineWidth: 0.8, lineCap: .round, dash: dash)
+            style: StrokeStyle(lineWidth: 0.8, lineCap: .round)
         )
     }
 }

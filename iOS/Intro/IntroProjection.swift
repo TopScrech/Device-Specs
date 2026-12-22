@@ -148,6 +148,22 @@ struct IntroProjection {
         )
     }
     
+    /// Plane parallel to an edge of the back housing: x goes along the length of the phone, y is the elevation
+    func transform(side: IntroButtonSide, height: CGFloat = 0) -> CGAffineTransform {
+        let top = transform(layer: 2)
+        let bottom = transform(layer: 2, elevation: -1)
+        let origin = CGPoint(x: side.x + side.outward * height, y: 0).applying(top)
+        
+        return CGAffineTransform(
+            a: top.c,
+            b: top.d,
+            c: top.tx - bottom.tx,
+            d: top.ty - bottom.ty,
+            tx: origin.x,
+            ty: origin.y
+        )
+    }
+    
     func point(_ point: CGPoint, layer: Int, elevation: CGFloat) -> CGPoint {
         point.applying(transform(layer: layer, elevation: elevation))
     }

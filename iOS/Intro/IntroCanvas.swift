@@ -8,6 +8,7 @@ struct IntroCanvas: View, Animatable {
     let home: IntroHomeSnapshot?
     let stage: CGRect
     let callouts: [IntroCallout]
+    let chipName: String?
     let batteryLevel: Double
     let batteryTint: Color
     
@@ -24,6 +25,7 @@ struct IntroCanvas: View, Animatable {
                 home: home,
                 stage: stage,
                 callouts: callouts,
+                chipName: chipName,
                 batteryLevel: batteryLevel,
                 batteryTint: batteryTint
             )

@@ -41,6 +41,17 @@ final class IntroVM {
         IntroStep.allCases.compactMap(callout)
     }
     
+    /// Short name printed on the chip, such as A18 for A18 Pro
+    var chipName: String? {
+        let name = ProcessorVM.cpuName
+        
+        guard name != "Unknown" else {
+            return nil
+        }
+        
+        return name.split(separator: " ").first.map(String.init)
+    }
+    
     private func callout(for step: IntroStep) -> IntroCallout? {
         let value: String
         var detail: String?

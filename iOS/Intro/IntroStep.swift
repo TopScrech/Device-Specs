@@ -29,7 +29,7 @@ enum IntroStep: CaseIterable {
     var anchor: CGPoint {
         switch self {
         case .display: CGPoint(x: 0.7, y: 1.2)
-        case .processor: CGPoint(x: 0.495, y: 0.275)
+        case .processor: CGPoint(x: 0.355, y: 0.39)
         case .memory: CGPoint(x: 0.81, y: 0.27)
         case .storage: CGPoint(x: 0.19, y: 0.28)
         case .camera: IntroBlueprint.lensCenters[0]
@@ -41,7 +41,7 @@ enum IntroStep: CaseIterable {
     var elevation: CGFloat {
         switch self {
         case .display: 0
-        case .processor: 0.06
+        case .processor: 0.03
         case .memory, .storage: 0.035
         case .camera: 0.09
         case .battery: 0.05

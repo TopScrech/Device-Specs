@@ -20,7 +20,7 @@ enum IntroBlueprint {
     
     static let storage = rounded(0.1, 0.15, 0.18, 0.26, corner: 0.015)
     static let processor = rounded(0.35, 0.13, 0.29, 0.29, corner: 0.02)
-    static let processorLid = rounded(0.395, 0.175, 0.2, 0.2, corner: 0.015)
+    static let processorLid = rounded(0.37, 0.15, 0.25, 0.25, corner: 0.015)
     static let memory = rounded(0.72, 0.15, 0.18, 0.24, corner: 0.015)
     static let modem = rounded(0.735, 0.56, 0.17, 0.2, corner: 0.012)
     static let shield = rounded(0.735, 0.9, 0.17, 0.3, corner: 0.02)
@@ -51,28 +51,25 @@ enum IntroBlueprint {
     // Back housing
     static let housingDepth = 0.07
     static let cavity = rounded(0.035, 0.035, 0.93, height - 0.07, corner: 0.125)
-    static let buttonElevation: ClosedRange<CGFloat> = -0.052 ... -0.018
     
-    static func buttons(on side: IntroButtonSide) -> [Path] {
+    static func buttons(on side: IntroButtonSide) -> [IntroButton] {
         switch side {
         case .power: [
-            button(x: -0.014, y: 0.56, width: 0.014, length: 0.26),
-            button(x: -0.009, y: 1.18, width: 0.009, length: 0.21)
+            IntroButton(start: 0.56, length: 0.26),
+            // Almost flush with the frame, unlike the others
+            IntroButton(start: 1.18, length: 0.21, height: 0.002, hasInset: true)
         ]
             
         case .volume: [
-            button(x: 1, y: 0.39, width: 0.014, length: 0.1),
-            button(x: 1, y: 0.56, width: 0.014, length: 0.16),
-            button(x: 1, y: 0.77, width: 0.014, length: 0.16)
+            IntroButton(start: 0.39, length: 0.1),
+            IntroButton(start: 0.56, length: 0.16),
+            IntroButton(start: 0.77, length: 0.16)
         ]
         }
     }
     
     static let plateau = rounded(0.04, 0.04, 0.92, 0.55, corner: 0.13)
     static let backGlass = rounded(0.09, 0.68, 0.82, 1.33, corner: 0.09)
-    static let magSafeCenter = CGPoint(x: 0.5, y: 1.3)
-    static let magSafeRadius: CGFloat = 0.26
-    static let magSafe = circle(magSafeCenter, magSafeRadius)
     
     /// Ordered back to front, so nearer lenses cover the ones behind them
     static let lensCenters = [CGPoint(x: 0.225, y: 0.205), CGPoint(x: 0.46, y: 0.32), CGPoint(x: 0.225, y: 0.435)]
@@ -106,15 +103,11 @@ enum IntroBlueprint {
         Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
     }
     
-    private static func button(x: CGFloat, y: CGFloat, width: CGFloat, length: CGFloat) -> Path {
-        rounded(x, y, width, length, corner: width / 2)
-    }
-    
     private static func rounded(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat, corner: CGFloat) -> Path {
         Path(roundedRect: CGRect(x: x, y: y, width: width, height: height), cornerRadius: corner, style: .continuous)
     }
     
-    private static func polygon(_ points: [CGPoint], corner: CGFloat) -> Path {
+    static func polygon(_ points: [CGPoint], corner: CGFloat) -> Path {
         var path = Path()
         
         guard let first = points.first, let last = points.last else {

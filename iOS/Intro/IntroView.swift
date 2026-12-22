@@ -52,6 +52,7 @@ struct IntroView: View {
                     home: home,
                     stage: stage,
                     callouts: callouts,
+                    chipName: vm.chipName,
                     batteryLevel: vm.batteryLevel,
                     batteryTint: vm.batteryTint
                 )
