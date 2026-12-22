@@ -13,7 +13,10 @@ final class LocationVM: NSObject, CLLocationManagerDelegate {
     override init() {
         locationManager = CLLocationManager()
         super.init()
-        
+    }
+    
+    /// Asks for the location permission, so it must wait until the screen is open
+    func start() {
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
         locationManager.startUpdatingLocation()

@@ -9,7 +9,9 @@ struct IntroPresenter: ViewModifier {
     
     @State private var outroTime = 0.0
     @State private var isFinishing = false
-    @State private var home: IntroHomeSnapshot?
+    @State private var folds = false
+    @State private var home: IntroScreenshot?
+    @State private var cover: IntroScreenshot?
     
     func body(content: Content) -> some View {
         content
@@ -17,9 +19,9 @@ struct IntroPresenter: ViewModifier {
             .accessibilityHidden(!store.introCompleted)
             .overlay {
                 if !store.introCompleted {
-                    IntroView(outroTime: outroTime, home: home) {
+                    IntroView(outroTime: outroTime, folds: folds, home: home, cover: cover) { coverSize in
                         Task {
-                            await finish()
+                            await finish(coverSize: coverSize)
                         }
                     }
                         .transition(.opacity)
@@ -28,7 +30,7 @@ struct IntroPresenter: ViewModifier {
             .animation(.smooth(duration: 0.6), value: store.introCompleted)
     }
     
-    private func finish() async {
+    private func finish(coverSize: CGSize?) async {
         guard !isFinishing else {
             return
         }
@@ -52,18 +54,36 @@ struct IntroPresenter: ViewModifier {
         }
         
         home = IntroHomeSnapshot.capture()
+        folds = coverSize != nil
         
-        withAnimation(.linear(duration: IntroTimeline.outroDuration)) {
-            outroTime = IntroTimeline.outroDuration
+        if let coverSize {
+            cover = await IntroHomeSnapshot.capture(coverHome, size: coverSize)
+        }
+        
+        let duration = IntroTimeline.outroDuration(folds: folds)
+        
+        withAnimation(.linear(duration: duration)) {
+            outroTime = duration
         } completion: {
             // The Home view already fills the screen, so the intro is removed without a transition
             withTransaction(\.disablesAnimations, true) {
                 store.introCompleted = true
                 outroTime = 0
+                folds = false
                 home = nil
+                cover = nil
                 isFinishing = false
             }
         }
+    }
+    
+    /// The Home view as the outer display shows it
+    private var coverHome: some View {
+        NavigationStack {
+            HomeView(assistantRequest: 0)
+        }
+        .environment(nav)
+        .environmentObject(store)
     }
 }
 #endif

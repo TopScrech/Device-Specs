@@ -5,5 +5,8 @@ struct AppContainer: View {
         NavigationStack {
             HomeView()
         }
+#if os(visionOS)
+        .modifier(VisionIntroPresenter())
+#endif
     }
 }

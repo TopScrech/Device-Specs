@@ -7,12 +7,8 @@ class AltitudeVM: NSObject {
     
     private(set) var absoluteAltitude = "0.0 m"
     
-    override init() {
-        super.init()
-        setupLocationManager()
-    }
-    
-    private func setupLocationManager() {
+    /// Asks for the location permission, so it must wait until the screen is open
+    func start() {
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
         locationManager.startUpdatingLocation()

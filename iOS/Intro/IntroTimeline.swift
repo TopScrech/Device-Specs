@@ -22,18 +22,33 @@ enum IntroTimeline {
     static let screenOnStart = 1.55
     static let screenOnEnd = 2.1
     
-    /// Leaves a moment to see the assembled phone before zooming in
+    /// Leaves a moment to see the assembled device before zooming in
     static let zoomStart = facingEnd + 0.45
-    static let outroDuration = zoomStart + 1
     
-    static func pose(at time: Double, outroTime: Double) -> IntroPose {
+    // An unfolded device closes before zooming in, then opens on the way
+    static let foldStart = facingEnd + 0.25
+    static let foldEnd = foldStart + 0.75
+    static let coverOnStart = foldEnd - 0.05
+    static let coverOnEnd = coverOnStart + 0.4
+    static let foldedZoomStart = coverOnEnd + 0.3
+    static let unfoldEnd = foldedZoomStart + 0.95
+    
+    /// A foldable straightens while zooming in, the real display already has its angle
+    static let unbendEnd = zoomStart + 0.55
+    
+    static func outroDuration(folds: Bool) -> Double {
+        folds ? foldedZoomStart + 1.35 : zoomStart + 1
+    }
+    
+    /// `folds` closes an unfolded device in the outro
+    static func pose(at time: Double, outroTime: Double, folds: Bool = false) -> IntroPose {
         let tilt = tilt(at: time)
         
         guard outroTime > 0 else {
             return IntroPose(
                 tilt: tilt,
                 gap: tilt,
-                // Turns the cameras towards the user while the phone comes apart
+                // Turns the cameras towards the user while the device comes apart
                 backFlip: 1 - progress(time, from: openingFlipStart, to: tiltEnd),
                 // Turns solid while still hidden behind the finished display
                 innerOpacity: progress(time, from: drawDuration, to: drawDuration + 0.1),
@@ -51,8 +66,16 @@ enum IntroTimeline {
         pose.innerOpacity = tilt
         pose.calloutOpacity = 1 - progress(outroTime, from: 0, to: 0.25)
         pose.centering = facing
-        pose.screenOn = progress(outroTime, from: screenOnStart, to: screenOnEnd)
-        pose.zoom = zoom(at: outroTime)
+        pose.zoom = zoom(at: outroTime, folds: folds)
+        
+        if folds {
+            pose.bend = 1 - facing
+            pose.fold = progress(outroTime, from: foldStart, to: foldEnd) - progress(outroTime, from: foldedZoomStart, to: unfoldEnd)
+            pose.screenOn = progress(outroTime, from: coverOnStart, to: coverOnEnd)
+        } else {
+            pose.bend = 1 - progress(outroTime, from: zoomStart, to: unbendEnd)
+            pose.screenOn = progress(outroTime, from: screenOnStart, to: screenOnEnd)
+        }
         
         // Fades while leaving the screen, its corners would otherwise disappear at once
         pose.frameOpacity = 1 - progress(pose.zoom, from: 0.8, to: 0.95)
@@ -60,8 +83,9 @@ enum IntroTimeline {
         return pose
     }
     
-    static func zoom(at outroTime: Double) -> Double {
-        let value = clamp((outroTime - zoomStart) / (outroDuration - zoomStart))
+    static func zoom(at outroTime: Double, folds: Bool) -> Double {
+        let start = folds ? foldedZoomStart : zoomStart
+        let value = clamp((outroTime - start) / (outroDuration(folds: folds) - start))
         
         // Lands softer than the other steps, the last frames move by less than a pixel
         return value * value * value * (value * (value * 6 - 15) + 10)

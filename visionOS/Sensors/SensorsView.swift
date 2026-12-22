@@ -30,6 +30,10 @@ struct SensorsView: View {
         }
         .navigationTitle("Sensors")
         .numericTransition()
+        .onAppear {
+            location.start()
+            altitude.start()
+        }
     }
 }
 

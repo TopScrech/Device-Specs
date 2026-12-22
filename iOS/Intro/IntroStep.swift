@@ -25,30 +25,7 @@ enum IntroStep: CaseIterable {
         }
     }
     
-    /// Point in phone units: x is 0...1 across the width, y is 0...IntroBlueprint.height along the length
-    var anchor: CGPoint {
-        switch self {
-        case .display: CGPoint(x: 0.7, y: 1.2)
-        case .processor: CGPoint(x: 0.355, y: 0.39)
-        case .memory: CGPoint(x: 0.81, y: 0.27)
-        case .storage: CGPoint(x: 0.19, y: 0.28)
-        case .camera: IntroBlueprint.lensCenters[0]
-        case .battery: CGPoint(x: 0.7, y: 1.65)
-        }
-    }
-    
-    /// Height of the anchor above its layer, in phone units
-    var elevation: CGFloat {
-        switch self {
-        case .display: 0
-        case .processor: 0.03
-        case .memory, .storage: 0.035
-        case .camera: 0.09
-        case .battery: 0.05
-        }
-    }
-    
-    /// Label position below the top of its layer, in the empty corners around the drawing
+    /// Label position below the top of its layer, in the empty corners around the drawing of an iPhone 18 Pro Max
     var labelOffset: CGFloat {
         switch self {
         case .display: 0.95

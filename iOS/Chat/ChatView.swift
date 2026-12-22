@@ -31,7 +31,9 @@ struct ChatView: View {
         .toolbarTitleDisplayMode(.inline)
         .animation(.default, value: vm.messages.count)
         .scrollIndicators(.hidden)
+#if !os(visionOS)
         .scrollDismissesKeyboard(.immediately)
+#endif
         .onTapGesture {
             focus = false
         }

@@ -3,22 +3,33 @@ import ScrechKit
 
 struct IntroView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.displayScale) private var displayScale
     
     let outroTime: Double
-    let home: IntroHomeSnapshot?
-    let onFinish: () -> Void
+    
+    /// Whether an unfolded device closes before zooming in
+    let folds: Bool
+    let home: IntroScreenshot?
+    let cover: IntroScreenshot?
+    
+    /// Receives the size of the outer display if the device is unfolded
+    let onFinish: (CGSize?) -> Void
     
     @State private var vm = IntroVM()
     @State private var startDate = Date.now
     @State private var isStopped = false
     @State private var stage = CGRect.zero
+    @State private var windowSize = CGSize.zero
+    @State private var hingeAngle: Angle?
+    @State private var orientation = UIInterfaceOrientation.unknown
     
     private var isLeaving: Bool {
         outroTime > 0
     }
     
     var body: some View {
-        let callouts = vm.callouts
+        let pose = IntroDevicePose(windowSize: windowSize, scale: displayScale, orientation: orientation, hingeAngle: hingeAngle)
+        let callouts = vm.callouts(isFolded: pose.fold == .closed)
         let batteryIndex = callouts.firstIndex { $0.step == .battery }
         let total = IntroTimeline.total(calloutCount: callouts.count, batteryIndex: batteryIndex)
         
@@ -39,7 +50,9 @@ struct IntroView: View {
                     .accessibilityElement()
                     .accessibilityLabel(callouts.map { "\($0.caption) \($0.value)" }.joined(separator: ", "))
                 
-                IntroFooterView(isFinished: isFinished, action: onFinish)
+                IntroFooterView(isFinished: isFinished) {
+                    onFinish(pose.coverSize)
+                }
                     .opacity(isLeaving ? 0 : 1)
             }
             .animation(.smooth(duration: 0.3), value: isLeaving)
@@ -47,15 +60,23 @@ struct IntroView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 IntroCanvas(
+                    model: vm.model(pose: pose),
                     time: time,
                     outroTime: outroTime,
+                    folds: folds && pose.fold == .open,
                     home: home,
+                    cover: cover,
                     stage: stage,
                     callouts: callouts,
                     chipName: vm.chipName,
                     batteryLevel: vm.batteryLevel,
                     batteryTint: vm.batteryTint
                 )
+                .onGeometryChange(for: CGSize.self) {
+                    $0.size
+                } action: {
+                    windowSize = $0
+                }
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
             }
@@ -66,7 +87,13 @@ struct IntroView: View {
             }
         }
         .environment(\.colorScheme, .dark)
+        .onHingeAngleChange {
+            hingeAngle = $0
+        }
         .accessibilityAddTraits(.isModal)
+        .task {
+            await followOrientation()
+        }
         .task {
             // Reduce Motion starts with the view already exploded
             let skipped = reduceMotion ? IntroTimeline.tiltEnd : 0
@@ -77,9 +104,38 @@ struct IntroView: View {
             isStopped = true
         }
     }
+    
+    /// Turning the device around keeps the size of the window, so nothing else redraws the intro
+    private func followOrientation() async {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first
+        
+        guard let scene else {
+            return
+        }
+        
+        orientation = scene.effectiveGeometry.interfaceOrientation
+        
+        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+        
+        defer {
+            UIDevice.current.endGeneratingDeviceOrientationNotifications()
+        }
+        
+        let rotations = NotificationCenter.default
+            .notifications(named: UIDevice.orientationDidChangeNotification)
+            .map { _ in }
+        
+        for await _ in rotations {
+            // The interface turns shortly after the device
+            try? await Task.sleep(for: .seconds(0.3))
+            orientation = scene.effectiveGeometry.interfaceOrientation
+        }
+    }
 }
 
 #Preview {
-    IntroView(outroTime: 0, home: nil) {}
+    IntroView(outroTime: 0, folds: false, home: nil, cover: nil) { _ in }
 }
 #endif

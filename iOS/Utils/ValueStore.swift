@@ -21,6 +21,9 @@ final class ValueStore: ObservableObject {
 
 #if os(iOS)
     @AppStorage("show_status_bar") var showStatusBar = true
+#endif
+    
+#if os(iOS) || os(visionOS)
     @AppStorage("intro_completed") var introCompleted = false
 #endif
     

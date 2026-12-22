@@ -1,6 +1,7 @@
 #if os(iOS)
 import SwiftUI
 import AVFoundation
+import Device
 
 @Observable
 final class IntroVM {
@@ -8,7 +9,11 @@ final class IntroVM {
     private let memory = MemoryVM()
     private let cameraMegapixels = IntroVM.mainCameraMegapixels()
     
+    /// The iPhone Duo switches between its models as it folds
+    private let model: IntroModel
+    
     init() {
+        model = .device(.current, isPad: UIDevice.current.userInterfaceIdiom == .pad)
         memory.getDiskInfo()
     }
     
@@ -37,8 +42,23 @@ final class IntroVM {
         }
     }
     
-    var callouts: [IntroCallout] {
-        IntroStep.allCases.compactMap(callout)
+    func callouts(isFolded: Bool) -> [IntroCallout] {
+        IntroStep.allCases.compactMap {
+            callout(for: $0, isFolded: isFolded)
+        }
+    }
+    
+    func model(pose: IntroDevicePose) -> IntroModel {
+        var model = switch pose.fold {
+        case .none: model
+        case .closed: IntroModel.duoClosed
+        case .open: IntroModel.duoOpen
+        }
+        
+        model.quarterTurns += pose.quarterTurns
+        model.bend = pose.bend
+        
+        return model
     }
     
     /// Short name printed on the chip, such as A18 for A18 Pro
@@ -52,14 +72,15 @@ final class IntroVM {
         return name.split(separator: " ").first.map(String.init)
     }
     
-    private func callout(for step: IntroStep) -> IntroCallout? {
+    private func callout(for step: IntroStep, isFolded: Bool) -> IntroCallout? {
         let value: String
         var detail: String?
         var tint = Color.white
         
         switch step {
         case .display:
-            value = DisplayVM.diagonalSize
+            let cover = isFolded ? DisplayVM.displays.first { $0.role == .outer } : nil
+            value = cover.map(DisplayVM.diagonalDescription) ?? DisplayVM.diagonalSize
             detail = "\(DisplayVM.refreshRate) Hz"
             
         case .processor:
