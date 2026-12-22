@@ -12,6 +12,7 @@ struct HomeView: View {
     @State private var connectivity = ConnectivityVM()
     
     @State private var sheetChat = false
+    @State private var sheetSettings = false
     @State private var updateChecker = AppStoreUpdateChecker(appID: 6624303981)
     
     var body: some View {
@@ -83,7 +84,23 @@ struct HomeView: View {
                 ChatView()
             }
         }
+        .sheet($sheetSettings) {
+            NavigationStack {
+                SettingsView()
+            }
+        }
+        .onChange(of: store.introCompleted) {
+            // Replaying the intro from the debug settings should end on the Home view
+            sheetSettings = false
+        }
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                SFButton("gear") {
+                    sheetSettings = true
+                }
+                .keyboardShortcut("s")
+            }
+            
             if store.isAIAgentRegionAllowed {
                 ToolbarItem(placement: .topBarTrailing) {
                     SFButton("siri") {
