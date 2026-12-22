@@ -32,23 +32,10 @@ struct IntroRenderer {
             glow: glow
         )
         
-        // Hides the switch between one flat display and two halves
-        let flatOpacity = max(1 - pose.fold / 0.02, 0)
-        
         if pose.fold > 0 {
             device.drawFolding(&context, home: home, cover: cover, pose: pose)
-        }
-        
-        if flatOpacity >= 1 {
+        } else {
             drawFlat(&context, device)
-        } else if flatOpacity > 0 {
-            // Fades as a whole, the parts inside of the device would show through otherwise
-            var faded = context
-            faded.opacity = flatOpacity
-            
-            faded.drawLayer { layer in
-                drawFlat(&layer, device)
-            }
         }
         
         if pose.calloutOpacity > 0 {

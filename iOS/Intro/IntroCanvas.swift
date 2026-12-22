@@ -2,10 +2,10 @@
 import SwiftUI
 
 /// Full-screen drawing of the device, its display shows the Home view once it turns on
-struct IntroCanvas: View, Animatable {
+struct IntroCanvas: View {
     let model: IntroModel
     let time: Double
-    var outroTime: Double
+    let outroTime: Double
     let folds: Bool
     let home: IntroScreenshot?
     let cover: IntroScreenshot?
@@ -14,11 +14,6 @@ struct IntroCanvas: View, Animatable {
     let chipName: String?
     let batteryLevel: Double
     let batteryTint: Color
-    
-    var animatableData: Double {
-        get { outroTime }
-        set { outroTime = newValue }
-    }
     
     var body: some View {
         Canvas { canvas, size in

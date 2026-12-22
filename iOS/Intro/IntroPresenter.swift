@@ -7,7 +7,7 @@ struct IntroPresenter: ViewModifier {
     @EnvironmentObject private var store: ValueStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
-    @State private var outroTime = 0.0
+    @State private var outroStart: Date?
     @State private var isFinishing = false
     @State private var folds = false
     @State private var home: IntroScreenshot?
@@ -19,7 +19,7 @@ struct IntroPresenter: ViewModifier {
             .accessibilityHidden(!store.introCompleted)
             .overlay {
                 if !store.introCompleted {
-                    IntroView(outroTime: outroTime, folds: folds, home: home, cover: cover) { coverSize in
+                    IntroView(outroStart: outroStart, folds: folds, home: home, cover: cover) { coverSize in
                         Task {
                             await finish(coverSize: coverSize)
                         }
@@ -60,20 +60,20 @@ struct IntroPresenter: ViewModifier {
             cover = await IntroHomeSnapshot.capture(coverHome, size: coverSize)
         }
         
-        let duration = IntroTimeline.outroDuration(folds: folds)
+        // Follows the clock, the completion of an animation is sometimes called right away
+        outroStart = .now
         
-        withAnimation(.linear(duration: duration)) {
-            outroTime = duration
-        } completion: {
-            // The Home view already fills the screen, so the intro is removed without a transition
-            withTransaction(\.disablesAnimations, true) {
-                store.introCompleted = true
-                outroTime = 0
-                folds = false
-                home = nil
-                cover = nil
-                isFinishing = false
-            }
+        // A bit longer than the outro, so its last frame is always shown
+        try? await Task.sleep(for: .seconds(IntroTimeline.outroDuration(folds: folds) + 0.05))
+        
+        // The Home view already fills the screen, so the intro is removed without a transition
+        withTransaction(\.disablesAnimations, true) {
+            store.introCompleted = true
+            outroStart = nil
+            folds = false
+            home = nil
+            cover = nil
+            isFinishing = false
         }
     }
     

@@ -80,8 +80,7 @@ struct IntroDeviceRenderer {
         
         let plane = IntroPlane(layer: 0, leaf: .whole)
         
-        // Fills the corners once the frame is gone, a real display hides them but screen recordings don't
-        let spill = max((pose.zoom - 0.95) / 0.05, 0)
+        let spill = cornerSpill(pose)
         
         if spill > 0 {
             drawHome(context, home, on: model.screenShape(cornerScale: 1 - spill), plane: plane, opacity: spill)
@@ -95,6 +94,11 @@ struct IntroDeviceRenderer {
             context.fill(cutout, with: .color(.black.opacity(detailOpacity)))
             context.stroke(cutout, with: .color(.white.opacity(0.5 * detailOpacity)), lineWidth: 0.8)
         }
+    }
+    
+    /// Fills the corners once the frame is gone, a real display hides them but screen recordings don't
+    func cornerSpill(_ pose: IntroPose) -> Double {
+        max((pose.zoom - 0.95) / 0.05, 0)
     }
     
     var hinge: (top: CGPoint, bottom: CGPoint) {

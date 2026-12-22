@@ -5,7 +5,8 @@ struct IntroView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
     
-    let outroTime: Double
+    /// Moment the button was tapped, the outro follows the clock from there
+    let outroStart: Date?
     
     /// Whether an unfolded device closes before zooming in
     let folds: Bool
@@ -24,7 +25,7 @@ struct IntroView: View {
     @State private var orientation = UIInterfaceOrientation.unknown
     
     private var isLeaving: Bool {
-        outroTime > 0
+        outroStart != nil
     }
     
     var body: some View {
@@ -33,9 +34,10 @@ struct IntroView: View {
         let batteryIndex = callouts.firstIndex { $0.step == .battery }
         let total = IntroTimeline.total(calloutCount: callouts.count, batteryIndex: batteryIndex)
         
-        TimelineView(.animation(paused: isStopped)) { context in
+        TimelineView(.animation(paused: isStopped && !isLeaving)) { context in
             let time = isStopped ? total : context.date.timeIntervalSince(startDate)
             let isFinished = time >= total
+            let outroTime = outroStart.map { max(context.date.timeIntervalSince($0), 0) } ?? 0
             
             VStack(spacing: 16) {
                 IntroHeaderView()
@@ -136,6 +138,6 @@ struct IntroView: View {
 }
 
 #Preview {
-    IntroView(outroTime: 0, folds: false, home: nil, cover: nil) { _ in }
+    IntroView(outroStart: nil, folds: false, home: nil, cover: nil) { _ in }
 }
 #endif

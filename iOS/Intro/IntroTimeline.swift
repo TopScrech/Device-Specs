@@ -31,7 +31,6 @@ enum IntroTimeline {
     static let coverOnStart = foldEnd - 0.05
     static let coverOnEnd = coverOnStart + 0.4
     static let foldedZoomStart = coverOnEnd + 0.3
-    static let unfoldEnd = foldedZoomStart + 0.95
     
     /// A foldable straightens while zooming in, the real display already has its angle
     static let unbendEnd = zoomStart + 0.55
@@ -70,7 +69,9 @@ enum IntroTimeline {
         
         if folds {
             pose.bend = 1 - facing
-            pose.fold = progress(outroTime, from: foldStart, to: foldEnd) - progress(outroTime, from: foldedZoomStart, to: unfoldEnd)
+            
+            // Opens together with the zoom, so both land at the same moment
+            pose.fold = progress(outroTime, from: foldStart, to: foldEnd) * (1 - pose.zoom)
             pose.screenOn = progress(outroTime, from: coverOnStart, to: coverOnEnd)
         } else {
             pose.bend = 1 - progress(outroTime, from: zoomStart, to: unbendEnd)

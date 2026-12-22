@@ -16,39 +16,53 @@ extension IntroDeviceRenderer {
         let detailOpacity = min((1 - pose.zoom) / 0.4, 1)
         
         // The still half only slides
-        var slid = context
-        slid.concatenate(front.inverted().concatenating(space.stillTransform))
+        let slide = front.inverted().concatenating(space.stillTransform)
         
         // Shaded together, so the halves look like one display
         let bounds = model.body.applying(space.stillTransform).boundingRect
         
-        drawButtons(&slid, of: still, facingUser: false, opacity: pose.buttonOpacity * pose.frameOpacity)
-        drawStillBody(&slid, in: bounds, fold: pose.fold, opacity: pose.frameOpacity)
+        // Fades as a whole, the edges between the halves would show through otherwise
+        var frame = context
+        frame.opacity = pose.frameOpacity
         
-        if space.showsBack {
-            drawStillDisplay(&slid, home: home, pose: pose, detailOpacity: detailOpacity)
-            drawMovingBody(&context, in: space, shadedIn: nil, fold: pose.fold, opacity: pose.frameOpacity)
-            drawCover(&context, moving.housing, cover: cover ?? home, in: space, pose: pose)
-        } else {
-            drawMovingBody(&context, in: space, shadedIn: bounds, fold: pose.fold, opacity: pose.frameOpacity)
+        frame.drawLayer { layer in
+            var slid = layer
+            slid.concatenate(slide)
+            drawButtons(&slid, of: still, facingUser: false, opacity: pose.buttonOpacity)
+            drawStillBody(&slid, in: bounds, fold: pose.fold)
+            
+            guard !space.showsBack else {
+                return
+            }
+            
+            drawMovingBody(&layer, in: space, shadedIn: bounds, fold: pose.fold)
             
             hideHinge(
-                context,
+                layer,
                 from: hinge.top.applying(space.stillTransform),
                 to: hinge.bottom.applying(space.stillTransform),
                 in: bounds,
-                opacity: pose.frameOpacity
+                opacity: 1
             )
-            
-            drawStillDisplay(&slid, home: home, pose: pose, detailOpacity: detailOpacity)
-            drawInnerDisplay(&context, moving, home: home, in: space, pose: pose, detailOpacity: detailOpacity)
+        }
+        
+        var slid = context
+        slid.concatenate(slide)
+        drawStillDisplay(&slid, home: home, pose: pose, detailOpacity: detailOpacity)
+        
+        if space.showsBack {
+            // The frame only fades once the device is almost open
+            drawMovingBody(&context, in: space, shadedIn: nil, fold: pose.fold)
+            drawCover(&context, moving.housing, cover: cover ?? home, in: space, pose: pose)
+        } else {
+            drawInnerDisplay(&context, home: home, in: space, pose: pose, detailOpacity: detailOpacity)
         }
     }
     
     // MARK: - Halves
     
-    private func drawStillBody(_ context: inout GraphicsContext, in bounds: CGRect, fold: Double, opacity: Double) {
-        drawDisplayBody(&context, half(.right, fold: fold), on: IntroPlane(layer: 0, leaf: .whole), in: bounds, progress: 1, opacity: opacity)
+    private func drawStillBody(_ context: inout GraphicsContext, in bounds: CGRect, fold: Double) {
+        drawDisplayBody(&context, half(.right, fold: fold), on: IntroPlane(layer: 0, leaf: .whole), in: bounds, progress: 1, opacity: 1)
     }
     
     private func drawStillDisplay(_ context: inout GraphicsContext, home: IntroScreenshot?, pose: IntroPose, detailOpacity: Double) {
@@ -59,7 +73,7 @@ extension IntroDeviceRenderer {
         if pose.screenOn > 0, pose.fold < 1 {
             // Reaches under the other half, there would be a thin gap otherwise
             let area = Path(CGRect(x: model.size.width / 2 - 0.004, y: 0, width: model.size.width, height: model.size.height))
-            drawHome(context, home, on: model.screenShape().intersection(area), plane: plane, opacity: pose.screenOn)
+            drawHome(context, home, on: model.screenShape(cornerScale: 1 - cornerSpill(pose)).intersection(area), plane: plane, opacity: pose.screenOn)
         }
         
         drawScreenOutline(
@@ -70,7 +84,7 @@ extension IntroDeviceRenderer {
         )
     }
     
-    private func drawMovingBody(_ context: inout GraphicsContext, in space: IntroFoldSpace, shadedIn bounds: CGRect?, fold: Double, opacity: Double) {
+    private func drawMovingBody(_ context: inout GraphicsContext, in space: IntroFoldSpace, shadedIn bounds: CGRect?, fold: Double) {
         let body = half(.left, fold: fold)
         
         // The outer corner moves the most
@@ -87,20 +101,19 @@ extension IntroDeviceRenderer {
             copies.reverse()
         }
         
-        var context = context
-        context.opacity = opacity
         block(&context, copies: copies, lineOpacity: 0.85, lineWidth: 1, faceShades: Self.faceShades, faceBounds: bounds)
     }
     
     private func drawInnerDisplay(
         _ context: inout GraphicsContext,
-        _ leaf: IntroLeaf,
         home: IntroScreenshot?,
         in space: IntroFoldSpace,
         pose: IntroPose,
         detailOpacity: Double
     ) {
-        let screen = leaf.screen.projected(space.displayProjection)
+        let screen = model.screenShape(cornerScale: 1 - cornerSpill(pose))
+            .intersection(model.half(.left))
+            .projected(space.displayProjection)
         
         if pose.screenOn > 0 {
             if let home {
