@@ -24,6 +24,9 @@ struct IntroModel {
     let leaves: [IntroLeaf]
     let buttons: [IntroButton]
     
+    /// Connectors on the edges
+    let ports: [IntroPort]
+    
     /// Points the callouts start from, there can be several batteries
     let anchors: [IntroStep: [IntroAnchor]]
     

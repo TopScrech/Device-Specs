@@ -20,6 +20,9 @@ struct IntroHousing {
     /// Outlines on the surface, such as the glass of an iPhone 18 Pro
     var details: [Path] = []
     
+    /// Smart Connector on the back of an iPad
+    var contacts: [Path] = []
+    
     /// Outer display of a foldable
     var coverScreen: Path?
 }

@@ -21,6 +21,9 @@ extension IntroModel {
             topTrailing: 9.77
         )
         
+        /// Distance from the outer edge of the half with the outer display to the middle of the charging port
+        static let portOffset: CGFloat = 41.4
+        
         static let magSafeCenter = CGPoint(x: 41, y: 61)
         
         static func scaled(_ rect: CGRect) -> CGRect {
@@ -96,6 +99,13 @@ extension IntroModel {
             cutout: nil,
             leaves: leaves,
             buttons: Self.duoButtons(leaf: .right),
+            ports: [IntroPort(
+                isLightning: false,
+                edge: .bottom,
+                leaf: .left,
+                center: (Duo.open - Duo.portOffset) * unit,
+                scale: IntroPort.Scale(unit: unit, depth: 5.48)
+            )],
             anchors: Self.anchors(leaves: leaves, screen: screen),
             hasFlexibleLabels: true
         )
@@ -142,6 +152,15 @@ extension IntroModel {
             cutout: IntroShape.circle(CGPoint(x: 74 * unit, y: 10 * unit), 2.2 * unit),
             leaves: leaves,
             buttons: Self.duoButtons(leaf: .whole),
+            
+            // Belongs to the half with the outer display, so it is further from the cameras
+            ports: [IntroPort(
+                isLightning: false,
+                edge: .bottom,
+                center: Duo.portOffset * unit,
+                elevation: -0.05,
+                scale: IntroPort.Scale(unit: unit, depth: 11.3)
+            )],
             anchors: Self.anchors(leaves: leaves, screen: screen)
         )
     }()

@@ -5,7 +5,7 @@ extension IntroModel {
     /// - Parameters:
     ///   - pixels: Resolution of the display in portrait
     ///   - ppi: Pixel density of the display
-    init(_ hardware: IntroHardware, pixels: CGSize, ppi: CGFloat, hasMagSafe: Bool, hasWirelessCharging: Bool) {
+    init(_ hardware: IntroHardware, pixels: CGSize, ppi: CGFloat, hasLightning: Bool, hasMagSafe: Bool, hasWirelessCharging: Bool) {
         let unit = 1 / hardware.width
         let millimetersPerPixel = 25.4 / ppi
         
@@ -53,6 +53,12 @@ extension IntroModel {
             }
         }
         
+        if hardware.keyboard == .back {
+            housing.contacts = [-5, 0, 5].map {
+                IntroShape.circle(CGPoint(x: size.width / 2 + $0 * unit, y: size.height - 12 * unit), 2 * unit)
+            }
+        }
+        
         let internals: IntroInternals = switch hardware.internals {
         case .phone: .phone(height: size.height)
         case .padCenter: .padCenter(height: size.height)
@@ -71,6 +77,11 @@ extension IntroModel {
         cutout = Self.cutout(hardware.front, screen: screen)
         frontDetails = hardware.front == .homeButton ? Self.homeButton(size: size, screen: screen, unit: unit) : []
         buttons = hardware.buttons.buttons(size: size, screenHeight: pixels.height / pixelsPerPoint)
+        
+        let portScale = IntroPort.Scale(unit: unit, depth: hardware.depth)
+        ports = [IntroPort(isLightning: hasLightning, edge: .bottom, center: size.width / 2, scale: portScale)]
+            + (hardware.keyboard == .edge ? [IntroPort(smartConnectorAt: size.height / 2, scale: portScale)] : [])
+        
         leaves = [IntroLeaf(side: .whole, body: body, screen: screenShape(screen, displayCorner), internals: internals, housing: housing)]
         anchors = Self.anchors(leaves: leaves, screen: screen)
         hasFlexibleLabels = hardware.internals != .phone

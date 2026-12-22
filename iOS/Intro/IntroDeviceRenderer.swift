@@ -17,6 +17,7 @@ struct IntroDeviceRenderer {
             drawButtons(&context, of: leaf, facingUser: false, opacity: buttonOpacity)
             drawHousingAndCameras(&context, of: leaf, opacity: opacity)
             drawButtons(&context, of: leaf, facingUser: true, opacity: buttonOpacity)
+            drawPorts(&context, of: leaf, opacity: opacity)
         }
     }
     
@@ -247,6 +248,10 @@ struct IntroDeviceRenderer {
             line(&context, detail, on: plane, opacity: 0.25)
         }
         
+        for contact in housing.contacts {
+            drawContact(&context, contact.applying(transform))
+        }
+        
         if let magSafe = housing.magSafe {
             for shape in [magSafe.ring, magSafe.bar] {
                 context.fill(shape.applying(transform), with: .color(Color(white: 0.72)))
@@ -399,6 +404,40 @@ struct IntroDeviceRenderer {
         }
     }
     
+    // MARK: - Ports
+    
+    private func drawPorts(_ context: inout GraphicsContext, of leaf: IntroLeaf, opacity: Double) {
+        let ports = model.ports.filter {
+            $0.leaf == leaf.side && projection.shows($0.edge, leaf: leaf.side)
+        }
+        
+        guard opacity > 0, !ports.isEmpty else {
+            return
+        }
+        
+        context.drawLayer { layer in
+            layer.opacity = opacity
+            
+            for port in ports {
+                let transform = projection.transform(edge: port.edge, leaf: port.leaf)
+                
+                if let opening = port.opening?.applying(transform) {
+                    layer.fill(opening, with: .color(.black))
+                    layer.stroke(opening, with: .color(.white.opacity(0.75)), lineWidth: 0.8)
+                }
+                
+                for contact in port.contacts {
+                    drawContact(&layer, contact.applying(transform))
+                }
+            }
+        }
+    }
+    
+    /// Metal pin of a connector
+    private func drawContact(_ context: inout GraphicsContext, _ contact: Path) {
+        context.fill(contact, with: .color(Color(white: 0.72)))
+    }
+    
     // MARK: - Internals
     
     private func drawInternals(_ context: inout GraphicsContext, of leaf: IntroLeaf) {
@@ -507,7 +546,7 @@ struct IntroDeviceRenderer {
     
     static let faceShades = (top: 0.15, bottom: 0.07)
     
-    private func faceShading(in bounds: CGRect, shades: (top: Double, bottom: Double)) -> GraphicsContext.Shading {
+    func faceShading(in bounds: CGRect, shades: (top: Double, bottom: Double)) -> GraphicsContext.Shading {
         .linearGradient(
             Gradient(colors: [Color(white: shades.top), Color(white: shades.bottom)]),
             startPoint: CGPoint(x: bounds.midX, y: bounds.minY),

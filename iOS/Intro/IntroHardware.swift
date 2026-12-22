@@ -17,6 +17,9 @@ struct IntroHardware {
     let buttons: IntroButtonSet
     var internals = IntroInternalsLayout.phone
     
+    /// Smart Connector of an iPad
+    var keyboard: IntroKeyboardConnector?
+    
     init(
         _ width: CGFloat,
         _ height: CGFloat,
@@ -26,7 +29,8 @@ struct IntroHardware {
         front: IntroFront,
         camera: IntroCameraLayout,
         buttons: IntroButtonSet,
-        internals: IntroInternalsLayout = .phone
+        internals: IntroInternalsLayout = .phone,
+        keyboard: IntroKeyboardConnector? = nil
     ) {
         self.width = width
         self.height = height
@@ -37,6 +41,7 @@ struct IntroHardware {
         self.camera = camera
         self.buttons = buttons
         self.internals = internals
+        self.keyboard = keyboard
     }
     
     /// Keeps the bezels and changes the display
@@ -52,7 +57,8 @@ struct IntroHardware {
             front: front,
             camera: camera,
             buttons: buttons,
-            internals: internals
+            internals: internals,
+            keyboard: keyboard
         )
     }
 }

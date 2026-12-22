@@ -29,33 +29,90 @@ extension IntroDeviceRenderer {
             var slid = layer
             slid.concatenate(slide)
             drawButtons(&slid, of: still, facingUser: false, opacity: pose.buttonOpacity)
-            drawStillBody(&slid, in: bounds, fold: pose.fold)
             
-            guard !space.showsBack else {
-                return
+            if space.showsBack {
+                drawStillBody(&slid, in: bounds, fold: pose.fold)
+            } else {
+                drawBentBody(&layer, in: space, shadedIn: bounds)
             }
-            
-            drawMovingBody(&layer, in: space, shadedIn: bounds, fold: pose.fold)
-            
-            hideHinge(
-                layer,
-                from: hinge.top.applying(space.stillTransform),
-                to: hinge.bottom.applying(space.stillTransform),
-                in: bounds,
-                opacity: 1
-            )
         }
         
         var slid = context
         slid.concatenate(slide)
-        drawStillDisplay(&slid, home: home, pose: pose, detailOpacity: detailOpacity)
+        drawStillDisplay(&slid, home: home, in: space, pose: pose)
         
         if space.showsBack {
+            drawScreenOutline(
+                slid,
+                model.screenShape().applying(front),
+                within: model.half(.right).applying(front),
+                opacity: 0.3 * detailOpacity
+            )
+            
             // The frame only fades once the device is almost open
-            drawMovingBody(&context, in: space, shadedIn: nil, fold: pose.fold)
+            drawMovingBody(&context, in: space, fold: pose.fold)
             drawCover(&context, moving.housing, cover: cover ?? home, in: space, pose: pose)
         } else {
-            drawInnerDisplay(&context, home: home, in: space, pose: pose, detailOpacity: detailOpacity)
+            drawBend(&context, home: home, in: space, shadedIn: bounds, pose: pose)
+            drawInnerDisplay(&context, home: home, in: space, pose: pose)
+            context.stroke(space.bent(model.screenShape()), with: .color(.white.opacity(0.3 * detailOpacity)), lineWidth: 0.8)
+        }
+    }
+    
+    // MARK: - Unfolded side
+    
+    /// Both halves as one block that follows the bend
+    private func drawBentBody(_ context: inout GraphicsContext, in space: IntroFoldSpace, shadedIn bounds: CGRect) {
+        let corner = CGPoint.zero
+        let near = space.place(corner)
+        let far = space.place(corner, depth: space.depth)
+        let steps = min(max(Int(hypot(far.x - near.x, far.y - near.y)), 1), 12)
+        
+        let copies = (0...steps).map { step in
+            space.bent(model.body, depth: space.depth * CGFloat(step) / CGFloat(steps))
+        }
+        
+        block(&context, copies: copies, lineOpacity: 0.85, lineWidth: 1, faceShades: Self.faceShades, faceBounds: bounds)
+    }
+    
+    /// Draws the curved part of the display in strips, each one a bit further turned than the previous one
+    private func drawBend(
+        _ context: inout GraphicsContext,
+        home: IntroScreenshot?,
+        in space: IntroFoldSpace,
+        shadedIn bounds: CGRect,
+        pose: IntroPose
+    ) {
+        // Every strip reaches under the next one, there would be thin gaps otherwise
+        let overlap: CGFloat = 0.006
+        let screen = model.screen
+        
+        for (near, far) in zip(space.bend, space.bend.dropFirst()) {
+            let area = CGRect(x: far.x - overlap, y: screen.minY, width: near.x - far.x + overlap, height: screen.height)
+            let strip = space.bent(Path(area))
+            
+            // It would show through the edges of the image
+            if pose.screenOn < 1 {
+                context.fill(strip, with: faceShading(in: bounds, shades: Self.faceShades))
+            }
+            
+            if pose.screenOn > 0 {
+                if let home {
+                    var image = context
+                    image.opacity = pose.screenOn
+                    image.clip(to: strip)
+                    image.concatenate(space.transform(from: far.x, to: near.x))
+                    drawUpright(&image, home, in: screen)
+                } else {
+                    cutOut(context, strip, opacity: pose.screenOn)
+                }
+            }
+            
+            context.fill(strip, with: .linearGradient(
+                Gradient(colors: [.black.opacity(shade(near.angle)), .black.opacity(shade(far.angle))]),
+                startPoint: space.place(CGPoint(x: near.x, y: screen.midY)),
+                endPoint: space.place(CGPoint(x: far.x, y: screen.midY))
+            ))
         }
     }
     
@@ -65,26 +122,21 @@ extension IntroDeviceRenderer {
         drawDisplayBody(&context, half(.right, fold: fold), on: IntroPlane(layer: 0, leaf: .whole), in: bounds, progress: 1, opacity: 1)
     }
     
-    private func drawStillDisplay(_ context: inout GraphicsContext, home: IntroScreenshot?, pose: IntroPose, detailOpacity: Double) {
-        let plane = IntroPlane(layer: 0, leaf: .whole)
-        let transform = projection.transform(plane)
-        
+    private func drawStillDisplay(_ context: inout GraphicsContext, home: IntroScreenshot?, in space: IntroFoldSpace, pose: IntroPose) {
         // Completely covered while folded
-        if pose.screenOn > 0, pose.fold < 1 {
-            // Reaches under the other half, there would be a thin gap otherwise
-            let area = Path(CGRect(x: model.size.width / 2 - 0.004, y: 0, width: model.size.width, height: model.size.height))
-            drawHome(context, home, on: model.screenShape(cornerScale: 1 - cornerSpill(pose)).intersection(area), plane: plane, opacity: pose.screenOn)
+        guard pose.screenOn > 0, pose.fold < 1 else {
+            return
         }
         
-        drawScreenOutline(
-            context,
-            model.screenShape().applying(transform),
-            within: model.half(.right).applying(transform),
-            opacity: 0.3 * detailOpacity
-        )
+        // Reaches under the other part, there would be a thin gap otherwise
+        let start = space.bend[0].x - 0.004
+        let area = Path(CGRect(x: start, y: 0, width: model.size.width, height: model.size.height))
+        let screen = model.screenShape(cornerScale: 1 - cornerSpill(pose)).intersection(area)
+        
+        drawHome(context, home, on: screen, plane: IntroPlane(layer: 0, leaf: .whole), opacity: pose.screenOn)
     }
     
-    private func drawMovingBody(_ context: inout GraphicsContext, in space: IntroFoldSpace, shadedIn bounds: CGRect?, fold: Double) {
+    private func drawMovingBody(_ context: inout GraphicsContext, in space: IntroFoldSpace, fold: Double) {
         let body = half(.left, fold: fold)
         
         // The outer corner moves the most
@@ -93,47 +145,31 @@ extension IntroDeviceRenderer {
         let far = corner.applying(space.projection(depth: space.depth))
         let steps = min(max(Int(hypot(far.x - near.x, far.y - near.y)), 1), 12)
         
-        var copies = (0...steps).map { step in
+        // Seen from its outer side, so the furthest copy from the display is the nearest to the user
+        let copies = (0...steps).reversed().map { step in
             body.projected(space.projection(depth: space.depth * CGFloat(step) / CGFloat(steps)))
         }
         
-        if space.showsBack {
-            copies.reverse()
-        }
-        
-        block(&context, copies: copies, lineOpacity: 0.85, lineWidth: 1, faceShades: Self.faceShades, faceBounds: bounds)
+        block(&context, copies: copies, lineOpacity: 0.85, lineWidth: 1, faceShades: Self.faceShades)
     }
     
-    private func drawInnerDisplay(
-        _ context: inout GraphicsContext,
-        home: IntroScreenshot?,
-        in space: IntroFoldSpace,
-        pose: IntroPose,
-        detailOpacity: Double
-    ) {
+    /// Flat part of the moving half
+    private func drawInnerDisplay(_ context: inout GraphicsContext, home: IntroScreenshot?, in space: IntroFoldSpace, pose: IntroPose) {
+        let end = space.bend[space.bend.count - 1].x
+        
         let screen = model.screenShape(cornerScale: 1 - cornerSpill(pose))
-            .intersection(model.half(.left))
+            .intersection(Path(CGRect(x: 0, y: 0, width: end, height: model.size.height)))
             .projected(space.displayProjection)
         
         if pose.screenOn > 0 {
             if let home {
                 drawImage(context, home, in: model.screen, on: screen, projection: space.displayProjection, shift: space.shift, opacity: pose.screenOn)
             } else {
-                var window = context
-                window.opacity = pose.screenOn
-                window.blendMode = .destinationOut
-                window.fill(screen, with: .color(.black))
+                cutOut(context, screen, opacity: pose.screenOn)
             }
         }
         
-        context.fill(screen, with: .color(.black.opacity(shade(space))))
-        
-        drawScreenOutline(
-            context,
-            model.screenShape().projected(space.displayProjection),
-            within: model.half(.left).projected(space.displayProjection),
-            opacity: 0.3 * detailOpacity
-        )
+        context.fill(screen, with: .color(.black.opacity(shade(space.angle))))
     }
     
     private func drawCover(_ context: inout GraphicsContext, _ housing: IntroHousing, cover: IntroScreenshot?, in space: IntroFoldSpace, pose: IntroPose) {
@@ -150,7 +186,7 @@ extension IntroDeviceRenderer {
             drawImage(context, cover, in: coverScreen.boundingRect, on: screen, projection: projection, shift: space.shift, opacity: pose.screenOn)
         }
         
-        context.fill(screen, with: .color(.black.opacity(shade(space))))
+        context.fill(screen, with: .color(.black.opacity(shade(space.angle))))
         context.stroke(screen, with: .color(.white.opacity(0.5)), lineWidth: 0.8)
         
         for detail in housing.details {
@@ -210,9 +246,17 @@ extension IntroDeviceRenderer {
             : RectangleCornerRadii(topLeading: hinge, bottomLeading: hinge, bottomTrailing: outer, topTrailing: outer))
     }
     
-    /// The moving half gets darker as it turns away from the user
-    private func shade(_ space: IntroFoldSpace) -> Double {
-        0.45 * sin(space.angle)
+    /// Without a snapshot the display is a window to the live view behind the intro
+    private func cutOut(_ context: GraphicsContext, _ shape: Path, opacity: Double) {
+        var window = context
+        window.opacity = opacity
+        window.blendMode = .destinationOut
+        window.fill(shape, with: .color(.black))
+    }
+    
+    /// The display gets darker as it turns away from the user
+    private func shade(_ angle: Double) -> Double {
+        0.45 * sin(angle)
     }
 }
 #endif

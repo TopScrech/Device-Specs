@@ -19,6 +19,7 @@ extension IntroModel {
             hardware ?? template.resized(toScreen: pixels, ppi: ppi),
             pixels: pixels,
             ppi: ppi,
+            hasLightning: device.dockConnector == .lightning,
             hasMagSafe: device.has(.magSafe) || (hardware == nil && !isPad),
             hasWirelessCharging: device.has(.wirelessCharging)
         )
