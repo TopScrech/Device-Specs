@@ -54,7 +54,7 @@ extension IntroDeviceRenderer {
             drawCover(&context, moving.housing, cover: cover ?? home, in: space, pose: pose)
         } else {
             drawBend(&context, home: home, in: space, shadedIn: bounds, pose: pose)
-            drawInnerDisplay(&context, home: home, in: space, pose: pose)
+            drawInnerDisplay(&context, home: home, in: space, shadedIn: bounds, pose: pose)
             context.stroke(space.bent(model.screenShape()), with: .color(.white.opacity(0.3 * detailOpacity)), lineWidth: 0.8)
         }
     }
@@ -154,12 +154,23 @@ extension IntroDeviceRenderer {
     }
     
     /// Flat part of the moving half
-    private func drawInnerDisplay(_ context: inout GraphicsContext, home: IntroScreenshot?, in space: IntroFoldSpace, pose: IntroPose) {
+    private func drawInnerDisplay(
+        _ context: inout GraphicsContext,
+        home: IntroScreenshot?,
+        in space: IntroFoldSpace,
+        shadedIn bounds: CGRect,
+        pose: IntroPose
+    ) {
         let end = space.bend[space.bend.count - 1].x
         
         let screen = model.screenShape(cornerScale: 1 - cornerSpill(pose))
             .intersection(Path(CGRect(x: 0, y: 0, width: end, height: model.size.height)))
             .projected(space.displayProjection)
+        
+        // The last strip of the bend would show through while the display is off
+        if pose.screenOn < 1 {
+            context.fill(screen, with: faceShading(in: bounds, shades: Self.faceShades))
+        }
         
         if pose.screenOn > 0 {
             if let home {
@@ -182,8 +193,8 @@ extension IntroDeviceRenderer {
         
         context.fill(screen, with: .color(Color(white: 0.03)))
         
-        if pose.screenOn > 0, let cover {
-            drawImage(context, cover, in: coverScreen.boundingRect, on: screen, projection: projection, shift: space.shift, opacity: pose.screenOn)
+        if pose.coverOn > 0, let cover {
+            drawImage(context, cover, in: coverScreen.boundingRect, on: screen, projection: projection, shift: space.shift, opacity: pose.coverOn)
         }
         
         context.fill(screen, with: .color(.black.opacity(shade(space.angle))))

@@ -25,12 +25,10 @@ enum IntroTimeline {
     /// Leaves a moment to see the assembled device before zooming in
     static let zoomStart = facingEnd + 0.45
     
-    // An unfolded device closes before zooming in, then opens on the way
+    // An unfolded device closes while its outer display turns on, then opens on the way to the user
     static let foldStart = facingEnd + 0.25
     static let foldEnd = foldStart + 0.75
-    static let coverOnStart = foldEnd - 0.05
-    static let coverOnEnd = coverOnStart + 0.4
-    static let foldedZoomStart = coverOnEnd + 0.3
+    static let foldedZoomStart = foldEnd + 0.3
     
     /// A foldable straightens while zooming in, the real display already has its angle
     static let unbendEnd = zoomStart + 0.55
@@ -71,8 +69,12 @@ enum IntroTimeline {
             pose.bend = 1 - facing
             
             // Opens together with the zoom, so both land at the same moment
-            pose.fold = progress(outroTime, from: foldStart, to: foldEnd) * (1 - pose.zoom)
-            pose.screenOn = progress(outroTime, from: coverOnStart, to: coverOnEnd)
+            let folding = progress(outroTime, from: foldStart, to: foldEnd)
+            pose.fold = folding * (1 - pose.zoom)
+            pose.coverOn = folding
+            
+            // Turns on while covered by the other half, so it is only seen while unfolding
+            pose.screenOn = pose.zoom > 0 ? 1 : 0
         } else {
             pose.bend = 1 - progress(outroTime, from: zoomStart, to: unbendEnd)
             pose.screenOn = progress(outroTime, from: screenOnStart, to: screenOnEnd)

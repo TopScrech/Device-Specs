@@ -29,6 +29,9 @@ struct IntroPose {
     /// Brightness of the Home view on the display
     var screenOn = 0.0
     
+    /// Brightness of the Home view on the outer display, only used by the outro of a foldable
+    var coverOn = 0.0
+    
     /// 1 when the display of the drawn device fills the real one
     var zoom = 0.0
 }
