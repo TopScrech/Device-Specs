@@ -23,6 +23,10 @@ struct DebugSettings: View {
                 Button(String("iPhones"), systemImage: "iphone") {
                     showIPhones = true
                 }
+
+                Button(String("Replay intro"), systemImage: "play") {
+                    store.introCompleted = false
+                }
             }
         }
         .navigationTitle(String("Debug settings"))

@@ -14,6 +14,9 @@ struct AppContainer: View {
             HomeView(assistantRequest: assistantRequest)
                 .withNavDestinations()
         }
+#if os(iOS)
+        .modifier(IntroPresenter())
+#endif
         .statusBarHidden(!store.showStatusBar)
         .preferredColorScheme(store.appearance.scheme)
         .task(id: router.actionRequest) {

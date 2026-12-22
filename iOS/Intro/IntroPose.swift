@@ -1,0 +1,29 @@
+#if os(iOS)
+/// State of the phone in a single frame, every value goes from 0 to 1
+struct IntroPose {
+    /// 0 faces the user, 1 lies on a table
+    var tilt = 0.0
+    
+    /// Separation of the display and the back housing from the internals between them
+    var gap = 0.0
+    
+    /// 0 shows the cameras, 1 the inside of the back housing
+    var backFlip = 0.0
+    
+    var innerOpacity = 0.0
+    var buttonOpacity = 1.0
+    
+    /// Opacity of everything around the display
+    var frameOpacity = 1.0
+    var calloutOpacity = 1.0
+    
+    /// 0 is the center of the intro layout, 1 the center of the whole screen
+    var centering = 0.0
+    
+    /// Brightness of the Home view on the display
+    var screenOn = 0.0
+    
+    /// 1 when the display of the drawn phone fills the real one
+    var zoom = 0.0
+}
+#endif
