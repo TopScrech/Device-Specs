@@ -29,7 +29,10 @@ extension IntroModel {
         let displayCorner = hardware.displayCorner * pixelsPerPoint * millimetersPerPixel * unit
         let bodyCorner = hardware.bodyCorner.map { $0 * unit } ?? displayCorner + screen.minX
         let body = IntroShape.rounded(CGRect(origin: .zero, size: size), corner: bodyCorner)
-        let camera = IntroCamera(hardware.camera, width: hardware.width, scale: unit)
+        
+        // Thinner devices would look like a sheet of paper
+        let depthScale = max(hardware.depth * unit / (8.75 / 78), 0.32)
+        let camera = IntroCamera(hardware.camera, width: hardware.width, scale: unit, depthScale: depthScale)
         
         var housing = IntroHousing(
             body: body,
@@ -71,8 +74,7 @@ extension IntroModel {
         self.screen = screen
         screenCorners = .init(displayCorner)
         
-        // Thinner devices would look like a sheet of paper
-        depthScale = max(hardware.depth * unit / (8.75 / 78), 0.32)
+        self.depthScale = depthScale
         
         cutout = Self.cutout(hardware.front, screen: screen)
         frontDetails = hardware.front == .homeButton ? Self.homeButton(size: size, screen: screen, unit: unit) : []

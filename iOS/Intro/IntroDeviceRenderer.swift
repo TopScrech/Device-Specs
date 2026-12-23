@@ -277,7 +277,7 @@ struct IntroDeviceRenderer {
             drawBase(&context)
             
             for detail in camera.details {
-                solid(&context, detail, on: plane, from: camera.baseHeight, to: camera.baseHeight + 0.008, lineOpacity: 0.6)
+                solid(&context, detail, on: plane, from: camera.baseHeight, to: camera.detailHeight, lineOpacity: 0.6)
             }
             
             if let microphone = camera.microphone {

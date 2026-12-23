@@ -9,6 +9,10 @@ extension IntroModel {
         static let height: CGFloat = 117.8
         static let unit = 1 / half
         
+        /// Thickness compared to the proportions of an iPhone 18 Pro Max
+        static let openDepth: CGFloat = 0.55
+        static let closedDepth: CGFloat = 1.2
+        
         /// Distance from the left edge of the open device to the outer display
         static let coverOffset = open - half
         
@@ -59,7 +63,7 @@ extension IntroModel {
         let camera = IntroHousing(
             body: half(body, leftHalf),
             cavity: cavity(leftHalf),
-            camera: IntroCamera(.iPhoneDuo(isFolded: false), width: Duo.half, scale: unit),
+            camera: IntroCamera(.iPhoneDuo, width: Duo.half, scale: unit, depthScale: Duo.openDepth),
             magSafe: IntroMagSafe(center: CGPoint(x: Duo.magSafeCenter.x * unit, y: Duo.magSafeCenter.y * unit), scale: unit)
         )
         
@@ -91,7 +95,7 @@ extension IntroModel {
         
         return IntroModel(
             size: size,
-            depthScale: 0.55,
+            depthScale: Duo.openDepth,
             body: body,
             screen: screen,
             screenCorners: screenCorners,
@@ -129,7 +133,7 @@ extension IntroModel {
         let housing = IntroHousing(
             body: IntroShape.rounded(bounds, corners: back),
             cavity: Self.cavity(bounds, corners: back, inset: 2.7 * unit),
-            camera: IntroCamera(.iPhoneDuo(isFolded: true), width: Duo.half, scale: unit),
+            camera: IntroCamera(.iPhoneDuo, width: Duo.half, scale: unit, depthScale: Duo.closedDepth),
             magSafe: IntroMagSafe(center: CGPoint(x: Duo.magSafeCenter.x * unit, y: Duo.magSafeCenter.y * unit), scale: unit)
         )
         
@@ -145,7 +149,7 @@ extension IntroModel {
         
         return IntroModel(
             size: size,
-            depthScale: 1.2,
+            depthScale: Duo.closedDepth,
             body: body,
             screen: screen,
             screenCorners: screenCorners,
