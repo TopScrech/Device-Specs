@@ -33,8 +33,4 @@ final class VisionIntroPart {
         edges?.model?.materials = [VisionIntroMaterials.line(brightness: 0.82 + 0.18 * value)]
         details?.model?.materials = [VisionIntroMaterials.line(brightness: 0.34 + 0.4 * value)]
     }
-    
-    func setFacesOpacity(_ opacity: Double) {
-        faces?.setIntroOpacity(opacity)
-    }
 }

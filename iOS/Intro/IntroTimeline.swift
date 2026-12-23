@@ -38,7 +38,7 @@ enum IntroTimeline {
     }
     
     /// `folds` closes an unfolded device in the outro
-    static func pose(at time: Double, outroTime: Double, folds: Bool = false) -> IntroPose {
+    static func pose(at time: Double, outroTime: Double, folds: Bool) -> IntroPose {
         let tilt = tilt(at: time)
         
         guard outroTime > 0 else {

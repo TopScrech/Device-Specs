@@ -85,8 +85,7 @@ struct VisionIntroContour {
     static func roundedRect(
         center: SIMD2<Float> = .zero,
         size: SIMD2<Float>,
-        cornerRadius: Float,
-        rotation: Float = 0
+        cornerRadius: Float
     ) -> Self {
         let half = size / 2
         let radius = min(cornerRadius, half.x, half.y)
@@ -101,8 +100,6 @@ struct VisionIntroContour {
             return left + left.reversed().map { SIMD2(-$0.x, $0.y) }
         }
         
-        let turn = simd_float2x2(columns: (SIMD2(cos(rotation), sin(rotation)), SIMD2(-sin(rotation), cos(rotation))))
-        
-        return Self(upper: edge(1), lower: edge(-1)).map { center + turn * $0 }
+        return Self(upper: edge(1), lower: edge(-1)).map { center + $0 }
     }
 }

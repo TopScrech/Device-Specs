@@ -40,16 +40,10 @@ final class BatteryVM {
         setupNotifications()
     }
     
-    // Disable battery monitoring
+    // Monitoring stays on, it is shared by the whole app and other views may still need it
     @MainActor
     deinit {
         batteryNotificationTasks.forEach { $0.cancel() }
-        
-#if os(watchOS)
-        WKInterfaceDevice.current().isBatteryMonitoringEnabled = false
-#else
-        UIDevice.current.isBatteryMonitoringEnabled = false
-#endif
     }
     
     var voltage: String {

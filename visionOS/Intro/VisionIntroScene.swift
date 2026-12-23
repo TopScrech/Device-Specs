@@ -3,6 +3,14 @@ import SwiftUI
 
 /// Moves everything inside the RealityView
 final class VisionIntroScene {
+    /// Everything a frame depends on
+    private struct Frame: Equatable {
+        let time: Double
+        let outroTime: Double
+        let fit: Double
+        let batteryLevel: Double
+    }
+    
     let root = Entity()
     
     private static let exploded = VisionIntroTimeline.pose(at: VisionIntroTimeline.firstCallout, outroTime: 0)
@@ -19,6 +27,7 @@ final class VisionIntroScene {
     private let battery: VisionIntroBattery
     private let accessories = Entity()
     private let content = Entity()
+    private var frame: Frame?
     private var callouts: [(step: VisionIntroStep, entity: VisionIntroCalloutEntity)] = []
     
     init(vm: VisionIntroVM) throws {
@@ -38,21 +47,31 @@ final class VisionIntroScene {
         root.addChild(content)
         root.position.z = Self.depth
         
-        for callout in vm.callouts {
+        for step in vm.steps {
             let entity = VisionIntroCalloutEntity(
-                callout,
-                anchor: anchor(of: callout.step),
-                offset: Self.labelOffset(of: callout.step)
+                step,
+                vm: vm,
+                anchor: anchor(of: step),
+                offset: Self.labelOffset(of: step)
             )
             
             content.addChild(entity.entity)
-            callouts.append((callout.step, entity))
+            callouts.append((step, entity))
         }
         
         update()
     }
     
     func update() {
+        let frame = Frame(time: vm.time, outroTime: vm.outroTime, fit: vm.fit, batteryLevel: vm.batteryLevel)
+        
+        // Nothing moves while the intro waits for the button
+        guard frame != self.frame else {
+            return
+        }
+        
+        self.frame = frame
+        
         let pose = vm.pose
         
         root.scale = SIMD3(repeating: Float(vm.fit))
@@ -72,7 +91,7 @@ final class VisionIntroScene {
             
             if callout.step == .battery {
                 battery.setGlow(glow)
-                battery.setFill(vm.batteryLevel * VisionIntroTimeline.batteryFill(index, at: vm.time))
+                battery.setFill(frame.batteryLevel * VisionIntroTimeline.batteryFill(index, at: vm.time))
             } else {
                 headset.setGlow(glow, for: callout.step)
             }

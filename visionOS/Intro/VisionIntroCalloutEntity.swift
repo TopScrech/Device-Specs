@@ -10,10 +10,10 @@ final class VisionIntroCalloutEntity {
     private let label = Entity()
     private let offset: SIMD3<Float>
     
-    init(_ callout: VisionIntroCallout, anchor: SIMD3<Float>, offset: SIMD3<Float>) {
+    init(_ step: VisionIntroStep, vm: VisionIntroVM, anchor: SIMD3<Float>, offset: SIMD3<Float>) {
         self.offset = offset
         
-        let isBattery = callout.step == .battery
+        let isBattery = step == .battery
         
         dot = ModelEntity(
             mesh: .generateSphere(radius: 0.0017),
@@ -26,7 +26,7 @@ final class VisionIntroCalloutEntity {
         )
         line.orientation = simd_quatf(from: [0, 1, 0], to: simd_normalize(offset))
         
-        label.components.set(ViewAttachmentComponent(rootView: VisionIntroCalloutView(callout: callout)))
+        label.components.set(ViewAttachmentComponent(rootView: VisionIntroCalloutView(vm: vm, step: step)))
         
         if offset.y == 0 {
             label.position = offset + SIMD3(offset.x < 0 ? -0.034 : 0.034, 0, 0)

@@ -1,19 +1,19 @@
 import ScrechKit
 
 struct VisionIntroCalloutView: View {
-    let callout: VisionIntroCallout
-    
-    private var isBattery: Bool {
-        callout.step == .battery
-    }
+    let vm: VisionIntroVM
+    let step: VisionIntroStep
     
     var body: some View {
+        // Read here, so the battery level stays up to date
+        let callout = vm.callout(for: step)
+        
         VStack(spacing: 2) {
-            Text(callout.value)
+            Text(callout?.value ?? "-")
                 .title3(.bold)
-                .foregroundStyle(isBattery ? .green : .white)
+                .foregroundStyle(step == .battery ? .green : .white)
             
-            Text(callout.caption)
+            Text(step.category.uppercased())
                 .caption2()
                 .tracking(1.5)
                 .foregroundStyle(.gray)

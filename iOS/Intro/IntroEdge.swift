@@ -2,7 +2,7 @@
 import CoreGraphics
 
 /// Edge of the device as seen from behind
-enum IntroEdge: CaseIterable {
+enum IntroEdge {
     case left, right, top, bottom
     
     /// Point on a plane parallel to the edge

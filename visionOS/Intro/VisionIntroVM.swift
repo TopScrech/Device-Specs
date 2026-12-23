@@ -6,7 +6,9 @@ final class VisionIntroVM {
     private let memory = MemoryVM()
     
     let model = VisionIntroModel.current
-    private(set) var callouts: [VisionIntroCallout] = []
+    
+    /// Specs known when the intro starts, their values can still change
+    private(set) var steps: [VisionIntroStep] = []
     
     @ObservationIgnored private(set) var time = 0.0
     @ObservationIgnored private var onFinish: (() -> Void)?
@@ -21,6 +23,10 @@ final class VisionIntroVM {
     
     var pose: VisionIntroPose {
         VisionIntroTimeline.pose(at: time, outroTime: outroTime)
+    }
+    
+    var callouts: [VisionIntroCallout] {
+        steps.compactMap(callout)
     }
     
     var deviceName: String {
@@ -51,14 +57,14 @@ final class VisionIntroVM {
     
     private var total: Double {
         VisionIntroTimeline.total(
-            calloutCount: callouts.count,
-            hasBattery: callouts.contains { $0.step == .battery }
+            calloutCount: steps.count,
+            hasBattery: steps.contains(.battery)
         )
     }
     
     init() {
         memory.getDiskInfo()
-        callouts = VisionIntroStep.allCases.compactMap(callout)
+        steps = VisionIntroStep.allCases.filter { callout(for: $0) != nil }
     }
     
     /// Shows the exploded view right away
@@ -85,7 +91,8 @@ final class VisionIntroVM {
             return
         }
         
-        time += delta
+        // Stops once everything is on screen, so the scene has nothing to redraw
+        time = min(time + delta, total + VisionIntroTimeline.settleDuration)
         
         if !isReady, time >= total {
             isReady = true
@@ -101,7 +108,7 @@ final class VisionIntroVM {
         isLeaving = true
     }
     
-    private func callout(for step: VisionIntroStep) -> VisionIntroCallout? {
+    func callout(for step: VisionIntroStep) -> VisionIntroCallout? {
         let value: String? = switch step {
         case .camera: model?.camera
         case .processor: model.map { "\($0.chip) + \($0.coprocessor)" }

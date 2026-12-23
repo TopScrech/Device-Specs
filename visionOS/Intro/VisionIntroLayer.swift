@@ -1,5 +1,5 @@
 /// Layers of the headset from front to back
-enum VisionIntroLayer: CaseIterable {
+enum VisionIntroLayer {
     case glass, sensors, boards, optics, frame, seal
     
     /// Position in the exploded view, relative to its centre

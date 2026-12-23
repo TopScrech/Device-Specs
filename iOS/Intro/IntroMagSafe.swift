@@ -3,9 +3,8 @@ import SwiftUI
 
 /// MagSafe has the same size on every iPhone, its tail points down
 struct IntroMagSafe {
-    /// Millimeters from the center to the edge of the ring and to the end of the tail
+    /// Millimeters from the center to the edge of the ring
     static let radius: CGFloat = 27.3
-    static let tail: CGFloat = 50
     
     // Outside, flat marks on the back glass
     let ring: Path

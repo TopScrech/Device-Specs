@@ -9,6 +9,9 @@ enum VisionIntroTimeline {
     static let calloutDuration = 0.45
     static let batteryDuration = 0.9
     
+    /// The last highlight is gone by then
+    static let settleDuration = 0.5
+    
     // Outro, counted from the tap on the button
     static let mergeStart = 0.1
     static let mergeEnd = 0.95

@@ -256,7 +256,6 @@
             "Settings/iPhones/IPhoneSpecs.swift",
             "Utils/ListLink.swift",
             "Utils/MetricKitManager.swift",
-            "Utils/SpecsButton.swift",
             "iOS.plist",
           ],
         }, {
@@ -351,7 +350,6 @@
             "Settings/iPhones/IPhoneSpecs.swift",
             "Utils/ListLink.swift",
             "Utils/MetricKitManager.swift",
-            "Utils/SpecsButton.swift",
             "iOS.plist",
           ],
         }, {
