@@ -75,6 +75,12 @@
       },
     }, {
       "kind": "remote",
+      "repository": "https://github.com/TopScrech/SafariCover",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    }, {
+      "kind": "remote",
       "repository": "https://github.com/TopScrech/LaunchAtLogin",
       "version": {
         "up-to-next-major-version": "1.0.0",
@@ -212,6 +218,7 @@
             "Sections/Tests/UWB/UWBTestView.swift",
             "Settings/AppearanceSettings.swift",
             "Settings/DebugSettings.swift",
+            "Settings/PrivacyPolicyButton.swift",
             "Settings/SettingsView.swift",
             "Settings/iPhones/IPhoneCardView.swift",
             "Settings/iPhones/IPhoneDetailView.swift",
@@ -433,6 +440,7 @@
             "Sections/Tests/UWB/UWBTestView.swift",
             "Settings/AppearanceSettings.swift",
             "Settings/DebugSettings.swift",
+            "Settings/PrivacyPolicyButton.swift",
             "Settings/SettingsView.swift",
             "Settings/iPhones/IPhoneCardView.swift",
             "Settings/iPhones/IPhoneDetailView.swift",
@@ -615,6 +623,10 @@
           "product-name": "FanControlAd",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "package": "SafariCover",
+          "product-name": "SafariCover",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "ScrechKit",
           "product-name": "ScrechKit",
           "build-phase": { "build-phase": "frameworks" },
@@ -770,6 +782,10 @@
         }, {
           "package": "Device",
           "product-name": "Device",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SafariCover",
+          "product-name": "SafariCover",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "ScrechKit",

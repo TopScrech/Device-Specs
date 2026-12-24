@@ -38,6 +38,10 @@ struct SettingsView: View {
             } footer: {
                 Text("Issue reports, feature requests & contributions are always welcome!")
             }
+            
+            Section {
+                PrivacyPolicyButton()
+            }
         }
         .navigationTitle("Settings")
         .toolbar {
