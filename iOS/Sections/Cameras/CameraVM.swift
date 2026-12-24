@@ -5,6 +5,9 @@ import Device
 final class CameraVM {
     private(set) var cameras: [Camera] = []
     
+    /// Capture hardware support, regardless of regional availability
+    static let hasAppleReferenceImage = Device.current.has(.appleReferenceImage)
+    
     static let hasLidar = Device.current.has(.lidar)
     let hasLidarText = hasLidar ? "LiDAR" : ""
     

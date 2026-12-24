@@ -141,6 +141,7 @@ enum IPhoneSpecs {
             case .wirelessCharging: "Wireless charging"
             case .fiveG: "5G"
             case .dynamicIsland: "Dynamic Island"
+            case .appleReferenceImage: "Apple Reference Image"
             }
         }.sorted().joined(separator: ", ")
     }

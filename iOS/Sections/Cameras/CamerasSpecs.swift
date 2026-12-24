@@ -14,6 +14,14 @@ struct CameraSpecs: View {
     var body: some View {
         List {
             Section {
+                LabeledContent {
+                    Text(CameraVM.hasAppleReferenceImage.yesOrNo())
+                } label: {
+                    Label("Apple Reference Image", image: "custom.reference.image")
+                }
+            }
+            
+            Section {
                 Picker("Position", selection: $position) {
                     Text("Front")
                         .tag("Front")
