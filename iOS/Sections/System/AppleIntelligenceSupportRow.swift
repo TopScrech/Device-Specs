@@ -10,9 +10,9 @@ struct AppleIntelligenceSupportRow: View {
             Label {
                 Text("Image Playground")
             } icon: {
-                Image(systemName: "siri")
-                    .foregroundStyle(.primary)
-                    .symbolRenderingMode(.multicolor)
+                Image(.imagePlayground)
+                    .resizable()
+                    .frame(32)
             }
         }
         .padding(.vertical, 5)

@@ -24,9 +24,9 @@ struct PrivateCloudComputeSupport: View {
             Label {
                 Text("Private Cloud Compute")
             } icon: {
-                Image(systemName: isSupported ? "icloud" : "icloud.slash")
-                    .foregroundStyle(.primary)
-                    .symbolRenderingMode(.multicolor)
+                Image(.privateCloudCompute)
+                    .resizable()
+                    .frame(32)
             }
         }
         .padding(.vertical, 5)
