@@ -17,7 +17,8 @@ struct CameraSpecs: View {
                 LabeledContent {
                     Text(CameraVM.hasAppleReferenceImage.yesOrNo())
                 } label: {
-                    Label("Apple Reference Image", image: "custom.reference.image")
+                    Label("Apple Reference Image", image: "custom.reference.image.fill")
+                        .foregroundStyle(.primary)
                 }
             }
             
