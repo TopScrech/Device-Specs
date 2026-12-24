@@ -2,11 +2,20 @@ import SwiftUI
 
 struct SystemSpecs: View {
     @Environment(SystemVM.self) private var vm
+#if os(iOS)
+    @Environment(SoftwareUpdateVM.self) private var softwareUpdate
+#endif
     
     var body: some View {
         List {
             Section {
+#if os(iOS)
+                LabeledContent("Operating system") {
+                    SystemVersionText(SystemVM.operatingSystem, update: softwareUpdate.update?.title)
+                }
+#else
                 LabeledContent("Operating system", value: SystemVM.operatingSystem)
+#endif
                 LabeledContent("Build", value: SystemVM.buildNumber)
             }
             
@@ -69,5 +78,8 @@ struct SystemSpecs: View {
         SystemSpecs()
     }
     .environment(SystemVM())
+#if os(iOS)
+    .environment(SoftwareUpdateVM())
+#endif
     .darkSchemePreferred()
 }

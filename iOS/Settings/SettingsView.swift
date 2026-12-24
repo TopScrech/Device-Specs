@@ -1,6 +1,8 @@
 import ScrechKit
 
 struct SettingsView: View {
+    @EnvironmentObject private var store: ValueStore
+    
     let githubURL = URL(string: "https://github.com/TopScrech/Device-Specs")!
     
     var body: some View {
@@ -13,6 +15,11 @@ struct SettingsView: View {
                     openSettings()
                 }
                 .foregroundStyle(.foreground)
+            }
+            
+            Section {
+                Toggle("Check for beta software", systemImage: "arrow.down.circle", isOn: $store.checkBetaSoftware)
+                    .foregroundStyle(.foreground)
             }
             
             Section {
