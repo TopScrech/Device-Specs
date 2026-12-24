@@ -9,16 +9,16 @@ struct HomeCompactGrid: View {
             }
             
             GridRow {
-                HomeProcessorCard()
-                
-                HomeMemoryCard()
-            }
-            
-            GridRow {
                 HomeSystemCard()
                     .gridCellColumns(2)
             }
-            
+
+            GridRow {
+                HomeProcessorCard()
+
+                HomeMemoryCard()
+            }
+
             GridRow {
                 HomeStorageCard()
                     .gridCellColumns(2)
