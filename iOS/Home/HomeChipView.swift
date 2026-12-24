@@ -1,70 +1,75 @@
 import ScrechKit
 
-/// Chip package with the chip family on top and its tier below, such as "A20" and "PRO"
+/// Chip tile with the chip family on top and its tier below in the same size, such as "A20" and "Pro"
 struct HomeChipView: View {
     private let family: String
     private let tier: String?
+    private let style: HomeChipStyle
     
     init(_ name: String) {
         let parts = name.split(separator: " ", maxSplits: 1)
-        family = String(parts.first ?? "")
-        tier = parts.count > 1 ? String(parts[1]).uppercased() : nil
+        let family = String(parts.first ?? "")
+        let tier = parts.count > 1 ? String(parts[1]) : nil
+        
+        self.family = family
+        self.tier = tier
+        style = HomeChipStyle(family: family, tier: tier)
     }
     
-    @ScaledMetric private var size = 84.0
+    @ScaledMetric private var scaledSize = 120.0
+    
+    /// Capped so the tile still fits its card at large text sizes on narrow iPhones
+    private var size: Double {
+        min(scaledSize, 132)
+    }
+    
+    /// One string, so both lines always shrink together
+    private var title: AttributedString {
+        var title = AttributedString(family)
+        title.foregroundColor = .white
+        
+        if let tier {
+            var secondLine = AttributedString("\n" + tier)
+            secondLine.foregroundColor = style.tierColor
+            title += secondLine
+        }
+        
+        return title
+    }
     
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
-            .fill(
-                LinearGradient(
-                    colors: [Color(white: 0.26), Color(white: 0.12)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
-                    .strokeBorder(.white.opacity(0.18))
-            }
-            .overlay {
-                VStack(spacing: 0) {
-                    Text(family)
-                        .title(.bold)
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [.yellow, .orange],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                    
-                    if let tier {
-                        Text(tier)
-                            .caption2(.bold)
-                            .foregroundStyle(.white.opacity(0.7))
-                    }
-                }
-                .lineLimit(1)
-                .minimumScaleFactor(0.4)
-                .padding(size * 0.1)
-            }
+        let shape = RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+        
+        Text(title)
+            .font(.system(size: size * (tier == nil ? 0.36 : 0.27), weight: .semibold))
+            .multilineTextAlignment(.center)
+            .lineLimit(tier == nil ? 1 : 2)
+            .minimumScaleFactor(0.4)
+            .padding(size * 0.08)
             .frame(width: size, height: size)
-            .padding(size * HomeChipPins.inset)
-            .background {
-                HomeChipPins()
+            .background(style.fill, in: shape)
+            .overlay {
+                shape
+                    .strokeBorder(style.rim, lineWidth: size * (style.hasGlow ? 0.017 : 0.012))
             }
-            .environment(\.colorScheme, .dark)
+            .background {
+                if style.hasGlow {
+                    shape
+                        .stroke(style.rim, lineWidth: size * 0.08)
+                        .blur(radius: size * 0.09)
+                }
+            }
             .accessibilityHidden(true)
     }
 }
 
 #Preview {
-    HStack {
-        HomeChipView("A20 Pro")
-        
-        HomeChipView("M5")
-        
-        HomeChipView("A15 Bionic")
+    let names = ["A19", "A15 Bionic", "A10X Fusion", "A20 Pro", "A17 Pro", "M5", "M4 Max", "Unknown"]
+    
+    LazyVGrid(columns: [GridItem(), GridItem()], spacing: 32) {
+        ForEach(names, id: \.self) {
+            HomeChipView($0)
+        }
     }
     .padding()
     .darkSchemePreferred()
