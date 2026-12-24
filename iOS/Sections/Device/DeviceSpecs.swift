@@ -43,7 +43,11 @@ struct DeviceSpecs: View {
 #if os(iOS)
                 LabeledContent("Wireless Charging", value: DeviceVM.hasWirelessCharging.yesOrNo())
                 LabeledContent("MagSafe", value: DeviceVM.isMagsafeSupported.yesOrNo())
+#endif
+#if os(iOS) || os(watchOS)
                 LabeledContent("5G", value: DeviceVM.supports5G.yesOrNo())
+#endif
+#if os(iOS)
                 LabeledContent("Dynamic Island", value: DeviceVM.hasDynamicIsland.yesOrNo())
                 LabeledContent("Dock connector", value: DeviceVM.dockConnector)
                 LabeledContent("Force Touch", value: vm.isForceTouchAvailable)

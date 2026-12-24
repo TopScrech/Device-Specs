@@ -59,9 +59,12 @@ final class DeviceVM {
 
     private static let liveHardwareIdentifier = Device.current.identifier
 
+#if os(iOS) || os(watchOS)
+    static let supports5G = Device.current.has(.fiveG)
+#endif
+
 #if os(iOS)
     static let hasWirelessCharging = Device.current.has(.wirelessCharging)
-    static let supports5G = Device.current.has(.fiveG)
     static let hasDynamicIsland = Device.current.has(.dynamicIsland)
 #endif
     
