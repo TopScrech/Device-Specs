@@ -17,6 +17,8 @@ struct SettingsView: View {
                 .foregroundStyle(.foreground)
             }
             
+            AppIconSettings()
+            
             Section {
                 Toggle("Check for beta software", systemImage: "arrow.down.circle", isOn: $store.checkBetaSoftware)
                     .foregroundStyle(.foreground)
