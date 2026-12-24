@@ -1,5 +1,6 @@
 import ScrechKit
 import AutoUpdate
+import FanControlAd
 
 struct HomeView: View {
 #if os(iOS)
@@ -27,13 +28,11 @@ struct HomeView: View {
     @State private var alertUpdate = false
     @State private var updateChecker = AppStoreUpdateChecker(appID: 6624303981)
     
-    private let url = URL(string: "https://fancontrol.dev?source=device-specs")!
-    
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
                 if !store.debugMode {
-                    AdView("FanControl", subtitle: "Keep Your Mac Cool and Quiet", url: url)
+                    FanControlAdView(source: "device-specs")
                 }
                 
                 Group {

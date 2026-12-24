@@ -51,6 +51,12 @@
       },
     }, {
       "kind": "remote",
+      "repository": "https://github.com/TopScrech/FanControl-ad",
+      "version": {
+        "up-to-next-major-version": "1.0.0",
+      },
+    }, {
+      "kind": "remote",
       "repository": "https://github.com/TopScrech/ScrechKit",
       "version": {
         "up-to-next-major-version": "1.0.18",
@@ -137,7 +143,6 @@
             "Chat/Tools/GetNetworkInfo.swift",
             "Chat/Tools/GetStorageInfo.swift",
             "Chat/Tools/GetSystemInfo.swift",
-            "Home/AdView.swift",
             "Home/HomeAccessibilityCard.swift",
             "Home/HomeBatteryRing.swift",
             "Home/HomeCameraCard.swift",
@@ -229,7 +234,6 @@
             "Chat/Tools/GetCameraInfo.swift",
             "Chat/Tools/GetDeviceInfo.swift",
             "Chat/Tools/GetDisplayInfo.swift",
-            "Home/AdView.swift",
             "Home/HomeAccessibilityCard.swift",
             "Home/HomeBatteryRing.swift",
             "Home/HomeCameraCard.swift",
@@ -347,7 +351,6 @@
             "Chat/Tools/GetNetworkInfo.swift",
             "Chat/Tools/GetStorageInfo.swift",
             "Chat/Tools/GetSystemInfo.swift",
-            "Home/AdView.swift",
             "Home/HomeAccessibilityCard.swift",
             "Home/HomeBatteryRing.swift",
             "Home/HomeCameraCard.swift",
@@ -606,6 +609,10 @@
         }, {
           "package": "ScrechCam",
           "product-name": "ScrechCam",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "FanControl-ad",
+          "product-name": "FanControlAd",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "ScrechKit",
