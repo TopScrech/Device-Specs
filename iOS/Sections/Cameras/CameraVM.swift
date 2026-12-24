@@ -8,6 +8,26 @@ final class CameraVM {
     static let hasLidar = Device.current.has(.lidar)
     let hasLidarText = hasLidar ? "LiDAR" : ""
     
+#if os(iOS)
+    /// Largest photo resolution of the back wide camera, in whole megapixels
+    static var mainCameraMegapixels: Int? {
+        ValueStore.debugValue(liveMainCameraMegapixels, override: 48)
+    }
+    
+    private static let liveMainCameraMegapixels: Int? = {
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
+            return nil
+        }
+        
+        let pixels = device.formats
+            .flatMap(\.supportedMaxPhotoDimensions)
+            .map { Int($0.width) * Int($0.height) }
+            .max()
+        
+        return pixels.map { $0 / 1_000_000 }
+    }()
+#endif
+    
     init() {
         test()
     }

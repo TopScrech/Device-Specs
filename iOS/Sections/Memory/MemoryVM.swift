@@ -15,6 +15,11 @@ final class MemoryVM {
     private var liveFreeDisk = ""
     private var liveFreeDiskForImportantUsage = ""
     private var liveFreeDiskForOpportunisticUsage = ""
+    private var liveUsedRAMSize = ""
+    private var liveFreeDiskSize = ""
+    private var liveUsedDiskSize = ""
+    private var liveRAMUsage: Double?
+    private var liveDiskUsage: Double?
     
     var totalRAM: String {
         ValueStore.debugValue(liveTotalRAM, override: "12 GB")
@@ -46,6 +51,28 @@ final class MemoryVM {
 
     var freeDiskForOpportunisticUsage: String {
         ValueStore.debugValue(liveFreeDiskForOpportunisticUsage, override: "512 GB (25%)")
+    }
+    
+    var usedRAMSize: String {
+        ValueStore.debugValue(liveUsedRAMSize, override: "6 GB")
+    }
+    
+    var freeDiskSize: String {
+        ValueStore.debugValue(liveFreeDiskSize, override: "512 GB")
+    }
+    
+    var usedDiskSize: String {
+        ValueStore.debugValue(liveUsedDiskSize, override: "1.5 TB")
+    }
+    
+    /// Share of RAM in use, from 0 to 1
+    var ramUsage: Double? {
+        ValueStore.debugValue(liveRAMUsage, override: 0.5)
+    }
+    
+    /// Share of storage in use, from 0 to 1
+    var diskUsage: Double? {
+        ValueStore.debugValue(liveDiskUsage, override: 0.75)
     }
     
     init() {
@@ -95,6 +122,8 @@ final class MemoryVM {
         
         liveUsedRAM = format(Int(totalMemory), Int(usedMemory))
         liveFreeRAM = format(Int(totalMemory), Int(freeMemory))
+        liveUsedRAMSize = formatBytes(usedMemory)
+        liveRAMUsage = totalMemory > 0 ? Double(usedMemory) / Double(totalMemory) : nil
     }
     
     // Storage
@@ -152,6 +181,7 @@ final class MemoryVM {
             let usedCapacity = max(0, totalCapacity - clampedAvailableCapacity)
             
             liveFreeDisk = format(totalCapacity, clampedAvailableCapacity)
+            liveFreeDiskSize = formatBytes(clampedAvailableCapacity)
 #else
             let clampedAvailableCapacityForOpportunisticUsage = max(0, min(Int(availableCapacityForOpportunisticUsage), totalCapacity))
             let clampedAvailableCapacityForImportantUsage = max(0, min(Int(availableCapacityForImportantUsage), totalCapacity))
@@ -162,10 +192,13 @@ final class MemoryVM {
             let usedCapacity = max(0, totalCapacity - clampedAvailableCapacityForImportantUsage)
             
             liveFreeDisk = format(totalCapacity, clampedAvailableCapacityForImportantUsage)
+            liveFreeDiskSize = formatBytes(clampedAvailableCapacityForImportantUsage)
 #endif
             
             liveTotalDisk = formatBytes(totalCapacity)
             liveUsedDisk = format(totalCapacity, usedCapacity)
+            liveUsedDiskSize = formatBytes(usedCapacity)
+            liveDiskUsage = Double(usedCapacity) / Double(totalCapacity)
         } catch {
             liveFreeDisk = "Error"
             liveTotalDisk = "Error"

@@ -8,6 +8,7 @@ struct HomeView: View {
 
     @Environment(NavState.self) private var nav
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     
     let assistantRequest: Int
     
@@ -27,19 +28,6 @@ struct HomeView: View {
     
     private let url = URL(string: "https://fancontrol.dev?source=device-specs")!
     
-    private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
-    ]
-    
-    private var networkType: String {
-        connectivity.type.replacing("\n", with: " + ")
-    }
-    
-    private var networkDetail: String {
-        connectivity.ssid ?? connectivity.linkQuality ?? connectivity.pathStatus ?? ""
-    }
-    
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
@@ -47,77 +35,21 @@ struct HomeView: View {
                     AdView("FanControl", subtitle: "Keep Your Mac Cool and Quiet", url: url)
                 }
                 
-                HomeViewCard("Device", icon: "info.circle", value: DeviceVM.deviceIdentifier, detail: Text(DeviceVM.hardwareIdentifier)) {
-                    DeviceSpecs()
-                        .environment(device)
-                }
-                
-                LazyVGrid(columns: columns, spacing: 12) {
-                    HomeViewCard("System", icon: "apple.terminal", value: SystemVM.operatingSystem, detail: Text("\(Text("Build")) \(SystemVM.buildNumber)")) {
-                        SystemSpecs()
-                            .environment(system)
-                    }
-                    
-                    HomeViewCard("Display", icon: "iphone", value: DisplayVM.diagonalSize, detail: Text(verbatim: "\(DisplayVM.refreshRate) Hz")) {
-                        DisplaySpecs()
-                            .environment(display)
-                    }
-                    
-                    HomeViewCard("Processor", icon: "cpu", value: ProcessorVM.cpuName, detail: Text(verbatim: ProcessorVM.techNode)) {
-                        ProcessorSpecs()
-                            .environment(processor)
-                    }
-                    
-                    HomeViewBatteryCard()
-                        .environment(battery)
-                    
-                    HomeViewCard("Storage", icon: "internaldrive", value: memory.totalDisk, detail: Text("\(Text("Free")) \(memory.freeDisk)")) {
-                        MemorySpecs()
-                            .environment(memory)
-                    }
-                    
-                    HomeViewCard("RAM", icon: "memorychip", value: memory.totalRAM, detail: Text("\(Text("Used")) \(memory.usedRAM)")) {
-                        MemorySpecs()
-                            .environment(memory)
-                    }
-                    
-                    HomeViewCard("Network", icon: "network", value: networkType, detail: Text(verbatim: networkDetail)) {
-                        NetworkSpecs()
-                            .environment(connectivity)
-                    }
-                    
-                    HomeViewCard("Camera", icon: "camera", value: camera.hasLidarText, detail: Text(verbatim: " ")) {
-                        CameraSpecs()
-                            .environment(camera)
+                Group {
+                    if horizontalSizeClass == .regular {
+                        HomeRegularGrid()
+                    } else {
+                        HomeCompactGrid()
                     }
                 }
-                
-                VStack(spacing: 0) {
-                    HomeRow("Accessibility", icon: "accessibility") {
-                        AccessibilitySpecs()
-                    }
-                    
-                    Divider()
-                        .padding(.leading, 50)
-                    
-                    Button {
-                        nav.navigate(.toSensors)
-                    } label: {
-                        HomeRowLabel("Sensors", icon: "barometer")
-                    }
-                    .buttonStyle(.plain)
-                    
-                    Divider()
-                        .padding(.leading, 50)
-                    
-                    Button {
-                        nav.navigate(.toTests)
-                    } label: {
-                        HomeRowLabel("Tests", icon: "testtube.2")
-                    }
-                    .buttonStyle(.plain)
-                }
-                .homeSurface()
+                .environment(battery)
+                .environment(processor)
+                .environment(display)
+                .environment(system)
+                .environment(device)
+                .environment(memory)
+                .environment(connectivity)
+                .environment(camera)
             }
             .padding(.horizontal)
             .padding(.bottom)

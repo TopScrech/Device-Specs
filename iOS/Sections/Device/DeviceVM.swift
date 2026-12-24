@@ -17,8 +17,28 @@ final class DeviceVM {
 #endif
     }
 
+    private static var isDebugDeviceDuo: Bool {
+        Device.current.identifier == "iPhone19,4"
+    }
+
     private static var debugDeviceName: String {
-        isDebugDevicePad ? "iPad Pro 13-inch (M5)" : "iPhone 18 Pro Max"
+        if isDebugDevicePad {
+            "iPad Pro 13-inch (M5)"
+        } else if isDebugDeviceDuo {
+            "iPhone Duo"
+        } else {
+            "iPhone 18 Pro Max"
+        }
+    }
+
+    private static var debugHardwareIdentifier: String {
+        if isDebugDevicePad {
+            "iPad17,4"
+        } else if isDebugDeviceDuo {
+            "iPhone19,4"
+        } else {
+            "iPhone19,7"
+        }
     }
 
     static var deviceName: String {
@@ -34,7 +54,7 @@ final class DeviceVM {
     }
 
     static var hardwareIdentifier: String {
-        ValueStore.debugValue(liveHardwareIdentifier, override: isDebugDevicePad ? "iPad17,4" : "iPhone19,7")
+        ValueStore.debugValue(liveHardwareIdentifier, override: debugHardwareIdentifier)
     }
 
     private static let liveHardwareIdentifier = Device.current.identifier

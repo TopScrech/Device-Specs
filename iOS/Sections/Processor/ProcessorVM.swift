@@ -50,6 +50,10 @@ final class ProcessorVM {
         info.processorCount
     }
     
+    var coreCount: Int {
+        ValueStore.debugValue(cores, override: Device.current.identifier.hasPrefix("iPad") ? 10 : 6)
+    }
+    
     var activeCores: Int {
         info.activeProcessorCount
     }

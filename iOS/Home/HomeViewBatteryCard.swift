@@ -1,10 +1,6 @@
-import SwiftUI
+import ScrechKit
 
 struct HomeViewBatteryCard: View {
-#if os(iOS)
-    @ObservedObject private var store = ValueStore.shared
-#endif
-
     @Environment(BatteryVM.self) private var battery
     
     private var level: Int? {
@@ -15,25 +11,40 @@ struct HomeViewBatteryCard: View {
         return level
     }
     
-    private var stateColor: Color {
-        if battery.batteryState == "Charging" {
-            .green
-        } else if battery.lowPowerMode {
+    private var ringColor: Color {
+        if battery.lowPowerMode {
             .yellow
+        } else if let level, level <= 20 {
+            .red
         } else {
-            .secondary
+            .green
         }
     }
     
     var body: some View {
-        HomeViewCard(
-            "Battery",
-            icon: battery.batteryState == "Charging" ? "battery.100percent.bolt" : battery.icon,
-            value: level == nil ? "N/a" : battery.batteryLevel,
-            detail: Text(LocalizedStringKey(battery.batteryState)).foregroundStyle(stateColor)
-        ) {
+        HomeCardLink {
             BatterySpecs()
                 .environment(battery)
+        } label: {
+            HStack(spacing: 16) {
+                HomeBatteryRing(level: level, color: ringColor)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    HomeCardHeader("Battery")
+                    
+                    Text(LocalizedStringKey(battery.batteryState))
+                        .title2(.bold)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    
+                    if battery.lowPowerMode {
+                        Text("Low Power Mode")
+                            .footnote()
+                            .foregroundStyle(.yellow)
+                    }
+                }
+            }
+            .frame(maxHeight: .infinity)
         }
     }
 }
