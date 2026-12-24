@@ -4,7 +4,7 @@ import FoundationModels
 @available(iOS 26, *)
 struct GetBatteryInfo: Tool {
     let name = "getBatteryInfo"
-    let description = "Gets the current battery level, battery state, and Low Power Mode status of this device"
+    let description = "Gets the current battery level, battery state, Low Power Mode status, capacity, energy, and voltage of this device"
     
     @Generable
     struct Arguments {}
@@ -13,10 +13,14 @@ struct GetBatteryInfo: Tool {
         let snapshot = await MainActor.run {
             let device = UIDevice.current
             device.isBatteryMonitoringEnabled = true
+            let vm = BatteryVM()
             
             return (
                 level: Double(device.batteryLevel),
-                state: batteryStateDescription(device.batteryState)
+                state: batteryStateDescription(device.batteryState),
+                capacity: vm.capacity,
+                energyCapacity: vm.energyCapacity,
+                voltage: vm.voltage
             )
         }
         
@@ -28,7 +32,10 @@ struct GetBatteryInfo: Tool {
             level: level,
             formattedLevel: formattedLevel,
             state: snapshot.state,
-            lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled
+            lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled,
+            capacity: snapshot.capacity,
+            energyCapacity: snapshot.energyCapacity,
+            voltage: snapshot.voltage
         )
     }
     

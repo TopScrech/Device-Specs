@@ -14,4 +14,13 @@ struct BatteryInfo {
     
     @Guide(description: "Is the device in low power mode or not")
     let lowPowerMode: Bool
+    
+    @Guide(description: "Rated battery capacity, represented in mAh, or Unknown when unavailable")
+    let capacity: String
+    
+    @Guide(description: "Rated battery energy, represented in Wh, or Unknown when unavailable")
+    let energyCapacity: String
+    
+    @Guide(description: "Battery voltage, or Unknown when unavailable")
+    let voltage: String
 }

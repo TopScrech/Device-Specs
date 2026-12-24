@@ -48,7 +48,10 @@ final class ChatVM {
             GetCPUInfo(),
             GetStorageInfo(),
             GetMemoryInfo(),
-            GetBatteryInfo()
+            GetBatteryInfo(),
+            GetNetworkInfo(),
+            GetAppleIntelligenceInfo(),
+            GetAccessibilityInfo()
         ]
 #else
         tools = [
@@ -59,7 +62,10 @@ final class ChatVM {
             GetStorageInfo(),
             GetMemoryInfo(),
             GetBatteryInfo(),
-            GetCameraInfo()
+            GetCameraInfo(),
+            GetNetworkInfo(),
+            GetAppleIntelligenceInfo(),
+            GetAccessibilityInfo()
         ]
 #endif
         let history: ChatHistory?

@@ -18,7 +18,11 @@ struct GetDeviceInfo: Tool {
             dockConnector: DeviceVM.dockConnector,
             hasDymanicIsland: DeviceVM.hasDynamicIsland,
             support5G: DeviceVM.supports5G,
-            supportWirelessCharging: DeviceVM.hasWirelessCharging
+            supportWirelessCharging: DeviceVM.hasWirelessCharging,
+            waterResistance: DeviceVM.waterResistance,
+            waterResistanceDescription: DeviceVM.waterResistanceDescription,
+            releaseDate: DeviceVM.releaseDate,
+            hardwareIdentifier: DeviceVM.hardwareIdentifier
         )
     }
 }

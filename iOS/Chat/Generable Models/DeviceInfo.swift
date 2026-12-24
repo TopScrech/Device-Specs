@@ -30,4 +30,16 @@ struct DeviceInfo {
     
     @Guide(description: "Wireless charging support")
     let supportWirelessCharging: Bool
+    
+    @Guide(description: "Water resistance rating, or Unknown when unavailable")
+    let waterResistance: String
+    
+    @Guide(description: "Explanation of the water resistance rating, or Unknown when unavailable")
+    let waterResistanceDescription: String
+    
+    @Guide(description: "Release date of this device model, or Unknown when unavailable")
+    let releaseDate: String
+    
+    @Guide(description: "Hardware identifier, such as iPhone17,1")
+    let hardwareIdentifier: String
 }

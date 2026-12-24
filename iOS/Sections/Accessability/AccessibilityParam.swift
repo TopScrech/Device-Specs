@@ -3,10 +3,10 @@ import SwiftUI
 struct AccessibilityParam: Identifiable {
     let id = UUID()
     
-    let name: LocalizedStringKey
+    let name: LocalizedStringResource
     let isEnabled: Bool?
     
-    init(_ name: LocalizedStringKey, isEnabled: Bool? = nil) {
+    init(_ name: LocalizedStringResource, isEnabled: Bool? = nil) {
         self.name = name
         self.isEnabled = isEnabled
     }

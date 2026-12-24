@@ -12,6 +12,12 @@ struct CPUInfo {
     @Guide(description: "Clock speed of the CPU")
     let clockSpeed: String
     
+    @Guide(description: "Total number of CPU cores")
+    let coreCount: Int
+    
+    @Guide(description: "Instruction set of the CPU")
+    let instructionSet: String
+    
     @Guide(description: "Amount of neural engine cores")
     let neuralEngineCores: String
     

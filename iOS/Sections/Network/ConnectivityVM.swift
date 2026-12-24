@@ -44,6 +44,14 @@ final class ConnectivityVM {
         }
     }
     
+    /// Returns once the first network path is processed
+    func fetchCurrentStatus() async {
+        for await path in NWPathMonitor() {
+            await updateNetworkStatus(path)
+            return
+        }
+    }
+    
     private func updateNetworkStatus(_ path: NWPath) async {
         await getWiFiInfo()
         

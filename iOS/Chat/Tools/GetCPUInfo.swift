@@ -9,10 +9,14 @@ struct GetCPUInfo: Tool {
     struct Arguments {}
     
     func call(arguments: Arguments) async throws -> CPUInfo {
-        await CPUInfo(
+        let vm = await ProcessorVM()
+        
+        return await CPUInfo(
             name: ProcessorVM.cpuName,
             technode: ProcessorVM.techNode,
             clockSpeed: ProcessorVM.clockSpeed,
+            coreCount: vm.cores,
+            instructionSet: vm.instructionSet,
             neuralEngineCores: ProcessorVM.neuralEngineCores,
             neuralEngineTOPS: ProcessorVM.neuralEngineTOPS
         )

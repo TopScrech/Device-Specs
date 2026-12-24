@@ -9,7 +9,7 @@ final class AccessibilityVM {
             accessibilityParams
         } else {
             accessibilityParams.filter {
-                "\($0.name)".localizedStandardContains(filter)
+                String(localized: $0.name).localizedStandardContains(filter)
             }
         }
     }

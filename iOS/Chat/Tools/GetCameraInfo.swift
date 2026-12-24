@@ -10,7 +10,8 @@ struct GetCameraInfo: Tool {
     
     func call(arguments: Arguments) async throws -> CameraInfo {
         await CameraInfo(
-            hasLidar: CameraVM.hasLidar
+            hasLidar: CameraVM.hasLidar,
+            supportsAppleReferenceImage: CameraVM.hasAppleReferenceImage
         )
     }
 }
