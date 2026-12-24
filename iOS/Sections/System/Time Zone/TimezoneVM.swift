@@ -24,6 +24,10 @@ final class TimezoneVM {
         time.isDaylightSavingTime()
     }
     
+    var showsDaylightSavingTime: Bool {
+        isDaylightSavingTime || nextDaylightSavingTimeTransition != nil
+    }
+    
     var daylightSavingTimeOffset: String {
         let offset = time.daylightSavingTimeOffset()
         

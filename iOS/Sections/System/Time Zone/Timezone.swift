@@ -14,13 +14,19 @@ struct Timezone: View {
             LabeledContent("Time zone data version", value: vm.timeZoneDataVersion)
             LabeledContent("Autoupdating current", value: vm.autoupdatingCurrent)
             
-            if vm.isDaylightSavingTime {
+            if vm.showsDaylightSavingTime {
                 Section("Daylight saving time") {
-                    if let date = vm.nextDaylightSavingTimeTransition?.formatted() {
-                        LabeledContent("Next transition", value: date)
+                    if let date = vm.nextDaylightSavingTimeTransition {
+                        LabeledContent("Next transition", value: date.formatted())
+                        
+                        LabeledContent("Time remaining") {
+                            Text(date, style: .relative)
+                        }
                     }
                     
-                    LabeledContent("Time offset", value: vm.daylightSavingTimeOffset)
+                    if vm.isDaylightSavingTime {
+                        LabeledContent("Time offset", value: vm.daylightSavingTimeOffset)
+                    }
                 }
             }
             
