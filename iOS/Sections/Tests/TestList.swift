@@ -23,6 +23,10 @@ struct TestList: View {
                 HapticTests()
             }
             
+            ListLink("Microphone", icon: "mic") {
+                MicTestView()
+            }
+            
             if #available(iOS 18, *) {
                 Button("Touchscreen", systemImage: "hand.draw") {
                     isTouchTestPresented = true
