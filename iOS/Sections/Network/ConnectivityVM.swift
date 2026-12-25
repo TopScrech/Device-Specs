@@ -30,6 +30,9 @@ final class ConnectivityVM {
     private(set) var supportsIPv6 = false
     private(set) var supportsDNS = false
     private(set) var lowDataMode = false
+    private(set) var isExpensive = false // Cellular or Personal Hotspot
+    private(set) var isVPNDetected = false
+    private(set) var dnsServers: [String] = []
     private(set) var linkQuality: String?
     
     init() {
@@ -62,11 +65,22 @@ final class ConnectivityVM {
         supportsIPv6 = path.supportsIPv6
         supportsDNS = path.supportsDNS
         lowDataMode = path.isConstrained
+        isExpensive = path.isExpensive
+        isVPNDetected = usesTunnel(path)
+        dnsServers = path.status == .satisfied ? DNSServers.fetch() : []
         
         if #available(anyAppleOS 26, *) {
             linkQuality = networkLinkQualityText(path.linkQuality)
         } else {
             linkQuality = nil
+        }
+    }
+    
+    /// There is no public API to detect a VPN of another app, so this looks for a tunnel on the current path
+    /// System tunnels are not listed there, and neither are VPNs that route only some of the traffic
+    private func usesTunnel(_ path: NWPath) -> Bool {
+        path.availableInterfaces.contains { interface in
+            ["utun", "ipsec", "ppp"].contains { interface.name.hasPrefix($0) }
         }
     }
     

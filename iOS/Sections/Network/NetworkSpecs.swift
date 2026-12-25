@@ -20,6 +20,11 @@ struct NetworkSpecs: View {
             
             LabeledContent("Subnet mask", value: network.subnetMask)
             
+            if !connectivity.dnsServers.isEmpty {
+                LabeledContent("DNS servers", value: connectivity.dnsServers.joined(separator: "\n"))
+                    .multilineTextAlignment(.trailing)
+            }
+            
             Section {
                 LabeledContent("Network type", value: connectivity.type)
                 
@@ -68,6 +73,8 @@ struct NetworkSpecs: View {
                     LabeledContent("IPv6 support", value: connectivity.supportsIPv6.yesOrNo())
                     LabeledContent("DNS support", value: connectivity.supportsDNS.yesOrNo())
                     LabeledContent("Low Data Mode", value: connectivity.lowDataMode.yesOrNo())
+                    LabeledContent("Expensive connection", value: connectivity.isExpensive.yesOrNo())
+                    LabeledContent("VPN detected", value: connectivity.isVPNDetected.yesOrNo())
                     
                     if let linkQuality = connectivity.linkQuality {
                         LabeledContent("Link quality", value: linkQuality)

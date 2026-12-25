@@ -1,0 +1,5 @@
+module CResolv [system] {
+    header "CResolv.h"
+    link "resolv"
+    export *
+}
