@@ -9,6 +9,11 @@ struct ProcessorSpecs: View {
                 LabeledContent("CPU", value: ProcessorVM.cpuName)
                 LabeledContent("Microarchitecture", value: vm.microArch)
                 LabeledContent("Technology node", value: ProcessorVM.techNode)
+                
+                if let transistorCount = ProcessorVM.transistorCount {
+                    LabeledContent("Transistors", value: transistorCount)
+                }
+                
                 LabeledContent("Architecture", value: vm.arch)
                 LabeledContent("Core count", value: "\(vm.cores) (\(vm.activeCores) active)")
                 LabeledContent("Max. clock speed", value: ProcessorVM.clockSpeed)

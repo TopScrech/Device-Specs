@@ -36,6 +36,10 @@ final class ProcessorVM {
         ProcessorVM.cpu?.techNode ?? "Unknown"
     }
     
+    static var transistorCount: String? {
+        ProcessorVM.cpu?.transistorCount
+    }
+    
     static var clockSpeed: String {
         ProcessorVM.cpu?.maxClockSpeed ?? "Unknown"
     }
