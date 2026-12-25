@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import Device
 
 @Observable
@@ -57,6 +58,16 @@ final class DisplayVM {
         return "Unknown"
 #endif
     }
+
+#if os(iOS) || os(tvOS)
+    /// Headroom is the peak HDR brightness relative to SDR white, 1 when the display is SDR only
+    static var supportsHDR: Bool? {
+        activeScreen.map { $0.potentialEDRHeadroom > 1 }
+    }
+
+    /// Whether the device can play HDR video, which does not imply an HDR panel
+    static var supportsHDRPlayback: Bool { AVPlayer.eligibleForHDRPlayback }
+#endif
 
     static var roundedCorners: Bool { Device.current.has(.roundedDisplayCorners) }
 

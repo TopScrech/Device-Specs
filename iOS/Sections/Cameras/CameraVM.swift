@@ -51,6 +51,7 @@ final class CameraVM {
         var position = ""
         var exposure = ""
         var colorSpace = ""
+        var photoHDR: HDRGeneration?
         
         let apperture = numberToString(device.lensAperture)
         let manufacturer = device.manufacturer
@@ -95,9 +96,11 @@ final class CameraVM {
         switch device.position {
         case .back:
             position = "Back"
+            photoHDR = Device.current.cameraHDR?.rear
             
         case .front:
             position = "Front"
+            photoHDR = Device.current.cameraHDR?.front
             
         default:
             position = "Unknown"
@@ -111,6 +114,7 @@ final class CameraVM {
             colorSpace: colorSpace,
             iso: iso,
             manufacturer: manufacturer,
+            photoHDR: photoHDR?.name ?? "-",
             formats: formats
         )
     }

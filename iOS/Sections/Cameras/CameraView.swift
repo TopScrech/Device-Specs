@@ -12,6 +12,9 @@ struct CameraView: View {
             LabeledContent("Apperture", value: camera.lensApperture)
             LabeledContent("Exposure", value: camera.exposure)
             LabeledContent("Color space", value: camera.colorSpace)
+            LabeledContent("HDR photos", value: camera.photoHDR)
+            LabeledContent("HDR video", value: camera.hdrVideo ?? false.yesOrNo())
+            LabeledContent("Extended dynamic range video", value: camera.supportsExtendedDynamicRangeVideo.yesOrNo())
             LabeledContent("ISO", value: camera.iso)
             LabeledContent("Manufacturer", value: camera.manufacturer)
             

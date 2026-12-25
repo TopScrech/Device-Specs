@@ -10,7 +10,38 @@ struct Camera: Identifiable {
     let colorSpace: String
     let iso: String
     let manufacturer: String
+    let photoHDR: String
     let formats: [AVCaptureDevice.Format]
+    
+    /// Largest 10-bit HLG format and its highest frame rate, nil when the camera cannot record HDR video
+    var hdrVideo: String? {
+        let hdrFormats = formats.filter {
+            $0.supportedColorSpaces.contains(.HLG_BT2020)
+        }
+        
+        // Prefer 16:9, since larger 4:3 and square formats are not the advertised video resolutions
+        let wideFormats = hdrFormats.filter {
+            let size = CMVideoFormatDescriptionGetDimensions($0.formatDescription)
+            return size.width * 9 == size.height * 16
+        }
+        
+        let modes = (wideFormats.isEmpty ? hdrFormats : wideFormats).map {
+            let size = CMVideoFormatDescriptionGetDimensions($0.formatDescription)
+            let fps = $0.videoSupportedFrameRateRanges.map(\.maxFrameRate).max() ?? 0
+            return (width: Int(size.width), height: Int(size.height), fps: Int(fps.rounded()))
+        }
+        
+        let best = modes.max {
+            ($0.width * $0.height, $0.fps) < ($1.width * $1.height, $1.fps)
+        }
+        
+        return best.map { "\($0.width) x \($0.height) (\($0.fps) fps)" }
+    }
+    
+    /// Dual-exposure EDR video, a separate feature from 10-bit HDR
+    var supportsExtendedDynamicRangeVideo: Bool {
+        formats.contains(where: \.isVideoHDRSupported)
+    }
     
     var bestFormat: AVCaptureDevice.Format? {
         // Sort formats by highest frame rate first, then by highest resolution

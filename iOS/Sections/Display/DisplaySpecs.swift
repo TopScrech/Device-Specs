@@ -35,6 +35,11 @@ struct DisplaySpecs: View {
 #if !os(watchOS)
             LabeledContent("Refresh rate", value: DisplayVM.refreshRate)
 #endif
+#if os(iOS)
+            LabeledContent("HDR display", value: DisplayVM.supportsHDR.yesOrNo())
+            
+            LabeledContent("HDR playback", value: DisplayVM.supportsHDRPlayback.yesOrNo())
+#endif
             
             LabeledContent("Rounded corners", value: DisplayVM.roundedCorners.yesOrNo())
 
