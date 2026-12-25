@@ -3,6 +3,7 @@ import ScrechKit
 
 struct MPCSessionConstants {
     nonisolated static let kKeyIdentity = "identity"
+    nonisolated static let kKeyInviteToken = "inviteToken"
 }
 
 class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, MCNearbyServiceAdvertiserDelegate {
@@ -18,7 +19,11 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
     private let mcBrowser: MCNearbyServiceBrowser
     private nonisolated let identityString: String
     private nonisolated let maxNumPeers: Int
+    private let inviteToken = UUID().uuidString
     private var isRunning = false
+    
+    // Visible peers this device is responsible for inviting
+    private var peersToInvite: Set<MCPeerID> = []
     
     init(service: String, identity: String, maxPeers: Int) {
         serviceString = service
@@ -27,7 +32,10 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
         
         mcAdvertiser = MCNearbyServiceAdvertiser(
             peer: localPeerID,
-            discoveryInfo: [MPCSessionConstants.kKeyIdentity: identityString],
+            discoveryInfo: [
+                MPCSessionConstants.kKeyIdentity: identityString,
+                MPCSessionConstants.kKeyInviteToken: inviteToken
+            ],
             serviceType: serviceString
         )
         
@@ -57,6 +65,7 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
         }
 
         isRunning = false
+        peersToInvite.removeAll()
         mcAdvertiser.stopAdvertisingPeer()
         mcBrowser.stopBrowsingForPeers()
     }
@@ -96,7 +105,33 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
         
         if mcSession.connectedPeers.count < maxNumPeers {
             start()
+            retryInvite(peerID)
         }
+    }
+    
+    // The browser reports a visible peer only once, so failed invites have to be retried manually
+    private func retryInvite(_ peerID: MCPeerID) {
+        guard peersToInvite.contains(peerID) else {
+            return
+        }
+        
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            self?.invite(peerID)
+        }
+    }
+    
+    private func invite(_ peerID: MCPeerID) {
+        guard
+            isRunning,
+            peersToInvite.contains(peerID),
+            !mcSession.connectedPeers.contains(peerID),
+            mcSession.connectedPeers.count < maxNumPeers
+        else {
+            return
+        }
+        
+        mcBrowser.invitePeer(peerID, to: mcSession, withContext: nil, timeout: 10)
     }
     
     private func handleSessionStateChange(_ state: MCSessionState, peerID: MCPeerID) {
@@ -127,20 +162,24 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
         failureHandler?("Unable to advertise peer, check Local Network access")
     }
     
-    private nonisolated func handleFoundPeer(
-        _ peerID: MCPeerID,
-        browser: MCNearbyServiceBrowser,
-        info: [String: String]?
-    ) {
-        guard let identityValue = info?[MPCSessionConstants.kKeyIdentity] else {
+    private func handleFoundPeer(_ peerID: MCPeerID, info: [String: String]?) {
+        guard isRunning, info?[MPCSessionConstants.kKeyIdentity] == identityString else {
             return
         }
         
-        let isConnectedToPeer = mcSession.connectedPeers.contains { $0 == peerID }
-        
-        if identityValue == identityString && !isConnectedToPeer && mcSession.connectedPeers.count < maxNumPeers {
-            browser.invitePeer(peerID, to: mcSession, withContext: nil, timeout: 10)
+        // Both devices discover each other, but simultaneous invites collide and time out,
+        // so only the one with the greater token sends it
+        // Older app versions have no token and are always invited
+        if let peerToken = info?[MPCSessionConstants.kKeyInviteToken], inviteToken <= peerToken {
+            return
         }
+        
+        peersToInvite.insert(peerID)
+        invite(peerID)
+    }
+    
+    private func handleLostPeer(_ peerID: MCPeerID) {
+        peersToInvite.remove(peerID)
     }
     
     // MARK: - `MCSessionDelegate`
@@ -179,11 +218,15 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
     
     // MARK: - `MCNearbyServiceBrowserDelegate`.
     nonisolated internal func browser(_ browser: MCNearbyServiceBrowser, foundPeer peerID: MCPeerID, withDiscoveryInfo info: [String: String]?) {
-        handleFoundPeer(peerID, browser: browser, info: info)
+        Task { @MainActor [weak self] in
+            self?.handleFoundPeer(peerID, info: info)
+        }
     }
     
     nonisolated internal func browser(_ browser: MCNearbyServiceBrowser, lostPeer peerID: MCPeerID) {
-        // The sample app intentional omits this implementation
+        Task { @MainActor [weak self] in
+            self?.handleLostPeer(peerID)
+        }
     }
     
     nonisolated internal func browser(_ browser: MCNearbyServiceBrowser, didNotStartBrowsingForPeers error: any Error) {
