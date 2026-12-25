@@ -2,6 +2,7 @@ import ScrechKit
 
 struct TestList: View {
     @State private var sheetCamera = false
+    @State private var isTouchTestPresented = false
     
     var body: some View {
         List {
@@ -20,6 +21,17 @@ struct TestList: View {
             
             ListLink("Haptic feedback", icon: "hand.tap") {
                 HapticTests()
+            }
+            
+            if #available(iOS 18, *) {
+                Button("Touchscreen", systemImage: "hand.draw") {
+                    isTouchTestPresented = true
+                }
+                .foregroundStyle(.foreground)
+                // Covers the whole screen, as a pushed page would be closed by swiping back
+                .fullScreenCover(isPresented: $isTouchTestPresented) {
+                    TouchTestView()
+                }
             }
             
             Section {
