@@ -1,55 +1,79 @@
 import ScrechKit
 
 struct TestList: View {
+    @Environment(NavState.self) private var nav
+    
     @State private var sheetCamera = false
     @State private var isTouchTestPresented = false
     
     var body: some View {
-        List {
-            Section {
-                AuthTest()
-            }
-            
-            Button("Camera", systemImage: "camera") {
-                sheetCamera = true
-            }
-            .foregroundStyle(.foreground)
-            
-            ColorTestList()
-            
-            TorchTest()
-            
-            ListLink("Haptic feedback", icon: "hand.tap") {
-                HapticTests()
-            }
-            
-            ListLink("Microphone", icon: "mic") {
-                MicTestView()
-            }
-            
-            if #available(iOS 18, *) {
-                Button("Touchscreen", systemImage: "hand.draw") {
-                    isTouchTestPresented = true
+        ScrollView {
+            VStack(spacing: 12) {
+                ColorSwatchesCard()
+                
+                TestGrid {
+                    AuthTestCard()
+                    
+                    NavigationLink {
+                        NFCTestView()
+                    } label: {
+                        TestLabel(
+                            "NFC",
+                            icon: "wave.3.right",
+                            detail: NFCTestVM.isSupported ? nil : "Unsupported"
+                        )
+                    }
+                    .disabled(!NFCTestVM.isSupported)
+                    
+                    if #available(iOS 18, *) {
+                        Button {
+                            isTouchTestPresented = true
+                        } label: {
+                            TestLabel("Touchscreen", icon: "hand.draw")
+                        }
+                        // Covers the whole screen, as a pushed page would be closed by swiping back
+                        .fullScreenCover(isPresented: $isTouchTestPresented) {
+                            TouchTestView()
+                        }
+                    }
+                    
+                    NavigationLink {
+                        HapticTests()
+                    } label: {
+                        TestLabel("Haptic feedback", icon: "hand.tap")
+                    }
+                    
+                    NavigationLink {
+                        MicTestView()
+                    } label: {
+                        TestLabel("Microphone", icon: "mic")
+                    }
+                    
+                    Button {
+                        sheetCamera = true
+                    } label: {
+                        TestLabel("Camera", icon: "camera")
+                    }
+                    
+                    TorchTest()
+                    
+                    Button {
+                        nav.navigate(.toUwbTest)
+                    } label: {
+                        TestLabel(
+                            "Ultra Wideband",
+                            icon: "location.viewfinder",
+                            detail: DeviceCapabilities.isUltraWidebandAvailable ? nil : "Unsupported"
+                        )
+                    }
+                    .disabled(!DeviceCapabilities.isUltraWidebandAvailable)
                 }
-                .foregroundStyle(.foreground)
-                // Covers the whole screen, as a pushed page would be closed by swiping back
-                .fullScreenCover(isPresented: $isTouchTestPresented) {
-                    TouchTestView()
-                }
+                .buttonStyle(.plain)
             }
-            
-            Section {
-                NavigationLink(value: NavDestinations.toUwbTest) {
-                    Label("Ultra Wideband", systemImage: "location.viewfinder")
-                }
-                .disabled(!DeviceCapabilities.isUltraWidebandAvailable)
-                .foregroundStyle(.primary)
-            } footer: {
-                if !DeviceCapabilities.isUltraWidebandAvailable {
-                    Text("This device is not UWB-capable")
-                }
-            }
+            .padding(.horizontal)
+            .padding(.bottom)
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("Tests")
         .scrollIndicators(.never)
         .sheet($sheetCamera) {
@@ -63,4 +87,5 @@ struct TestList: View {
         TestList()
     }
     .darkSchemePreferred()
+    .environment(NavState())
 }

@@ -1,4 +1,4 @@
-import SwiftUI
+import ScrechKit
 
 struct HapticButton: View {
     private let name: String
@@ -12,10 +12,23 @@ struct HapticButton: View {
     @State private var trigger = false
     
     var body: some View {
-        Button(name) {
+        Button {
             trigger.toggle()
+        } label: {
+#if os(iOS)
+            Text(name)
+                .headline()
+                .multilineTextAlignment(.leading)
+                .homeCard()
+#else
+            Text(name)
+#endif
         }
         .sensoryFeedback(feedback, trigger: trigger)
+#if os(iOS)
+        .buttonStyle(.plain)
+#else
         .foregroundStyle(.foreground)
+#endif
     }
 }

@@ -8,21 +8,24 @@ struct TorchTest: View {
     }
     
     var body: some View {
-        Section {
-            Button("Flashlight", systemImage: icon) {
-                torch.toggleTorch()
-            }
-            .foregroundStyle(.foreground)
-#if targetEnvironment(simulator)
-            .disabled(true)
-#endif
+        Button {
+            torch.toggleTorch()
+        } label: {
+            TestLabel("Flashlight", icon: icon, tint: torch.isTorchOn ? .yellow : nil)
         }
+        .buttonStyle(.plain)
+        .animation(.easeOut(duration: 0.15), value: torch.isTorchOn)
+        .accessibilityAddTraits(torch.isTorchOn ? .isSelected : [])
+#if targetEnvironment(simulator)
+        .disabled(true)
+#endif
     }
 }
 
 #Preview {
-    List {
+    TestGrid {
         TorchTest()
     }
+    .padding()
     .darkSchemePreferred()
 }

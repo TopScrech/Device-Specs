@@ -1,4 +1,4 @@
-import SwiftUI
+import ScrechKit
 
 struct HapticTests: View {
     private let feedbacks: [String: SensoryFeedback] = [
@@ -13,24 +13,38 @@ struct HapticTests: View {
         "Level change": .levelChange,
         "Selection": .selection,
         "Impact": .impact,
-        "Impacrt (rigid)": .impact(flexibility: .rigid),
-        "Impacrt (soft)": .impact(flexibility: .soft),
-        "Impacrt (solid)": .impact(flexibility: .solid)
+        "Impact (rigid)": .impact(flexibility: .rigid),
+        "Impact (soft)": .impact(flexibility: .soft),
+        "Impact (solid)": .impact(flexibility: .solid)
     ]
     
     var body: some View {
-        List {
-            Section {
-                ForEach(feedbacks.sorted(by: { $0.key < $1.key }), id: \.key) { key, feedback in
-                    HapticButton(key, feedback: feedback)
+        Group {
+#if os(iOS)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    TestGrid {
+                        HapticButtons(feedbacks)
+                    }
+                    
+                    Text("Not all platforms will play feedback in response to certain types")
+                        .footnote()
+                        .secondary()
+                        .padding(.horizontal)
                 }
-                
-                if #available(iOS 17.5, watchOS 10.5, *) {
-                    HapticButton("Path complete", feedback: .pathComplete)
-                }
-            } footer: {
-                Text("Not all platforms will play feedback in response to certain types")
+                .padding(.horizontal)
+                .padding(.bottom)
             }
+            .background(Color(.systemGroupedBackground))
+#else
+            List {
+                Section {
+                    HapticButtons(feedbacks)
+                } footer: {
+                    Text("Not all platforms will play feedback in response to certain types")
+                }
+            }
+#endif
         }
         .navigationTitle("Haptic Feedback")
         .scrollIndicators(.never)
