@@ -17,8 +17,8 @@ struct LocaleList: View {
             Section {
                 LabeledContent("System region", value: vm.region)
                 LabeledContent("Containing region", value: vm.containingRegion)
-                LabeledContent("ISO region", value: vm.isISORegion.yesOrNo())
                 LabeledContent("Continent", value: vm.continent)
+                LabeledContent("ISO region", value: vm.isISORegion.yesOrNo())
             }
             
             Section {

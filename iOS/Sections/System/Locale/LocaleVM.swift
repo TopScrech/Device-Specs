@@ -13,11 +13,7 @@ final class LocaleVM {
     }
     
     var containingRegion: String {
-        guard let id = loc.region?.containingRegion?.identifier else {
-            return "-"
-        }
-        
-        return loc.localizedString(forRegionCode: id) ?? id
+        localizedName(loc.region?.containingRegion)
     }
     
     var isISORegion: Bool? {
@@ -29,7 +25,7 @@ final class LocaleVM {
     }
     
     var continent: String {
-        loc.region?.continent?.identifier ?? "-"
+        localizedName(loc.region?.continent)
     }
     
     var hourCycle: String {
@@ -110,5 +106,13 @@ final class LocaleVM {
     
     var preferredLangs: [String] {
         Locale.preferredLanguages
+    }
+    
+    private func localizedName(_ region: Locale.Region?) -> String {
+        guard let id = region?.identifier else {
+            return "-"
+        }
+        
+        return loc.localizedString(forRegionCode: id) ?? id
     }
 }
