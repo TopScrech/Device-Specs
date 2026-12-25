@@ -49,7 +49,10 @@ final class LocaleVM {
     }
     
     var firstDayOfWeek: String {
-        loc.firstDayOfWeek.rawValue
+        var calendar = loc.calendar
+        calendar.locale = loc
+        
+        return calendar.standaloneWeekdaySymbols[calendar.firstWeekday - 1].localizedCapitalized
     }
     
     var decimalSeparator: String {
