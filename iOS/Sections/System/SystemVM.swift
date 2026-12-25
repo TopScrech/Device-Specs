@@ -5,14 +5,6 @@ final class SystemVM {
     private(set) var systemUptime = "N/a"
     private(set) var systemActiveTime = "N/a"
     
-    var multitaskingSupported: Bool {
-#if os(watchOS)
-        false
-#else
-        UIDevice.current.isMultitaskingSupported
-#endif
-    }
-    
     static let timeZone = TimeZone.current.abbreviation()
     
     var lang: String {

@@ -55,8 +55,6 @@ struct SystemSpecs: View {
             .numericTransition()
             
             Section {
-                LabeledContent("Multitasking", value: vm.multitaskingSupported.yesOrNo())
-                
                 NavigationLink {
                     Timezone()
                 } label: {
