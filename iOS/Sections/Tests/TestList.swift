@@ -25,6 +25,12 @@ struct TestList: View {
                     }
                     .disabled(!NFCTestVM.isSupported)
                     
+                    NavigationLink {
+                        SpeedTestView()
+                    } label: {
+                        TestLabel("Network speed", icon: "speedometer")
+                    }
+                    
                     if #available(iOS 18, *) {
                         Button {
                             isTouchTestPresented = true
