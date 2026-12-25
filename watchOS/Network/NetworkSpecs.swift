@@ -18,7 +18,7 @@ struct NetworkSpecs: View {
             }
         }
         .navigationTitle("Network")
-        .refreshable {
+        .refreshableTask {
             await network.getIPAddresses()
         }
     }
