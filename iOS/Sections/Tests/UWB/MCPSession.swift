@@ -79,6 +79,15 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
         sendData(data: data, peers: mcSession.connectedPeers, mode: .reliable)
     }
     
+    /// For frequent updates, where a lost one does not matter
+    func sendLiveDataToAllPeers(data: Data) {
+        guard !mcSession.connectedPeers.isEmpty else {
+            return
+        }
+        
+        sendData(data: data, peers: mcSession.connectedPeers, mode: .unreliable)
+    }
+    
     func sendData(data: Data, peers: [MCPeerID], mode: MCSessionSendDataMode) {
         do {
             try mcSession.send(data, toPeers: peers, with: mode)

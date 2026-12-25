@@ -1,5 +1,6 @@
 #if canImport(NearbyInteraction)
 import SwiftUI
+import AVFoundation
 @preconcurrency import NearbyInteraction
 @preconcurrency import MultipeerConnectivity
 import OSLog
@@ -15,23 +16,53 @@ class NearbyVM: NSObject, NISessionDelegate {
     }
     
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "NearbyVM")
-    private(set) var monkeyLabel = "🙈"
     private(set) var connectedDeviceName = ""
     private(set) var status = ""
     
     private(set) var distance = ""
-    private(set) var azimuthText = ""
-    private(set) var elevationText = ""
-    private(set) var monkeyRotationAngle = 0.0
+    private(set) var peerDistance: Double?
+    private(set) var sceneRange = UWBSceneLayout.ranges[0]
     
-    private(set) var leftArrow = 0.0
-    private(set) var rightArrow = 0.0
-    private(set) var upArrow = 0.0
-    private(set) var downArrow = 0.0
-    private(set) var angleInfoView = 0.0
+    // Unit vector pointing to the peer, nil when the direction is unknown
+    private(set) var peerDirection: SIMD3<Double>?
+    private(set) var isDirectionReliable = false
+    private let locator = PeerLocator()
+    
+    private(set) var attitude = SceneAttitude()
+    private(set) var ownShape = DeviceShape.current
+    private(set) var ownDevice = SceneDevice(.current)
+    private(set) var peerShape = DeviceShape.unknown
+    private(set) var peerDevice = SceneDevice(.unknown)
+    private let attitudeTracker = AttitudeTracker()
+    private var latestPeerAttitude: simd_quatd?
+    private var smoothPeerAttitude: simd_quatd?
+    private var shouldSendAttitude = false
+    private var latestPeerMessageTime: Double?
     
     private let nearbyDistanceThreshold: Float = 0.3
     private let supportsPreciseDistanceMeasurement = NISession.deviceCapabilities.supportsPreciseDistanceMeasurement
+    
+    // Many iPhones can only find the direction with the help of the camera
+    private var canUseCamera = NISession.deviceCapabilities.supportsCameraAssistance
+    private var isCameraAssisting = false
+    private var needsMoreLight = false
+    private var poseTracker: DevicePoseTracker?
+    
+    var directionHint: LocalizedStringResource {
+        if canUseCamera && [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) {
+            "Allow the camera in Settings to find the direction"
+        } else if !isCameraAssisting {
+            "Direction unavailable, showing distance only"
+        } else if needsMoreLight {
+            "More light is needed to find the direction"
+        } else if !locator.isTracking {
+            "The camera cannot see enough, point it at the room to find the direction"
+        } else if locator.isPeerTrackingLost {
+            "Allow the camera on the other iPhone and point it at the room to find the direction"
+        } else {
+            "Hold iPhone upright and move it slowly from side to side to find the direction"
+        }
+    }
     
     enum DistanceDirectionState {
         case closeUpInFOV, notCloseUpInFOV, outOfFOV, unknown
@@ -57,7 +88,173 @@ class NearbyVM: NSObject, NISessionDelegate {
     override init() {
         super.init()
         startup()
+        requestCameraAccess()
+        
+        attitudeTracker.start { [weak self] in
+            self?.handleAttitudeUpdate($0)
+        }
+        
         logger.info("UWB init")
+    }
+    
+    private func handleAttitudeUpdate(_ ownAttitude: simd_quatd) {
+        // Fills the gaps between the messages from the other iPhone
+        if let latestPeerAttitude {
+            smoothPeerAttitude = smoothPeerAttitude.map { simd_slerp($0, latestPeerAttitude, 0.4) } ?? latestPeerAttitude
+        }
+        
+        attitude.update(
+            own: ownAttitude,
+            peer: smoothPeerAttitude,
+            peerYawCorrection: locator.peerYawCorrection,
+            quarterTurns: quarterTurns
+        )
+        
+        if let heading = attitude.heading {
+            locator.update(compassHeading: heading, time: uptime)
+        }
+        
+        // Every other update is enough for the other iPhone
+        shouldSendAttitude.toggle()
+        
+        guard shouldSendAttitude, connectedPeer != nil else {
+            return
+        }
+        
+        let message = AttitudeMessage(ownAttitude, shape: ownShape, motion: locator.motion, time: uptime)
+        
+        if let data = try? JSONEncoder().encode(message) {
+            mpc?.sendLiveDataToAllPeers(data: data)
+        }
+    }
+    
+    /// Clockwise turns of this iPhone from its portrait orientation
+    private var quarterTurns: Int {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first
+        
+        let turns = switch scene?.effectiveGeometry.interfaceOrientation {
+        case .landscapeLeft: 1
+        case .landscapeRight: -1
+        case .portraitUpsideDown: 2
+        default: 0
+        }
+        
+        // The unfolded iPhone Duo is in landscape when its outer display is in portrait
+        return ownShape.isUnfolded ? turns - 1 : turns
+    }
+    
+    private var uptime: Double {
+        ProcessInfo.processInfo.systemUptime
+    }
+    
+    private func handlePeerMessage(_ message: AttitudeMessage) {
+        guard let attitude = message.attitude else {
+            return
+        }
+        
+        if let time = message.time {
+            guard time > latestPeerMessageTime ?? -.infinity else {
+                return
+            }
+            
+            latestPeerMessageTime = time
+        }
+        
+        latestPeerAttitude = attitude
+        updatePeerShape(message.shape)
+        locator.update(peerMotion: message.motion, time: uptime)
+    }
+    
+    private func forgetPeer() {
+        latestPeerAttitude = nil
+        smoothPeerAttitude = nil
+        latestPeerMessageTime = nil
+        locator.resetPeer()
+    }
+    
+    func updateFold(_ pose: IntroDevicePose) {
+        var shape = ownShape
+        shape.isUnfolded = pose.fold == .open
+        shape.bend = pose.bend
+        
+        if !shape.hasSameModel(as: ownShape) {
+            ownDevice = SceneDevice(shape)
+        }
+        
+        ownShape = shape
+    }
+    
+    private func updatePeerShape(_ shape: DeviceShape?) {
+        guard let shape, shape != peerShape else {
+            return
+        }
+        
+        if !shape.hasSameModel(as: peerShape) {
+            peerDevice = SceneDevice(shape)
+        }
+        
+        peerShape = shape
+    }
+    
+    private func requestCameraAccess() {
+        guard canUseCamera, AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else {
+            return
+        }
+        
+        Task { [weak self] in
+            guard await AVCaptureDevice.requestAccess(for: .video) else {
+                return
+            }
+            
+            // Ranging may have already started without the camera
+            if let self, let peerDiscoveryToken {
+                runSession(with: peerDiscoveryToken)
+            }
+        }
+    }
+    
+    private func runSession(with peerToken: NIDiscoveryToken) {
+        let config = NINearbyPeerConfiguration(peerToken: peerToken)
+        
+        // Enabling assistance without camera access would invalidate the session
+        isCameraAssisting = canUseCamera && AVCaptureDevice.authorizationStatus(for: .video) == .authorized
+        config.isCameraAssistanceEnabled = isCameraAssisting
+        needsMoreLight = false
+        
+        if isCameraAssisting {
+            let tracker = poseTracker ?? makePoseTracker()
+            tracker.start()
+            session?.setARSession(tracker.session)
+        }
+        
+        session?.run(config)
+    }
+    
+    private func makePoseTracker() -> DevicePoseTracker {
+        let tracker = DevicePoseTracker()
+        
+        tracker.poseHandler = { [weak self] in
+            self?.handlePoseUpdate($0)
+        }
+        
+        poseTracker = tracker
+        return tracker
+    }
+    
+    private func handlePoseUpdate(_ pose: TrackedPose) {
+        locator.update(pose: pose, time: uptime)
+        
+        // Follows this iPhone between UWB updates
+        if peerDistance != nil, let direction = locator.direction() {
+            updateDirection(direction)
+        }
+    }
+    
+    private func updateDirection(_ direction: PeerDirection?) {
+        peerDirection = direction?.vector
+        isDirectionReliable = direction?.isReliable ?? false
     }
     
     private func startup() {
@@ -94,11 +291,26 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
-        let config = NINearbyPeerConfiguration(peerToken: peerToken)
-        session?.run(config)
+        runSession(with: peerToken)
     }
     
     // MARK: - `NISessionDelegate`
+    nonisolated func session(
+        _ session: NISession,
+        didUpdateAlgorithmConvergence convergence: NIAlgorithmConvergence,
+        for object: NINearbyObject?
+    ) {
+        let needsMoreLight = if case .notConverged(let reasons) = convergence.status {
+            reasons.contains(.insufficientLighting)
+        } else {
+            false
+        }
+        
+        Task { @MainActor [weak self] in
+            self?.needsMoreLight = needsMoreLight
+        }
+    }
+    
     nonisolated func session(
         _ session: NISession,
         didUpdate nearbyObjects: [NINearbyObject]
@@ -124,12 +336,22 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
+        if let distance = nearbyObjectUpdate.distance {
+            let position = session?.worldTransform(for: nearbyObjectUpdate)?.columns.3
+            
+            locator.update(
+                distance: Double(max(distance, 0)),
+                nearbyPosition: position.map { SIMD3(Double($0.x), Double($0.y), Double($0.z)) },
+                time: uptime
+            )
+        }
+        
         // Update the the state and visualizations
         let nextState = getDistanceDirectionState(from: nearbyObjectUpdate)
         updateVisualization(from: currentDistanceDirectionState, to: nextState, with: nearbyObjectUpdate)
         currentDistanceDirectionState = nextState
         
-        if nearbyObjectUpdate.distance != nil || nearbyObjectUpdate.direction != nil {
+        if nearbyObjectUpdate.distance != nil || peerDirection != nil {
             updateInformationLabel("Ranging active")
         } else {
             updateInformationLabel("Ranging, but values are unavailable")
@@ -166,6 +388,7 @@ class NearbyVM: NSObject, NISessionDelegate {
         }
         
         currentDistanceDirectionState = .unknown
+        clearMeasurements()
         
         switch reason {
         case .peerEnded:
@@ -238,6 +461,14 @@ class NearbyVM: NSObject, NISessionDelegate {
             alertMessage = "NIPeekaboo requires access to Nearby Interactions. Update this in Settings."
             showAlert = true
             return
+        }
+        
+        // Fall back to distance only when the camera cannot be used
+        if case NIError.invalidARConfiguration = error {
+            canUseCamera = false
+            poseTracker?.stop()
+            poseTracker = nil
+            locator.resetTracking()
         }
         
         // If the app lacks user approval for Nearby Interaction, present
@@ -328,14 +559,21 @@ class NearbyVM: NSObject, NISessionDelegate {
             sharedTokenWithPeer = false
             pendingPeerToken = nil
             peerDiscoveryToken = nil
-            distance = ""
-            azimuthText = ""
-            elevationText = ""
+            forgetPeer()
+            clearMeasurements()
             updateInformationLabel("Peer disconnected")
         }
     }
     
     private func dataReceivedHandler(data: Data, peer: MCPeerID) {
+        if let message = try? JSONDecoder().decode(AttitudeMessage.self, from: data) {
+            if peer == connectedPeer {
+                handlePeerMessage(message)
+            }
+            
+            return
+        }
+        
         guard
             let discoveryToken = try? NSKeyedUnarchiver.unarchivedObject(
                 ofClass: NIDiscoveryToken.self,
@@ -384,9 +622,7 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
-        let config = NINearbyPeerConfiguration(peerToken: token)
-        
-        session?.run(config)
+        runSession(with: token)
         updateInformationLabel("Starting UWB session")
     }
     
@@ -400,18 +636,14 @@ class NearbyVM: NSObject, NISessionDelegate {
         distance < nearbyDistanceThreshold
     }
     
-    private func isPointingAt(_ angleRad: Float) -> Bool {
-        // Consider the range -15 to +15 to be "pointing at"
-        abs(angleRad.radiansToDegrees) <= 15
-    }
-    
     private func getDistanceDirectionState(from nearbyObject: NINearbyObject) -> DistanceDirectionState {
-        if nearbyObject.distance == nil && nearbyObject.direction == nil {
+        let directionAvailable = direction(to: nearbyObject) != nil
+        
+        if nearbyObject.distance == nil && !directionAvailable {
             return .unknown
         }
         
         let isNearby = nearbyObject.distance.map(isNearby(_:)) ?? false
-        let directionAvailable = nearbyObject.direction != nil
         
         if isNearby && directionAvailable {
             return .closeUpInFOV
@@ -424,75 +656,56 @@ class NearbyVM: NSObject, NISessionDelegate {
         return .outOfFOV
     }
     
-    private func animate(from currentState: DistanceDirectionState, to nextState: DistanceDirectionState, with peer: NINearbyObject) {
-        let azimuth = peer.direction.map(azimuth(from:))
-        let elevation = peer.direction.map(elevation(from:))
+    /// Prefers the tracked position, other sources are only used when it is not possible to track both iPhones
+    private func direction(to peer: NINearbyObject) -> PeerDirection? {
+        if let direction = locator.direction() {
+            return direction
+        }
         
+        if locator.isTracking && locator.isPeerTracking {
+            return nil
+        }
+        
+        // Measured by the antennas, relative to the sides of this iPhone
+        if let direction = peer.direction {
+            return PeerDirection(vector: attitude.own.act(SIMD3<Double>(direction)), isReliable: true)
+        }
+        
+        guard let angle = peer.horizontalAngle else {
+            return locator.rememberedDirection
+        }
+        
+        let height = switch peer.verticalDirectionEstimate {
+        case .above: 0.35
+        case .below: -0.35
+        default: 0.0
+        }
+        
+        let vector = simd_normalize(SIMD3(sin(Double(angle)), height, -cos(Double(angle))))
+        
+        // Based on the camera, so it is only right while the other iPhone stands still
+        return PeerDirection(vector: vector, isReliable: false)
+    }
+    
+    private func updateMeasurements(with peer: NINearbyObject) {
         connectedDeviceName = peerDisplayName ?? ""
+        updateDirection(direction(to: peer))
         
-        // If the app transitions from unavailable, present the app's display
-        // and hide the user instructions
-        if nextState == .outOfFOV || nextState == .unknown {
-            angleInfoView = 0
-        } else {
-            angleInfoView = 1
-        }
-        
-        // Set the app's display based on peer state
-        switch nextState {
-        case .closeUpInFOV:
-            monkeyLabel = "🙉"
-            
-        case .notCloseUpInFOV:
-            monkeyLabel = "🙈"
-            
-        case .outOfFOV:
-            monkeyLabel = "🙊"
-            
-        case .unknown:
-            monkeyLabel = ""
-        }
-        
-        if let peerDistance = peer.distance {
-            let clampedDistance = max(peerDistance, 0)
+        if let newDistance = peer.distance {
+            let clampedDistance = max(newDistance, 0)
+            sceneRange = UWBSceneLayout.range(
+                for: Double(clampedDistance),
+                current: peerDistance == nil ? nil : sceneRange
+            )
+            peerDistance = Double(clampedDistance)
             distance = clampedDistance.formatted(.number.precision(.fractionLength(2))) + " m"
         }
-        
-        monkeyRotationAngle = CGFloat(azimuth ?? 0)
-        
-        // Don't update visuals if the peer device is unavailable or out of the field of view
-        if nextState == .outOfFOV || nextState == .unknown {
-            return
-        }
-        
-        if elevation != nil {
-            if elevation! < 0 {
-                downArrow = 1
-                upArrow = 0
-            } else {
-                downArrow = 0
-                upArrow = 1
-            }
-            
-            elevationText = String(format: "% 3.0f°", elevation!.radiansToDegrees)
-        }
-        
-        if azimuth != nil {
-            if isPointingAt(azimuth!) {
-                leftArrow = 0.25
-                rightArrow = 0.25
-            } else {
-                if azimuth! < 0 {
-                    leftArrow = 1
-                    rightArrow = 0.25
-                } else {
-                    leftArrow = 0.25
-                    rightArrow = 1
-                }
-            }
-            
-            azimuthText = String(format: "% 3.0f°", azimuth!.radiansToDegrees)
-        }
+    }
+    
+    private func clearMeasurements() {
+        distance = ""
+        peerDistance = nil
+        updateDirection(nil)
     }
     
     private func updateVisualization(
@@ -505,7 +718,7 @@ class NearbyVM: NSObject, NISessionDelegate {
         }
         
         withAnimation(.easeOut(duration: 0.3)) {
-            animate(from: currentState, to: nextState, with: peer)
+            updateMeasurements(with: peer)
         }
     }
     
@@ -525,6 +738,11 @@ class NearbyVM: NSObject, NISessionDelegate {
         session?.invalidate()
         session = nil
         
+        poseTracker?.stop()
+        poseTracker = nil
+        attitudeTracker.stop()
+        forgetPeer()
+        
         mpc?.peerConnectedHandler = nil
         mpc?.peerDataHandler = nil
         mpc?.peerDisconnectedHandler = nil
@@ -540,16 +758,7 @@ class NearbyVM: NSObject, NISessionDelegate {
         currentDistanceDirectionState = .unknown
         connectedDeviceName = ""
         status = ""
-        distance = ""
-        azimuthText = ""
-        elevationText = ""
-        monkeyLabel = "🙈"
-        monkeyRotationAngle = 0
-        leftArrow = 0
-        rightArrow = 0
-        upArrow = 0
-        downArrow = 0
-        angleInfoView = 0
+        clearMeasurements()
     }
 }
 

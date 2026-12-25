@@ -1,7 +1,11 @@
 import ScrechKit
 
 struct UWBTestView: View {
+    @Environment(\.displayScale) private var displayScale
+    
     @State private var vm = NearbyVM()
+    @State private var size = CGSize.zero
+    @State private var hingeAngle: Angle?
     
     var body: some View {
         @Bindable var binding = vm
@@ -17,49 +21,33 @@ struct UWBTestView: View {
                 .animation(.easeIn, value: vm.distance)
                 .numericTransition()
             
-            Text(vm.connectedDeviceName)
-            
             if !vm.status.isEmpty {
                 Text(vm.status)
                     .secondary()
             }
             
-            HStack {
-                Image(systemName: "arrow.turn.up.left")
-                    .foregroundStyle(vm.azimuthText.contains("-") ? .primary : .secondary)
-                
-                Text(vm.azimuthText)
-                    .monospaced()
-                    .padding(.horizontal, 5)
-                    .foregroundStyle(
-                        vm.currentDistanceDirectionState == .unknown ||
-                        vm.currentDistanceDirectionState == .outOfFOV ? .red : .primary
-                    )
-                
-                Image(systemName: "arrow.turn.up.right")
-                    .foregroundStyle(vm.azimuthText.contains("-") ? .secondary : .primary)
-            }
+            UWBSceneView(
+                peerName: vm.connectedDeviceName,
+                distance: vm.peerDistance,
+                direction: vm.peerDirection,
+                isDirectionReliable: vm.isDirectionReliable,
+                range: vm.sceneRange,
+                attitude: vm.attitude,
+                ownDevice: vm.ownDevice,
+                ownBend: vm.ownShape.bend,
+                peerDevice: vm.peerDevice,
+                peerBend: vm.peerShape.bend
+            )
             
-            HStack {
-                if vm.elevationText.contains("-") {
-                    Image(systemName: "arrow.down")
-                } else {
-                    Image(systemName: "arrow.up")
-                }
-                
-                Text(vm.elevationText)
-                    .monospaced()
-                    .foregroundStyle(
-                        vm.currentDistanceDirectionState == .unknown ||
-                        vm.currentDistanceDirectionState == .outOfFOV ? .red : .primary
-                    )
+            if vm.peerDistance != nil && !vm.isDirectionReliable {
+                Text(vm.directionHint)
+                    .multilineTextAlignment(.center)
+                    .footnote()
+                    .secondary()
             }
-            
-            Text(vm.monkeyLabel)
-                .fontSize(64)
-                .rotationEffect(.degrees(vm.monkeyRotationAngle * 90))
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .alert(vm.alertTitle, isPresented: $binding.showAlert) {
             Button("Go to Settings") {
                 openSettings()
@@ -69,9 +57,25 @@ struct UWBTestView: View {
         } message: {
             Text(vm.alertMessage)
         }
+        .onGeometryChange(for: CGSize.self) {
+            $0.size
+        } action: {
+            size = $0
+            updateFold()
+        }
+        .onHingeAngleChange {
+            hingeAngle = $0
+            updateFold()
+        }
         .onDisappear {
             vm.stop()
         }
+    }
+    
+    private func updateFold() {
+        vm.updateFold(
+            IntroDevicePose(windowSize: size, scale: displayScale, orientation: .portrait, hingeAngle: hingeAngle)
+        )
     }
 }
 

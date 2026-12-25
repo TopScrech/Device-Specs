@@ -1009,6 +1009,254 @@
         }
       }
     },
+    "Allow the camera in Settings to find the direction" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح باستخدام الكاميرا في الإعدادات لتحديد الاتجاه"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillad kameraet i Indstillinger for at finde retningen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube die Kamera in den Einstellungen, um die Richtung zu ermitteln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιτρέψτε την κάμερα στις Ρυθμίσεις για να βρεθεί η κατεύθυνση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite la cámara en Ajustes para encontrar la dirección"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli kamera Asetuksissa suunnan löytämiseksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez l’appareil photo dans Réglages pour trouver la direction"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשרו את המצלמה בהגדרות כדי למצוא את הכיוון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा का पता लगाने के लिए सेटिंग्ज़ में कैमरे की अनुमति दें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan kamera di Pengaturan untuk menemukan arah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti la fotocamera in Impostazioni per trovare la direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を検出するには、設定でカメラを許可してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 찾으려면 설정에서 카메라를 허용하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta de camera toe in Instellingen om de richting te bepalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na aparat w Ustawieniach, aby ustalić kierunek"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите камеру в Настройках, чтобы определить направление"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt kameran i Inställningar för att hitta riktningen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönü bulmak için Ayarlar’da kameraya izin verin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте камеру в Параметрах, щоб визначити напрямок"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”中允许使用相机以确定方向"
+          }
+        }
+      }
+    },
+    "Allow the camera on the other iPhone and point it at the room to find the direction" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح باستخدام الكاميرا على iPhone الآخر ووجّهها نحو الغرفة لتحديد الاتجاه"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillad kameraet på den anden iPhone, og ret det mod rummet for at finde retningen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube die Kamera auf dem anderen iPhone und richte sie in den Raum, um die Richtung zu ermitteln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιτρέψτε την κάμερα στο άλλο iPhone και στρέψτε την προς τον χώρο για να βρεθεί η κατεύθυνση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite la cámara en el otro iPhone y apúntala hacia la habitación para encontrar la dirección"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli kamera toisessa iPhonessa ja suuntaa se huoneeseen suunnan löytämiseksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez l’appareil photo sur l’autre iPhone et dirigez-le vers la pièce pour trouver la direction"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשרו את המצלמה ב-iPhone השני וכוונו אותה אל החדר כדי למצוא את הכיוון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा का पता लगाने के लिए दूसरे iPhone पर कैमरे की अनुमति दें और उसे कमरे की ओर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan kamera di iPhone lain dan arahkan ke ruangan untuk menemukan arah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti la fotocamera sull’altro iPhone e puntala verso la stanza per trovare la direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を検出するには、もう一方のiPhoneでカメラを許可し、部屋に向けてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 찾으려면 다른 iPhone에서 카메라를 허용하고 방 쪽으로 향하게 하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta de camera toe op de andere iPhone en richt hem op de kamer om de richting te bepalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na aparat na drugim iPhonie i skieruj go na pokój, aby ustalić kierunek"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите камеру на другом iPhone и направьте её на комнату, чтобы определить направление"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillåt kameran på den andra iPhonen och rikta den mot rummet för att hitta riktningen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönü bulmak için diğer iPhone’da kameraya izin verin ve odaya doğrultun"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте камеру на іншому iPhone і спрямуйте її на кімнату, щоб визначити напрямок"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在另一台 iPhone 上允许使用相机，并将其对准房间以确定方向"
+          }
+        }
+      }
+    },
     "Alternate quotation begin delimiter" : {
       "localizations" : {
         "ar" : {
@@ -9889,6 +10137,130 @@
     "Device Specs" : {
       "shouldTranslate" : false
     },
+    "Direction unavailable, showing distance only" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتجاه غير متاح، يتم عرض المسافة فقط"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retning ikke tilgængelig, viser kun afstand"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtung nicht verfügbar, nur Entfernung wird angezeigt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κατεύθυνση δεν είναι διαθέσιμη, εμφανίζεται μόνο η απόσταση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección no disponible, solo se muestra la distancia"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suunta ei saatavilla, näytetään vain etäisyys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direction indisponible, seule la distance est affichée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכיוון אינו זמין, מוצג רק המרחק"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा उपलब्ध नहीं है, केवल दूरी दिखाई जा रही है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arah tidak tersedia, hanya menampilkan jarak"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direzione non disponibile, viene mostrata solo la distanza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を取得できないため、距離のみ表示しています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 사용할 수 없어 거리만 표시합니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richting niet beschikbaar, alleen afstand wordt getoond"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kierunek niedostępny, wyświetlana jest tylko odległość"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Направление недоступно, показано только расстояние"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riktning ej tillgänglig, visar endast avstånd"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yön kullanılamıyor, yalnızca mesafe gösteriliyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрямок недоступний, показано лише відстань"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向不可用，仅显示距离"
+          }
+        }
+      }
+    },
     "Display" : {
       "localizations" : {
         "ar" : {
@@ -14018,6 +14390,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "铰链不可用"
+          }
+        }
+      }
+    },
+    "Hold iPhone upright and move it slowly from side to side to find the direction" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أمسك iPhone بشكل عمودي وحرّكه ببطء من جانب إلى آخر لتحديد الاتجاه"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold iPhone lodret, og bevæg den langsomt fra side til side for at finde retningen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte das iPhone aufrecht und bewege es langsam hin und her, um die Richtung zu ermitteln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κρατήστε το iPhone όρθιο και μετακινήστε το αργά από τη μία πλευρά στην άλλη για να βρεθεί η κατεύθυνση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujeta el iPhone en vertical y muévelo lentamente de lado a lado para encontrar la dirección"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä iPhonea pystyssä ja liikuta sitä hitaasti puolelta toiselle suunnan löytämiseksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenez l’iPhone à la verticale et déplacez-le lentement d’un côté à l’autre pour trouver la direction"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החזיקו את ה-iPhone זקוף והזיזו אותו לאט מצד לצד כדי למצוא את הכיוון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा का पता लगाने के लिए iPhone को सीधा पकड़ें और धीरे-धीरे एक ओर से दूसरी ओर ले जाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegang iPhone tegak dan gerakkan perlahan dari sisi ke sisi untuk menemukan arah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni iPhone in verticale e muovilo lentamente da un lato all’altro per trovare la direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を検出するには、iPhoneを立てて持ち、左右にゆっくり動かしてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 찾으려면 iPhone을 세워 들고 좌우로 천천히 움직이세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de iPhone rechtop en beweeg hem langzaam heen en weer om de richting te bepalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trzymaj iPhone’a pionowo i powoli poruszaj nim na boki, aby ustalić kierunek"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите iPhone вертикально и медленно перемещайте его из стороны в сторону, чтобы определить направление"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Håll iPhone upprätt och rör den långsamt från sida till sida för att hitta riktningen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönü bulmak için iPhone’u dik tutun ve yavaşça bir yandan diğer yana hareket ettirin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тримайте iPhone вертикально й повільно рухайте ним з боку в бік, щоб визначити напрямок"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "竖直握住 iPhone 并缓慢左右移动以确定方向"
           }
         }
       }
@@ -18898,6 +19394,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "单声道音频"
+          }
+        }
+      }
+    },
+    "More light is needed to find the direction" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلزم مزيد من الضوء لتحديد الاتجاه"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der kræves mere lys for at finde retningen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Ermitteln der Richtung wird mehr Licht benötigt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρειάζεται περισσότερο φως για να βρεθεί η κατεύθυνση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se necesita más luz para encontrar la dirección"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suunnan löytämiseen tarvitaan enemmän valoa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il faut plus de lumière pour trouver la direction"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדרש יותר אור כדי למצוא את הכיוון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा का पता लगाने के लिए अधिक रोशनी चाहिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diperlukan lebih banyak cahaya untuk menemukan arah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve più luce per trovare la direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を検出するには、より明るい場所が必要です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 찾으려면 더 밝은 빛이 필요합니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is meer licht nodig om de richting te bepalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do ustalenia kierunku potrzeba więcej światła"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для определения направления нужно больше света"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mer ljus behövs för att hitta riktningen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönü bulmak için daha fazla ışık gerekiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб визначити напрямок, потрібно більше світла"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要更多光线才能确定方向"
           }
         }
       }
@@ -29856,6 +30476,130 @@
         }
       }
     },
+    "The camera cannot see enough, point it at the room to find the direction" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا ترى الكاميرا ما يكفي، وجّهها نحو الغرفة لتحديد الاتجاه"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet kan ikke se nok. Ret det mod rummet for at finde retningen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kamera sieht nicht genug, richte sie in den Raum, um die Richtung zu ermitteln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κάμερα δεν βλέπει αρκετά, στρέψτε την προς τον χώρο για να βρεθεί η κατεύθυνση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara no ve lo suficiente, apúntala hacia la habitación para encontrar la dirección"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera ei näe tarpeeksi, suuntaa se huoneeseen suunnan löytämiseksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil photo ne voit pas assez, dirigez-le vers la pièce pour trouver la direction"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המצלמה לא רואה מספיק, כוונו אותה אל החדר כדי למצוא את הכיוון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैमरा पर्याप्त नहीं देख पा रहा है, दिशा का पता लगाने के लिए इसे कमरे की ओर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera tidak dapat melihat cukup jelas, arahkan ke ruangan untuk menemukan arah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fotocamera non vede abbastanza, puntala verso la stanza per trovare la direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラに十分な視界がありません。方向を検出するには、カメラを部屋に向けてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라에 보이는 것이 부족합니다. 방향을 찾으려면 카메라를 방 쪽으로 향하게 하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De camera ziet niet genoeg, richt hem op de kamer om de richting te bepalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparat widzi zbyt mało, skieruj go na pokój, aby ustalić kierunek"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера видит недостаточно, направьте её на комнату, чтобы определить направление"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran ser inte tillräckligt, rikta den mot rummet för att hitta riktningen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera yeterince göremiyor, yönü bulmak için odaya doğrultun"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера бачить недостатньо, спрямуйте її на кімнату, щоб визначити напрямок"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机看不清周围环境，请将其对准房间以确定方向"
+          }
+        }
+      }
+    },
     "Thermal state" : {
       "localizations" : {
         "ar" : {
@@ -30226,6 +30970,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此指示器显示已使用的令牌数量"
+          }
+        }
+      }
+    },
+    "This iPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الـ iPhone"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne iPhone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses iPhone"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτό το iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este iPhone"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet iPhone"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ה-iPhone הזה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह iPhone"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このiPhone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 iPhone"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze iPhone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот iPhone"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här iPhonen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей iPhone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 iPhone"
           }
         }
       }
