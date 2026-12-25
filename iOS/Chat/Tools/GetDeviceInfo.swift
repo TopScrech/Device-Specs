@@ -16,7 +16,7 @@ struct GetDeviceInfo: Tool {
             is_UWB_available: DeviceVM.isUWBAvailable,
             isMagSafeAvailable: DeviceVM.isMagsafeSupported,
             dockConnector: DeviceVM.dockConnector,
-            hasDymanicIsland: DeviceVM.hasDynamicIsland,
+            hasDymanicIsland: DisplayVM.hasDynamicIsland,
             support5G: DeviceVM.supports5G,
             supportWirelessCharging: DeviceVM.hasWirelessCharging,
             waterResistance: DeviceVM.waterResistance,

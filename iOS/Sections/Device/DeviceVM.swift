@@ -7,8 +7,6 @@ import NearbyInteraction
 
 @Observable
 final class DeviceVM {
-    private(set) var isForceTouchAvailable = ""
-    
     private static var isDebugDevicePad: Bool {
 #if os(iOS)
         Device.current.identifier.hasPrefix("iPad")
@@ -65,7 +63,6 @@ final class DeviceVM {
 
 #if os(iOS)
     static let hasWirelessCharging = Device.current.has(.wirelessCharging)
-    static let hasDynamicIsland = Device.current.has(.dynamicIsland)
 #endif
     
     var internalName: String {
@@ -104,10 +101,6 @@ final class DeviceVM {
         }
     }
     
-    init() {
-        fetchForceTouch()
-    }
-    
     func getInternalDeviceName() -> String? {
         var size = 0
         
@@ -129,18 +122,5 @@ final class DeviceVM {
         let internalName = String.decodeCString(model)
         
         return internalName
-    }
-    
-    func fetchForceTouch() {
-#if !os(watchOS)
-        switch UIViewController().traitCollection.forceTouchCapability {
-            
-        case .available:
-            isForceTouchAvailable = "Yes"
-            
-        default:
-            isForceTouchAvailable = "No"
-        }
-#endif
     }
 }

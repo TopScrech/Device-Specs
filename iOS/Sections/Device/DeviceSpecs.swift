@@ -48,26 +48,26 @@ struct DeviceSpecs: View {
                 }
             }
             
-            Section("Capabilities") {
+            Section("Connectivity") {
+                LabeledContent("Wi-Fi", value: DeviceVM.wifiVersion)
                 LabeledContent("Bluetooth", value: DeviceVM.bluetoothVersion)
-#if os(iOS) || os(visionOS)
-                BiometryInfo()
+#if os(iOS) || os(watchOS)
+                LabeledContent("5G", value: DeviceVM.supports5G.yesOrNo())
 #endif
+                LabeledContent("Ultra Wideband", value: DeviceVM.uwbSupport.title)
+            }
+            
+#if os(iOS) || os(visionOS)
+            Section("Capabilities") {
+                BiometryInfo()
                 
 #if os(iOS)
                 LabeledContent("Wireless Charging", value: DeviceVM.hasWirelessCharging.yesOrNo())
                 LabeledContent("MagSafe", value: DeviceVM.isMagsafeSupported.yesOrNo())
-#endif
-#if os(iOS) || os(watchOS)
-                LabeledContent("5G", value: DeviceVM.supports5G.yesOrNo())
-#endif
-#if os(iOS)
-                LabeledContent("Dynamic Island", value: DeviceVM.hasDynamicIsland.yesOrNo())
                 LabeledContent("Dock connector", value: DeviceVM.dockConnector)
-                LabeledContent("Force Touch", value: vm.isForceTouchAvailable)
 #endif
-                LabeledContent("Ultra Wideband", value: DeviceVM.uwbSupport.title)
             }
+#endif
             
             Section("Water resistance") {
                 LabeledContent("Rating", value: DeviceVM.waterResistance)

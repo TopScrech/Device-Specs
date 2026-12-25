@@ -20,7 +20,7 @@ struct GetNetworkInfo: Tool {
             connectionType: vm.type.replacing("\n", with: ", "),
             status: vm.pathStatus ?? "Unknown",
             unavailableReason: vm.pathUnsatisfiedReason,
-            supportedWiFiVersion: NetworkVM.wifiVersion,
+            supportedWiFiVersion: DeviceVM.wifiVersion,
             linkQuality: vm.linkQuality,
             wifiSignalStrength: signalStrength?.formatted(.percent.precision(.fractionLength(0))),
             wifiSecurityType: vm.securityType,

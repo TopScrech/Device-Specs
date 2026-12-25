@@ -69,6 +69,14 @@ final class DisplayVM {
     static var supportsHDRPlayback: Bool { AVPlayer.eligibleForHDRPlayback }
 #endif
 
+#if os(iOS)
+    static let hasDynamicIsland = Device.current.has(.dynamicIsland)
+
+    static var isForceTouchAvailable: Bool {
+        UIViewController().traitCollection.forceTouchCapability == .available
+    }
+#endif
+
     static var roundedCorners: Bool { Device.current.has(.roundedDisplayCorners) }
 
     static var aspectRatio: String {

@@ -42,6 +42,11 @@ struct DisplaySpecs: View {
 #endif
             
             LabeledContent("Rounded corners", value: DisplayVM.roundedCorners.yesOrNo())
+#if os(iOS)
+            LabeledContent("Dynamic Island", value: DisplayVM.hasDynamicIsland.yesOrNo())
+            
+            LabeledContent("Force Touch", value: DisplayVM.isForceTouchAvailable.yesOrNo())
+#endif
 
             if DisplayVM.brightness != nil {
                 Section {
