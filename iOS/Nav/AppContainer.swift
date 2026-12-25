@@ -17,7 +17,7 @@ struct AppContainer: View {
 #if os(iOS)
         .modifier(IntroPresenter())
 #endif
-        .statusBarHidden(!store.showStatusBar)
+        .statusBarHidden(!store.showStatusBar || nav.isStatusBarHidden)
         .preferredColorScheme(store.appearance.scheme)
         .task(id: router.actionRequest) {
             guard
