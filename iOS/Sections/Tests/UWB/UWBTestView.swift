@@ -39,11 +39,13 @@ struct UWBTestView: View {
                 peerBend: vm.peerShape.bend
             )
             
-            if vm.peerDistance != nil && !vm.isDirectionReliable {
-                Text(vm.directionHint)
-                    .multilineTextAlignment(.center)
-                    .footnote()
-                    .secondary()
+            if vm.peerDistance != nil && (vm.ownState != .directionFound || vm.peerState != .directionFound) {
+                DirectionStatusView(
+                    peerName: vm.connectedDeviceName,
+                    own: vm.ownState,
+                    peer: vm.peerState,
+                    nextStep: vm.nextStep
+                )
             }
         }
         .padding()

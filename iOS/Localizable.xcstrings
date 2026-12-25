@@ -1009,250 +1009,126 @@
         }
       }
     },
-    "Allow the camera in Settings to find the direction" : {
+    "Allow the camera in Settings" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسمح باستخدام الكاميرا في الإعدادات لتحديد الاتجاه"
+            "value" : "اسمح باستخدام الكاميرا في الإعدادات"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillad kameraet i Indstillinger for at finde retningen"
+            "value" : "Tillad kameraet i Indstillinger"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erlaube die Kamera in den Einstellungen, um die Richtung zu ermitteln"
+            "value" : "Erlaube die Kamera in den Einstellungen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιτρέψτε την κάμερα στις Ρυθμίσεις για να βρεθεί η κατεύθυνση"
+            "value" : "Επιτρέψτε την κάμερα στις Ρυθμίσεις"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite la cámara en Ajustes para encontrar la dirección"
+            "value" : "Permite la cámara en Ajustes"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salli kamera Asetuksissa suunnan löytämiseksi"
+            "value" : "Salli kamera Asetuksissa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez l’appareil photo dans Réglages pour trouver la direction"
+            "value" : "Autorisez l’appareil photo dans Réglages"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אפשרו את המצלמה בהגדרות כדי למצוא את הכיוון"
+            "value" : "אפשרו את המצלמה בהגדרות"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "दिशा का पता लगाने के लिए सेटिंग्ज़ में कैमरे की अनुमति दें"
+            "value" : "सेटिंग्ज़ में कैमरे की अनुमति दें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izinkan kamera di Pengaturan untuk menemukan arah"
+            "value" : "Izinkan kamera di Pengaturan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti la fotocamera in Impostazioni per trovare la direzione"
+            "value" : "Consenti la fotocamera in Impostazioni"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "方向を検出するには、設定でカメラを許可してください"
+            "value" : "設定でカメラを許可してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "방향을 찾으려면 설정에서 카메라를 허용하세요"
+            "value" : "설정에서 카메라를 허용하세요"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sta de camera toe in Instellingen om de richting te bepalen"
+            "value" : "Sta de camera toe in Instellingen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zezwól na aparat w Ustawieniach, aby ustalić kierunek"
+            "value" : "Zezwól na aparat w Ustawieniach"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите камеру в Настройках, чтобы определить направление"
+            "value" : "Разрешите камеру в Настройках"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillåt kameran i Inställningar för att hitta riktningen"
+            "value" : "Tillåt kameran i Inställningar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yönü bulmak için Ayarlar’da kameraya izin verin"
+            "value" : "Ayarlar’da kameraya izin verin"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозвольте камеру в Параметрах, щоб визначити напрямок"
+            "value" : "Дозвольте камеру в Параметрах"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中允许使用相机以确定方向"
-          }
-        }
-      }
-    },
-    "Allow the camera on the other iPhone and point it at the room to find the direction" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسمح باستخدام الكاميرا على iPhone الآخر ووجّهها نحو الغرفة لتحديد الاتجاه"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillad kameraet på den anden iPhone, og ret det mod rummet for at finde retningen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaube die Kamera auf dem anderen iPhone und richte sie in den Raum, um die Richtung zu ermitteln"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε την κάμερα στο άλλο iPhone και στρέψτε την προς τον χώρο για να βρεθεί η κατεύθυνση"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite la cámara en el otro iPhone y apúntala hacia la habitación para encontrar la dirección"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli kamera toisessa iPhonessa ja suuntaa se huoneeseen suunnan löytämiseksi"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisez l’appareil photo sur l’autre iPhone et dirigez-le vers la pièce pour trouver la direction"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אפשרו את המצלמה ב-iPhone השני וכוונו אותה אל החדר כדי למצוא את הכיוון"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "दिशा का पता लगाने के लिए दूसरे iPhone पर कैमरे की अनुमति दें और उसे कमरे की ओर करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan kamera di iPhone lain dan arahkan ke ruangan untuk menemukan arah"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti la fotocamera sull’altro iPhone e puntala verso la stanza per trovare la direzione"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "方向を検出するには、もう一方のiPhoneでカメラを許可し、部屋に向けてください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "방향을 찾으려면 다른 iPhone에서 카메라를 허용하고 방 쪽으로 향하게 하세요"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sta de camera toe op de andere iPhone en richt hem op de kamer om de richting te bepalen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na aparat na drugim iPhonie i skieruj go na pokój, aby ustalić kierunek"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешите камеру на другом iPhone и направьте её на комнату, чтобы определить направление"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt kameran på den andra iPhonen och rikta den mot rummet för att hitta riktningen"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yönü bulmak için diğer iPhone’da kameraya izin verin ve odaya doğrultun"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозвольте камеру на іншому iPhone і спрямуйте її на кімнату, щоб визначити напрямок"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在另一台 iPhone 上允许使用相机，并将其对准房间以确定方向"
+            "value" : "请在“设置”中允许使用相机"
           }
         }
       }
@@ -5395,6 +5271,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "相机"
+          }
+        }
+      }
+    },
+    "Camera ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكاميرا جاهزة"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet er klar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera bereit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κάμερα είναι έτοιμη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara lista"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera valmis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo prêt"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המצלמה מוכנה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैमरा तैयार है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera siap"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotocamera pronta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラの準備完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라 준비됨"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera gereed"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparat gotowy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера готова"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran är redo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera hazır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера готова"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机已就绪"
           }
         }
       }
@@ -10137,126 +10137,250 @@
     "Device Specs" : {
       "shouldTranslate" : false
     },
-    "Direction unavailable, showing distance only" : {
+    "Direction found" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الاتجاه غير متاح، يتم عرض المسافة فقط"
+            "value" : "تم تحديد الاتجاه"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retning ikke tilgængelig, viser kun afstand"
+            "value" : "Retning fundet"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richtung nicht verfügbar, nur Entfernung wird angezeigt"
+            "value" : "Richtung gefunden"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η κατεύθυνση δεν είναι διαθέσιμη, εμφανίζεται μόνο η απόσταση"
+            "value" : "Η κατεύθυνση βρέθηκε"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dirección no disponible, solo se muestra la distancia"
+            "value" : "Dirección encontrada"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suunta ei saatavilla, näytetään vain etäisyys"
+            "value" : "Suunta löytyi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Direction indisponible, seule la distance est affichée"
+            "value" : "Direction trouvée"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הכיוון אינו זמין, מוצג רק המרחק"
+            "value" : "הכיוון נמצא"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "दिशा उपलब्ध नहीं है, केवल दूरी दिखाई जा रही है"
+            "value" : "दिशा मिल गई"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arah tidak tersedia, hanya menampilkan jarak"
+            "value" : "Arah ditemukan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Direzione non disponibile, viene mostrata solo la distanza"
+            "value" : "Direzione trovata"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "方向を取得できないため、距離のみ表示しています"
+            "value" : "方向を検出しました"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "방향을 사용할 수 없어 거리만 표시합니다"
+            "value" : "방향을 찾음"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richting niet beschikbaar, alleen afstand wordt getoond"
+            "value" : "Richting gevonden"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kierunek niedostępny, wyświetlana jest tylko odległość"
+            "value" : "Kierunek znaleziony"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Направление недоступно, показано только расстояние"
+            "value" : "Направление найдено"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riktning ej tillgänglig, visar endast avstånd"
+            "value" : "Riktning hittad"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yön kullanılamıyor, yalnızca mesafe gösteriliyor"
+            "value" : "Yön bulundu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Напрямок недоступний, показано лише відстань"
+            "value" : "Напрямок знайдено"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "方向不可用，仅显示距离"
+            "value" : "已找到方向"
+          }
+        }
+      }
+    },
+    "Direction unavailable" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتجاه غير متوفر"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retning ikke tilgængelig"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtung nicht verfügbar"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κατεύθυνση δεν είναι διαθέσιμη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección no disponible"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suunta ei saatavilla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direction indisponible"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכיוון אינו זמין"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दिशा उपलब्ध नहीं है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arah tidak tersedia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direzione non disponibile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を利用できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향을 사용할 수 없음"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richting niet beschikbaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kierunek niedostępny"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Направление недоступно"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riktning ej tillgänglig"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yön kullanılamıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрямок недоступний"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向不可用"
           }
         }
       }
@@ -19398,126 +19522,126 @@
         }
       }
     },
-    "More light is needed to find the direction" : {
+    "More light is needed" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يلزم مزيد من الضوء لتحديد الاتجاه"
+            "value" : "يلزم مزيد من الضوء"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der kræves mere lys for at finde retningen"
+            "value" : "Der er brug for mere lys"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum Ermitteln der Richtung wird mehr Licht benötigt"
+            "value" : "Mehr Licht nötig"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Χρειάζεται περισσότερο φως για να βρεθεί η κατεύθυνση"
+            "value" : "Χρειάζεται περισσότερο φως"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita más luz para encontrar la dirección"
+            "value" : "Se necesita más luz"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suunnan löytämiseen tarvitaan enemmän valoa"
+            "value" : "Valoa tarvitaan lisää"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il faut plus de lumière pour trouver la direction"
+            "value" : "Plus de lumière est nécessaire"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נדרש יותר אור כדי למצוא את הכיוון"
+            "value" : "נדרש אור נוסף"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "दिशा का पता लगाने के लिए अधिक रोशनी चाहिए"
+            "value" : "ज़्यादा रोशनी चाहिए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diperlukan lebih banyak cahaya untuk menemukan arah"
+            "value" : "Perlu lebih banyak cahaya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve più luce per trovare la direzione"
+            "value" : "Serve più luce"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "方向を検出するには、より明るい場所が必要です"
+            "value" : "もっと明るさが必要です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "방향을 찾으려면 더 밝은 빛이 필요합니다"
+            "value" : "더 밝은 빛이 필요합니다"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is meer licht nodig om de richting te bepalen"
+            "value" : "Meer licht nodig"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Do ustalenia kierunku potrzeba więcej światła"
+            "value" : "Potrzeba więcej światła"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для определения направления нужно больше света"
+            "value" : "Нужно больше света"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mer ljus behövs för att hitta riktningen"
+            "value" : "Mer ljus behövs"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yönü bulmak için daha fazla ışık gerekiyor"
+            "value" : "Daha fazla ışık gerekiyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб визначити напрямок, потрібно більше світла"
+            "value" : "Потрібно більше світла"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要更多光线才能确定方向"
+            "value" : "需要更多光线"
           }
         }
       }
@@ -22269,6 +22393,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "像素密度"
+          }
+        }
+      }
+    },
+    "Point the camera at the room" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وجّه الكاميرا نحو الغرفة"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ret kameraet mod rummet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richte die Kamera in den Raum"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στρέψτε την κάμερα προς τον χώρο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apunta la cámara hacia la habitación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suuntaa kamera huoneeseen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirigez l’appareil photo vers la pièce"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כוונו את המצלמה אל החדר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैमरे को कमरे की ओर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arahkan kamera ke ruangan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punta la fotocamera verso la stanza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラを部屋に向けてください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라를 방 쪽으로 향하게 하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richt de camera op de ruimte"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skieruj aparat na pokój"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Направьте камеру на комнату"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rikta kameran mot rummet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerayı odaya doğrultun"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спрямуйте камеру на кімнату"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将相机对准房间"
           }
         }
       }
@@ -30472,130 +30720,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "助手可以回答后续问题，并使用内建设备工具"
-          }
-        }
-      }
-    },
-    "The camera cannot see enough, point it at the room to find the direction" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا ترى الكاميرا ما يكفي، وجّهها نحو الغرفة لتحديد الاتجاه"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kameraet kan ikke se nok. Ret det mod rummet for at finde retningen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Kamera sieht nicht genug, richte sie in den Raum, um die Richtung zu ermitteln"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η κάμερα δεν βλέπει αρκετά, στρέψτε την προς τον χώρο για να βρεθεί η κατεύθυνση"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La cámara no ve lo suficiente, apúntala hacia la habitación para encontrar la dirección"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamera ei näe tarpeeksi, suuntaa se huoneeseen suunnan löytämiseksi"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’appareil photo ne voit pas assez, dirigez-le vers la pièce pour trouver la direction"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "המצלמה לא רואה מספיק, כוונו אותה אל החדר כדי למצוא את הכיוון"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कैमरा पर्याप्त नहीं देख पा रहा है, दिशा का पता लगाने के लिए इसे कमरे की ओर करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamera tidak dapat melihat cukup jelas, arahkan ke ruangan untuk menemukan arah"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La fotocamera non vede abbastanza, puntala verso la stanza per trovare la direzione"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カメラに十分な視界がありません。方向を検出するには、カメラを部屋に向けてください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카메라에 보이는 것이 부족합니다. 방향을 찾으려면 카메라를 방 쪽으로 향하게 하세요"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De camera ziet niet genoeg, richt hem op de kamer om de richting te bepalen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aparat widzi zbyt mało, skieruj go na pokój, aby ustalić kierunek"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Камера видит недостаточно, направьте её на комнату, чтобы определить направление"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kameran ser inte tillräckligt, rikta den mot rummet för att hitta riktningen"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamera yeterince göremiyor, yönü bulmak için odaya doğrultun"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Камера бачить недостатньо, спрямуйте її на кімнату, щоб визначити напрямок"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "相机看不清周围环境，请将其对准房间以确定方向"
           }
         }
       }

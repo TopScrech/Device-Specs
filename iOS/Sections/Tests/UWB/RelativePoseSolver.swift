@@ -21,7 +21,6 @@ struct RelativePoseSolver {
     
     /// Difference between the worlds according to the compasses
     let compassYaw: Double?
-    let hint: PositionHint?
     
     /// Expected error of the compasses, in radians
     var compassDeviation = 0.45
@@ -153,17 +152,6 @@ struct RelativePoseSolver {
                 [1 / compassDeviation, 0, 0, 0],
                 limit: 4
             )
-        }
-        
-        if let hint {
-            let (position, yawSlope) = place(hint.peerWorld)
-            let error = (position - hint.ownWorld) / hint.deviation
-            
-            for axis in 0..<3 {
-                var jacobian = SIMD4<Double>(yawSlope[axis], 0, 0, 0)
-                jacobian[axis + 1] = 1
-                add(error[axis], jacobian / hint.deviation, limit: 2)
-            }
         }
         
         // Both iPhones are usually held at a similar height

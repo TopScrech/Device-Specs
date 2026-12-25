@@ -1,6 +1,6 @@
 #if canImport(NearbyInteraction)
 import SwiftUI
-import AVFoundation
+import ARKit
 @preconcurrency import NearbyInteraction
 @preconcurrency import MultipeerConnectivity
 import OSLog
@@ -42,25 +42,57 @@ class NearbyVM: NSObject, NISessionDelegate {
     private let nearbyDistanceThreshold: Float = 0.3
     private let supportsPreciseDistanceMeasurement = NISession.deviceCapabilities.supportsPreciseDistanceMeasurement
     
-    // Many iPhones can only find the direction with the help of the camera
-    private var canUseCamera = NISession.deviceCapabilities.supportsCameraAssistance
-    private var isCameraAssisting = false
+    // Camera assistance of Nearby Interaction expects the other iPhone to stand still, so both are tracked separately
+    private let canUseCamera = ARWorldTrackingConfiguration.isSupported
     private var needsMoreLight = false
     private var poseTracker: DevicePoseTracker?
     
-    var directionHint: LocalizedStringResource {
-        if canUseCamera && [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) {
-            "Allow the camera in Settings to find the direction"
-        } else if !isCameraAssisting {
-            "Direction unavailable, showing distance only"
-        } else if needsMoreLight {
-            "More light is needed to find the direction"
-        } else if !locator.isTracking {
-            "The camera cannot see enough, point it at the room to find the direction"
-        } else if locator.isPeerTrackingLost {
-            "Allow the camera on the other iPhone and point it at the room to find the direction"
-        } else {
-            "Hold iPhone upright and move it slowly from side to side to find the direction"
+    /// Arrived before the camera of this iPhone was started
+    private var pendingCollaborationData: [ARSession.CollaborationData] = []
+    
+    // What each iPhone still needs to find the direction
+    private(set) var ownState = DirectionState.cameraStarting
+    private(set) var peerState = DirectionState.cameraStarting
+    
+    /// What to do once both cameras are ready
+    var nextStep: LocalizedStringResource? {
+        guard ownState == .cameraReady, peerState.isCameraReady else {
+            return nil
+        }
+        
+        return "Hold iPhone upright and move it slowly from side to side to find the direction"
+    }
+    
+    private var currentState: DirectionState {
+        if isDirectionReliable {
+            return .directionFound
+        }
+        
+        guard canUseCamera else {
+            return .unsupported
+        }
+        
+        if [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) {
+            return .cameraDenied
+        }
+        
+        if locator.isTracking {
+            return .cameraReady
+        }
+        
+        return needsMoreLight ? .needsLight : .cameraStarting
+    }
+    
+    private func updateState() {
+        let state = currentState
+        
+        if state != ownState {
+            ownState = state
+        }
+        
+        // The other iPhone went silent, so its last state is outdated
+        if locator.isPeerSilent, peerState != .cameraStarting {
+            peerState = .cameraStarting
         }
     }
     
@@ -114,6 +146,8 @@ class NearbyVM: NSObject, NISessionDelegate {
             locator.update(compassHeading: heading, time: uptime)
         }
         
+        updateState()
+        
         // Every other update is enough for the other iPhone
         shouldSendAttitude.toggle()
         
@@ -121,7 +155,7 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
-        let message = AttitudeMessage(ownAttitude, shape: ownShape, motion: locator.motion, time: uptime)
+        let message = AttitudeMessage(ownAttitude, shape: ownShape, motion: locator.motion, state: ownState, time: uptime)
         
         if let data = try? JSONEncoder().encode(message) {
             mpc?.sendLiveDataToAllPeers(data: data)
@@ -164,14 +198,26 @@ class NearbyVM: NSObject, NISessionDelegate {
         
         latestPeerAttitude = attitude
         updatePeerShape(message.shape)
-        locator.update(peerMotion: message.motion, time: uptime)
+        locator.update(peerMotion: message.motion, sentTime: message.time, time: uptime)
+        
+        let state = message.state ?? (message.motion == nil ? .cameraStarting : .cameraReady)
+        
+        if state != peerState {
+            peerState = state
+        }
     }
     
     private func forgetPeer() {
         latestPeerAttitude = nil
         smoothPeerAttitude = nil
         latestPeerMessageTime = nil
+        peerState = .cameraStarting
         locator.resetPeer()
+        
+        // What both cameras have shared so far does not reach a new connection
+        poseTracker?.stop()
+        poseTracker = nil
+        pendingCollaborationData = []
     }
     
     func updateFold(_ pose: IntroDevicePose) {
@@ -209,42 +255,59 @@ class NearbyVM: NSObject, NISessionDelegate {
             }
             
             // Ranging may have already started without the camera
-            if let self, let peerDiscoveryToken {
-                runSession(with: peerDiscoveryToken)
+            if let self, peerDiscoveryToken != nil {
+                startTracking()
             }
         }
     }
     
     private func runSession(with peerToken: NIDiscoveryToken) {
-        let config = NINearbyPeerConfiguration(peerToken: peerToken)
-        
-        // Enabling assistance without camera access would invalidate the session
-        isCameraAssisting = canUseCamera && AVCaptureDevice.authorizationStatus(for: .video) == .authorized
-        config.isCameraAssistanceEnabled = isCameraAssisting
-        needsMoreLight = false
-        
-        if isCameraAssisting {
-            let tracker = poseTracker ?? makePoseTracker()
-            tracker.start()
-            session?.setARSession(tracker.session)
-        }
-        
-        session?.run(config)
+        session?.run(NINearbyPeerConfiguration(peerToken: peerToken))
+        startTracking()
     }
     
-    private func makePoseTracker() -> DevicePoseTracker {
+    private func startTracking() {
+        guard
+            canUseCamera,
+            poseTracker == nil,
+            connectedPeer != nil,
+            AVCaptureDevice.authorizationStatus(for: .video) == .authorized
+        else {
+            return
+        }
+        
         let tracker = DevicePoseTracker()
         
         tracker.poseHandler = { [weak self] in
             self?.handlePoseUpdate($0)
         }
         
+        tracker.collaborationHandler = { [weak self] data, isCritical in
+            if isCritical {
+                self?.mpc?.sendDataToAllPeers(data: data)
+            } else {
+                self?.mpc?.sendLiveDataToAllPeers(data: data)
+            }
+        }
+        
         poseTracker = tracker
-        return tracker
+        tracker.start()
+        
+        pendingCollaborationData.forEach(tracker.receive)
+        pendingCollaborationData = []
+    }
+    
+    private func receiveCollaborationData(_ data: ARSession.CollaborationData) {
+        if let poseTracker {
+            poseTracker.receive(data)
+        } else if canUseCamera {
+            pendingCollaborationData.append(data)
+        }
     }
     
     private func handlePoseUpdate(_ pose: TrackedPose) {
         locator.update(pose: pose, time: uptime)
+        needsMoreLight = pose.isDark
         
         // Follows this iPhone between UWB updates
         if peerDistance != nil, let direction = locator.direction() {
@@ -297,22 +360,6 @@ class NearbyVM: NSObject, NISessionDelegate {
     // MARK: - `NISessionDelegate`
     nonisolated func session(
         _ session: NISession,
-        didUpdateAlgorithmConvergence convergence: NIAlgorithmConvergence,
-        for object: NINearbyObject?
-    ) {
-        let needsMoreLight = if case .notConverged(let reasons) = convergence.status {
-            reasons.contains(.insufficientLighting)
-        } else {
-            false
-        }
-        
-        Task { @MainActor [weak self] in
-            self?.needsMoreLight = needsMoreLight
-        }
-    }
-    
-    nonisolated func session(
-        _ session: NISession,
         didUpdate nearbyObjects: [NINearbyObject]
     ) {
         let nearbyObjectsBox = NearbyObjectsBox(value: nearbyObjects)
@@ -337,13 +384,7 @@ class NearbyVM: NSObject, NISessionDelegate {
         }
         
         if let distance = nearbyObjectUpdate.distance {
-            let position = session?.worldTransform(for: nearbyObjectUpdate)?.columns.3
-            
-            locator.update(
-                distance: Double(max(distance, 0)),
-                nearbyPosition: position.map { SIMD3(Double($0.x), Double($0.y), Double($0.z)) },
-                time: uptime
-            )
+            locator.update(distance: Double(max(distance, 0)), time: uptime)
         }
         
         // Update the the state and visualizations
@@ -463,14 +504,6 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
-        // Fall back to distance only when the camera cannot be used
-        if case NIError.invalidARConfiguration = error {
-            canUseCamera = false
-            poseTracker?.stop()
-            poseTracker = nil
-            locator.resetTracking()
-        }
-        
         // If the app lacks user approval for Nearby Interaction, present
         // an option to go to Settings where the user can update the access
         //        if case NIError.userDidNotAllow = error {
@@ -574,13 +607,21 @@ class NearbyVM: NSObject, NISessionDelegate {
             return
         }
         
-        guard
-            let discoveryToken = try? NSKeyedUnarchiver.unarchivedObject(
-                ofClass: NIDiscoveryToken.self,
-                from: data
-            )
-        else {
-            logger.error("Failed to decode discovery token from peer")
+        let object = try? NSKeyedUnarchiver.unarchivedObject(
+            ofClasses: [NIDiscoveryToken.self, ARSession.CollaborationData.self],
+            from: data
+        )
+        
+        if let collaborationData = object as? ARSession.CollaborationData {
+            if peer == connectedPeer {
+                receiveCollaborationData(collaborationData)
+            }
+            
+            return
+        }
+        
+        guard let discoveryToken = object as? NIDiscoveryToken else {
+            logger.error("Failed to decode data from peer")
             return
         }
         
@@ -656,14 +697,10 @@ class NearbyVM: NSObject, NISessionDelegate {
         return .outOfFOV
     }
     
-    /// Prefers the tracked position, other sources are only used when it is not possible to track both iPhones
+    /// Prefers a position in the room, the antennas of many iPhones cannot measure a direction
     private func direction(to peer: NINearbyObject) -> PeerDirection? {
         if let direction = locator.direction() {
             return direction
-        }
-        
-        if locator.isTracking && locator.isPeerTracking {
-            return nil
         }
         
         // Measured by the antennas, relative to the sides of this iPhone
@@ -671,20 +708,7 @@ class NearbyVM: NSObject, NISessionDelegate {
             return PeerDirection(vector: attitude.own.act(SIMD3<Double>(direction)), isReliable: true)
         }
         
-        guard let angle = peer.horizontalAngle else {
-            return locator.rememberedDirection
-        }
-        
-        let height = switch peer.verticalDirectionEstimate {
-        case .above: 0.35
-        case .below: -0.35
-        default: 0.0
-        }
-        
-        let vector = simd_normalize(SIMD3(sin(Double(angle)), height, -cos(Double(angle))))
-        
-        // Based on the camera, so it is only right while the other iPhone stands still
-        return PeerDirection(vector: vector, isReliable: false)
+        return locator.rememberedDirection
     }
     
     private func updateMeasurements(with peer: NINearbyObject) {

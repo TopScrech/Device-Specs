@@ -8,16 +8,20 @@ struct AttitudeMessage: Codable {
     /// Missing while the camera cannot follow the movement
     let motion: PeerMotion?
     
+    /// Missing in older versions of the app
+    let state: DirectionState?
+    
     /// Clock of the sender, messages can arrive in a wrong order
     let time: Double?
     
-    init(_ attitude: simd_quatd, shape: DeviceShape, motion: PeerMotion?, time: Double) {
+    init(_ attitude: simd_quatd, shape: DeviceShape, motion: PeerMotion?, state: DirectionState, time: Double) {
         x = attitude.imag.x
         y = attitude.imag.y
         z = attitude.imag.z
         w = attitude.real
         self.shape = shape
         self.motion = motion
+        self.state = state
         self.time = time
     }
     

@@ -16,16 +16,11 @@ struct RelativePositionEstimator {
     private(set) var isYawKnown = false
     
     private var observations: [RangeObservation] = []
-    private var hint: PositionHint?
     private var path = 0.0
     private var lastOwn: SIMD3<Double>?
     private var lastPeer: SIMD3<Double>?
     private var lastSolveTime = -Double.infinity
     private var lastSearchTime = -Double.infinity
-    
-    // Place where the other iPhone has been standing
-    private var peerStop: SIMD3<Double>?
-    private var peerStopTime = 0.0
     
     private let maxObservations = 100
     private let minMovement = 0.08
@@ -38,18 +33,15 @@ struct RelativePositionEstimator {
     ///   - own: Position of this iPhone in its world
     ///   - peer: Position of the other iPhone in its own world
     ///   - compassYaw: Turn from the world of the other iPhone to this one according to the compasses
-    ///   - nearbyPosition: Position of the other iPhone found by Nearby Interaction in the world of this iPhone
     mutating func add(
         distance: Double,
         own: SIMD3<Double>,
         peer: SIMD3<Double>,
         compassYaw: Double?,
-        nearbyPosition: SIMD3<Double>?,
         time: Double
     ) {
         updatePath(own: own, peer: peer)
         store(distance: distance, own: own, peer: peer)
-        updateHint(nearbyPosition, peer: peer, distance: distance, time: time)
         
         guard time - lastSolveTime >= 0.2 else {
             return
@@ -62,8 +54,7 @@ struct RelativePositionEstimator {
             path: path,
             own: own,
             peer: peer,
-            compassYaw: compassYaw,
-            hint: hint
+            compassYaw: compassYaw
         )
         
         // Checking all directions again is slower, but it notices when another answer fits better
@@ -128,23 +119,6 @@ struct RelativePositionEstimator {
         }
     }
     
-    private mutating func updateHint(
-        _ nearbyPosition: SIMD3<Double>?,
-        peer: SIMD3<Double>,
-        distance: Double,
-        time: Double
-    ) {
-        if let peerStop, simd_distance(peerStop, peer) < 0.2 {
-            // Nearby Interaction only finds an iPhone that has been still for a while
-            if time - peerStopTime > 4, let nearbyPosition {
-                hint = PositionHint(ownWorld: nearbyPosition, peerWorld: peer, deviation: 0.3 + 0.2 * distance)
-            }
-        } else {
-            peerStop = peer
-            peerStopTime = time
-        }
-    }
-    
     // MARK: - Solution
     
     private mutating func choose(from solver: RelativePoseSolver) {
@@ -189,16 +163,22 @@ struct RelativePositionEstimator {
         
         let bearingMargin = margin { bearingDifference($0) > 0.6 }
         
+        // Reflections and hands make real distances noisier than expected, the uncertainty grows with them
+        let averageCost = best.cost / Double(max(observations.count - 4, 1))
+        let noise = max(2 * averageCost, 1)
+        
         // The distances have to confirm the direction on their own, compasses are often wrong indoors
         var measuredSolver = solver
         measuredSolver.compassDeviation = 3
         
         let measured = measuredSolver.refine(best.pose)
-        let isConfirmed = bearingDifference(measured.pose) < 0.35
-            && bearingDeviation(measured.covariance) < (isDirectionKnown ? 0.4 : 0.35)
+        let measuredDeviation = bearingDeviation(measured.covariance) * noise.squareRoot()
         
-        // A bad fit means that the tracking slipped or the distances are disturbed
-        let isFitting = best.cost < 0.5 * Double(observations.count) + 5
+        let isConfirmed = bearingDifference(measured.pose) < 0.35
+            && measuredDeviation < (isDirectionKnown ? 0.4 : 0.35)
+        
+        // A very bad fit means that the tracking slipped
+        let isFitting = best.cost < 3 * Double(observations.count) + 5
         
         let heightMargin = margin {
             abs($0.position.y - best.pose.position.y) > 0.4
@@ -211,7 +191,7 @@ struct RelativePositionEstimator {
         // Easier to keep than to get, so that the direction does not flicker
         isDirectionKnown = isConfirmed
             && isFitting
-            && bearingMargin > (isDirectionKnown ? 3 : 8)
+            && bearingMargin > (isDirectionKnown ? 3 : 8) * noise
         
         isDirectionLikely = isDirectionKnown
             || bearingDeviation(covariance) < (isDirectionLikely ? 0.8 : 0.6) && bearingMargin > (isDirectionLikely ? 2 : 5)
