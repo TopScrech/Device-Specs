@@ -3,7 +3,7 @@ import LocalAuthentication
 
 @Observable
 final class AuthVM {
-    private let context = LAContext()
+    @ObservationIgnored private var context = LAContext()
     
     private(set) var isAuthenticated = false
     private(set) var type = ""
@@ -42,6 +42,10 @@ final class AuthVM {
     
     func checkAvailability() {
 #if !os(watchOS)
+        // A context stays unlocked after a success, so reusing it would pass without asking again
+        context = LAContext()
+        isAuthenticated = false
+        
         var error: NSError?
         
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
