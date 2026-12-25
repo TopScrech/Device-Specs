@@ -13,11 +13,11 @@ final class LocaleVM {
     }
     
     var containingRegion: String {
-        loc.region?.containingRegion?.identifier ?? "-"
-    }
-    
-    var subRegions: String {
-        loc.region?.subRegions.description ?? "-"
+        guard let id = loc.region?.containingRegion?.identifier else {
+            return "-"
+        }
+        
+        return loc.localizedString(forRegionCode: id) ?? id
     }
     
     var isISORegion: Bool? {
