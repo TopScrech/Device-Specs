@@ -1,8 +1,6 @@
 import ScrechKit
 
 struct TestList: View {
-    @Environment(NavState.self) private var nav
-    
     @State private var sheetCamera = false
     
     var body: some View {
@@ -25,11 +23,11 @@ struct TestList: View {
             }
             
             Section {
-                Button("Ultra Wideband", systemImage: "location.viewfinder") {
-                    nav.navigate(.toUwbTest)
+                NavigationLink(value: NavDestinations.toUwbTest) {
+                    Label("Ultra Wideband", systemImage: "location.viewfinder")
                 }
-                .foregroundStyle(.foreground)
                 .disabled(!DeviceCapabilities.isUltraWidebandAvailable)
+                .foregroundStyle(.primary)
             } footer: {
                 if !DeviceCapabilities.isUltraWidebandAvailable {
                     Text("This device is not UWB-capable")
@@ -48,6 +46,5 @@ struct TestList: View {
     NavigationStack {
         TestList()
     }
-    .environment(NavState())
     .darkSchemePreferred()
 }
