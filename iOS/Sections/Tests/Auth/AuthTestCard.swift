@@ -31,7 +31,13 @@ struct AuthTestCard: View {
         .animation(.default, value: vm.isAuthenticated)
         .accessibilityAddTraits(vm.isAuthenticated ? .isSelected : [])
         .alert("Error", isPresented: $vm.alertError) {
-            
+            if vm.canRetry {
+                Button("Try again") {
+                    vm.checkAvailability()
+                }
+                
+                Button("Cancel", role: .cancel) {}
+            }
         } message: {
             Text(vm.errorMessage)
         }

@@ -10,6 +10,7 @@ final class AuthVM {
     private(set) var icon = ""
     
     private(set) var errorMessage = ""
+    private(set) var canRetry = false
     var alertError = false
     
     init() {
@@ -51,9 +52,7 @@ final class AuthVM {
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
             authenticate()
         } else {
-            errorMessage = error.map { "\($0)" } ?? "Unknown error"
-            alertError = true
-            return
+            show(error)
         }
 #endif
     }
@@ -64,14 +63,36 @@ final class AuthVM {
             Task { @MainActor in
                 if success {
                     self.isAuthenticated = true
-                } else if let error = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(error.code) {
+                } else if let error = error as? LAError, [.userCancel, .userFallback, .systemCancel, .appCancel].contains(error.code) {
                     return
                 } else {
-                    self.errorMessage = error.map { "\($0)" } ?? "Unknown error"
-                    self.alertError = true
+                    self.show(error)
                 }
             }
         }
 #endif
     }
+    
+#if !os(watchOS)
+    private func show(_ error: (any Error)?) {
+        let code = (error as? LAError)?.code
+        canRetry = code == .authenticationFailed
+        
+        errorMessage = switch code {
+        case .authenticationFailed:
+            String(localized: "\(type) didn't recognize you after several attempts")
+            
+        case .biometryLockout:
+            String(localized: "\(type) is locked after too many attempts. Lock the device, unlock it with the passcode and try again")
+            
+        case .biometryNotEnrolled:
+            String(localized: "\(type) isn't set up. You can do it in Settings")
+            
+        default:
+            error?.localizedDescription ?? String(localized: "Unknown error")
+        }
+        
+        alertError = true
+    }
+#endif
 }
