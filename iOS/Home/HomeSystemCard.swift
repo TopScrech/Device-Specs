@@ -1,39 +1,40 @@
-import ScrechKit
+import SwiftUI
 
+/// Opens the system specs by growing the tile into the page, like the cards in the App Store
 struct HomeSystemCard: View {
-    @Environment(SystemVM.self) private var system
-    @Environment(SoftwareUpdateVM.self) private var softwareUpdate
+    @State private var frame = CGRect.zero
+    @State private var isPresented = false
+    @State private var isTileHidden = false
     
     var body: some View {
-        HomeCardLink {
-            SystemSpecs()
-                .environment(system)
-                .environment(softwareUpdate)
-        } label: {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading) {
-                    HomeCardHeader("System")
-                    
-                    Spacer(minLength: 16)
-                    
-                    VStack(alignment: .leading, spacing: 2) {
-                        SystemVersionText(SystemVM.operatingSystem, update: softwareUpdate.update?.title)
-                            .title(.bold)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.5)
-                        
-                        Text("\(Text("Build")) \(SystemVM.buildNumber)")
-                            .footnote()
-                            .secondary()
-                            .lineLimit(1)
-                    }
-                }
-                .frame(maxHeight: .infinity, alignment: .topLeading)
-                
-                Spacer(minLength: 0)
-                
-                HomeSystemIcon()
-            }
+        Button(action: open) {
+            HomeSystemTile()
+        }
+        .buttonStyle(.plain)
+        .opacity(isTileHidden ? 0 : 1)
+        .onGeometryChange(for: CGRect.self) {
+            $0.frame(in: .global)
+        } action: {
+            frame = $0
+        }
+        // Without the explicit capture, the first presentation would still get the initial empty frame
+        .fullScreenCover(isPresented: $isPresented) { [frame] in
+            HomeSystemExpandedView(sourceFrame: frame, isSourceHidden: $isTileHidden, onCollapse: close)
+                .presentationBackground(.clear)
+        }
+    }
+    
+    private func open() {
+        // The expanded view starts as an exact copy of the tile, so the cover itself is not animated
+        withTransaction(\.disablesAnimations, true) {
+            isPresented = true
+        }
+    }
+    
+    private func close() {
+        withTransaction(\.disablesAnimations, true) {
+            isTileHidden = false
+            isPresented = false
         }
     }
 }

@@ -3,20 +3,36 @@ import SwiftUI
 struct SystemSpecs: View {
     @Environment(SystemVM.self) private var vm
 #if os(iOS)
-    @Environment(SoftwareUpdateVM.self) private var softwareUpdate
+    private let isTileHidden: Bool
+    private let onTileFrameChange: (CGRect) -> Void
+    
+    /// - Parameters:
+    ///   - isTileHidden: Whether a copy of the system tile is currently shown in its place
+    ///   - onTileFrameChange: Reports the global frame of the system tile
+    init(isTileHidden: Bool = false, onTileFrameChange: @escaping (CGRect) -> Void = { _ in }) {
+        self.isTileHidden = isTileHidden
+        self.onTileFrameChange = onTileFrameChange
+    }
 #endif
     
     var body: some View {
         List {
             Section {
 #if os(iOS)
-                LabeledContent("Operating system") {
-                    SystemVersionText(SystemVM.operatingSystem, update: softwareUpdate.update?.title)
-                }
+                HomeSystemTile()
+                    .opacity(isTileHidden ? 0 : 1)
+                    .onGeometryChange(for: CGRect.self) {
+                        $0.frame(in: .global)
+                    } action: {
+                        onTileFrameChange($0)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
 #else
                 LabeledContent("Operating system", value: SystemVM.operatingSystem)
-#endif
                 LabeledContent("Build", value: SystemVM.buildNumber)
+#endif
             }
             
             Section {

@@ -5,6 +5,6 @@ extension View {
         frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding()
             .homeSurface()
-            .contentShape(.rect(cornerRadius: 22, style: .continuous))
+            .contentShape(.rect(cornerRadius: HomeCardMetrics.cornerRadius, style: .continuous))
     }
 }
