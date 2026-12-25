@@ -11,8 +11,7 @@ struct LocaleList: View {
             }
             
             Section {
-                LabeledContent("Currency code", value: vm.currencyCode)
-                LabeledContent("Currency symbol", value: vm.currencySymbol)
+                LabeledContent("Currency", value: vm.currency)
             }
             
             Section {

@@ -88,12 +88,16 @@ final class LocaleVM {
         loc.alternateQuotationEndDelimiter ?? "-"
     }
     
-    var currencyCode: String {
-        loc.currency?.identifier ?? "-"
-    }
-    
-    var currencySymbol: String {
-        loc.currencySymbol ?? "-"
+    var currency: String {
+        guard let code = loc.currency?.identifier else {
+            return loc.currencySymbol ?? "-"
+        }
+        
+        guard let symbol = loc.currencySymbol, symbol != code else {
+            return code
+        }
+        
+        return "\(code) (\(symbol))"
     }
     
     var metricSystem: String {
