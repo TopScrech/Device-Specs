@@ -84,17 +84,16 @@ final class ConnectivityVM {
         self.didAutoJoin = network?.didAutoJoin
         self.didJustJoin = network?.didJustJoin
         self.isChosenHelper = network?.isChosenHelper
-        self.securityType = self.securityTypeString(network?.securityType)
+        self.securityType = network.flatMap { securityTypeString($0.securityType) }
     }
     
-    private func securityTypeString(_ type: NEHotspotNetworkSecurityType?) -> String? {
+    private func securityTypeString(_ type: NEHotspotNetworkSecurityType) -> String? {
         switch type {
         case .WEP: "WEP"
         case .enterprise: "Enterprise"
         case .open: "Open"
         case .personal: "Personal"
         case .unknown: "Unknown"
-        case .none: "None"
         @unknown default: nil
         }
     }

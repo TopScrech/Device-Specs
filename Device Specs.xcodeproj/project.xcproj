@@ -515,7 +515,6 @@
             "Sections/Display/DisplaySpecs.swift",
             "Sections/Network/ConnectivityVM.swift",
             "Sections/Network/NetworkSpecs.swift",
-            "Sections/Network/RouterVM.swift",
             "Sections/Sensors/ActivityVM.swift",
             "Sections/Sensors/AltitudeVM.swift",
             "Sections/Sensors/LocationSensors.swift",

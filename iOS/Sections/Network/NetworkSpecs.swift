@@ -13,10 +13,10 @@ struct NetworkSpecs: View {
             LabeledContent("Wi-Fi version", value: NetworkVM.wifiVersion)
 
             LabeledContent("Public IP address", value: network.publicIP)
-            LabeledContent("Network interface", value: network.networkInterface)
-            LabeledContent("Destination IP address", value: network.destinationIpAddress)
+            LabeledContent("Local IP address", value: network.localIP)
+            LabeledContent("Broadcast address", value: network.broadcastAddress)
             
-            if let router = RouterVM().fetch() {
+            if let router = network.router {
                 LabeledContent("Router", value: router)
             }
             

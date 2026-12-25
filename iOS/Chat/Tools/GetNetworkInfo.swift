@@ -23,8 +23,7 @@ struct GetNetworkInfo: Tool {
             supportedWiFiVersion: NetworkVM.wifiVersion,
             linkQuality: vm.linkQuality,
             wifiSignalStrength: signalStrength?.formatted(.percent.precision(.fractionLength(0))),
-            // Without a readable Wi-Fi network the security type falls back to a misleading "None"
-            wifiSecurityType: signalStrength == nil ? nil : vm.securityType,
+            wifiSecurityType: vm.securityType,
             supportsIPv4: vm.supportsIPv4,
             supportsIPv6: vm.supportsIPv6,
             lowDataMode: vm.lowDataMode
