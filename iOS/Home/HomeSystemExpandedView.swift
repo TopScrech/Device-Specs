@@ -21,6 +21,9 @@ struct HomeSystemExpandedView: View {
     /// 0 when the view looks like the tile, 1 when it fills the screen
     @State private var progress = 0.0
     @State private var opacity = 1.0
+    
+    /// Shared by the moving tile and the one in the list, so that they always look the same
+    @State private var isTileNameHidden = false
     @GestureState private var isDragging = false
     
     /// Frame of the tile in the list
@@ -52,7 +55,7 @@ struct HomeSystemExpandedView: View {
                     .ignoresSafeArea()
                 
                 NavigationStack {
-                    SystemSpecs(isTileHidden: phase != .expanded, onTileFrameChange: updateListFrame)
+                    SystemSpecs(isTileHidden: phase != .expanded, isTileNameHidden: isTileNameHidden, onTileFrameChange: updateListFrame)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button("Close", systemImage: "xmark", action: collapse)
@@ -65,7 +68,7 @@ struct HomeSystemExpandedView: View {
                 }
                 .modifier(HomeSystemPageFade(progress: progress))
                 
-                HomeSystemTile()
+                HomeSystemTile(isNameHidden: isTileNameHidden)
                     // Moves the tile as a whole instead of animating its icon and texts one by one
                     .geometryGroup()
                     .modifier(HomeSystemTileWidth(source: sourceFrame, target: targetFrame, progress: progress))
@@ -184,6 +187,7 @@ struct HomeSystemExpandedView: View {
         if reduceMotion {
             opacity = 0
             progress = 1
+            isTileNameHidden = true
         }
         
         await waitForLayout()
@@ -194,6 +198,12 @@ struct HomeSystemExpandedView: View {
     
     private func settle() {
         phase = .expanding
+        
+        // Starts as the tile lands and ends before the spring is removed, as a row of the list
+        // would not animate the change after replacing the moving tile
+        withAnimation(.smooth(duration: 0.35).delay(0.25)) {
+            isTileNameHidden = true
+        }
         
         withAnimation(animation, completionCriteria: .removed) {
             progress = 1
@@ -219,6 +229,7 @@ struct HomeSystemExpandedView: View {
                 opacity = 0
             } else {
                 progress = 0
+                isTileNameHidden = false
             }
         } completion: {
             onCollapse()

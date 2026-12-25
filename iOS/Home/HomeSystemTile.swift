@@ -3,26 +3,25 @@ import ScrechKit
 
 /// The system tile, shown both on the Home screen and at the top of the system specs
 struct HomeSystemTile: View {
-    @Environment(SoftwareUpdateVM.self) private var softwareUpdate
+    /// Hides the name and vertically centers the version, as the page already has a title
+    var isNameHidden = false
     
     var body: some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading) {
-                HomeCardHeader("System")
-                
-                Spacer(minLength: 16)
-                
-                VStack(alignment: .leading, spacing: 2) {
-                    SystemVersionText(SystemVM.operatingSystem, update: softwareUpdate.update?.title)
-                        .title(.bold)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
+            ZStack(alignment: .topLeading) {
+                VStack(alignment: .leading) {
+                    HomeCardHeader("System")
+                        .opacity(isNameHidden ? 0 : 1)
                     
-                    Text("\(Text("Build")) \(SystemVM.buildNumber)")
-                        .footnote()
-                        .secondary()
-                        .lineLimit(1)
+                    Spacer(minLength: 16)
+                    
+                    // Reserves the space, so that the tile keeps its height when the version is centered
+                    HomeSystemVersion()
+                        .hidden()
                 }
+                
+                HomeSystemVersion()
+                    .frame(maxHeight: .infinity, alignment: isNameHidden ? .leading : .bottomLeading)
             }
             .frame(maxHeight: .infinity, alignment: .topLeading)
             
@@ -30,7 +29,8 @@ struct HomeSystemTile: View {
             
             HomeSystemIcon()
         }
-        .homeCard()
+        // Matches the corners of the list, so that they do not change once its row replaces the moving tile
+        .homeCard(cornerRadius: isNameHidden ? HomeCardMetrics.listCornerRadius : HomeCardMetrics.cornerRadius)
     }
 }
 

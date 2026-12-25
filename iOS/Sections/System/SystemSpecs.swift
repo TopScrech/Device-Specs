@@ -4,13 +4,16 @@ struct SystemSpecs: View {
     @Environment(SystemVM.self) private var vm
 #if os(iOS)
     private let isTileHidden: Bool
+    private let isTileNameHidden: Bool
     private let onTileFrameChange: (CGRect) -> Void
     
     /// - Parameters:
     ///   - isTileHidden: Whether a copy of the system tile is currently shown in its place
+    ///   - isTileNameHidden: Whether the system tile shows only the version
     ///   - onTileFrameChange: Reports the global frame of the system tile
-    init(isTileHidden: Bool = false, onTileFrameChange: @escaping (CGRect) -> Void = { _ in }) {
+    init(isTileHidden: Bool = false, isTileNameHidden: Bool = false, onTileFrameChange: @escaping (CGRect) -> Void = { _ in }) {
         self.isTileHidden = isTileHidden
+        self.isTileNameHidden = isTileNameHidden
         self.onTileFrameChange = onTileFrameChange
     }
 #endif
@@ -19,7 +22,7 @@ struct SystemSpecs: View {
         List {
             Section {
 #if os(iOS)
-                HomeSystemTile()
+                HomeSystemTile(isNameHidden: isTileNameHidden)
                     .opacity(isTileHidden ? 0 : 1)
                     .onGeometryChange(for: CGRect.self) {
                         $0.frame(in: .global)

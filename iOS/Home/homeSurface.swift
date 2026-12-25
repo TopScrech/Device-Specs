@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension View {
-    func homeSurface() -> some View {
-        background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: HomeCardMetrics.cornerRadius, style: .continuous))
+    func homeSurface(cornerRadius: Double = HomeCardMetrics.cornerRadius) -> some View {
+        background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: cornerRadius, style: .continuous))
     }
 }
