@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// Shows the page only once the tile has come close to its place in the list
-struct HomeSystemPageFade: ViewModifier, @MainActor Animatable {
+struct HomePageFade: ViewModifier, @MainActor Animatable {
     var progress: Double
     
     var animatableData: Double {

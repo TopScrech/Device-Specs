@@ -1,5 +1,5 @@
 #if os(iOS)
-enum HomeSystemExpansionPhase {
+enum HomeExpansionPhase {
     case measuring, expanding, expanded, dragging, collapsing
 }
 #endif

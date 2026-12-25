@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// Grows from the frame of the tile to the whole screen
-nonisolated struct HomeSystemExpansionShape: Shape {
+nonisolated struct HomeExpansionShape: Shape {
     let source: CGRect
     
     /// Frame of the tile in the list

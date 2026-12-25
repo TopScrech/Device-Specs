@@ -3,6 +3,11 @@ import SwiftUI
 struct DeviceSpecs: View {
 #if os(iOS)
     @ObservedObject private var store = ValueStore.shared
+    private let expansion: HomeTileExpansion
+    
+    init(_ expansion: HomeTileExpansion = HomeTileExpansion()) {
+        self.expansion = expansion
+    }
 #endif
 
     @Environment(DeviceVM.self) private var vm
@@ -12,8 +17,17 @@ struct DeviceSpecs: View {
     
     var body: some View {
         List {
+#if os(iOS)
+            Section {
+                HomeTileRow(expansion) {
+                    HomeDeviceTile(isNameHidden: expansion.isNameHidden)
+                }
+            }
+#else
             LabeledContent("Device", value: DeviceVM.deviceIdentifier)
             LabeledContent("Identifier", value: DeviceVM.hardwareIdentifier)
+#endif
+            
             LabeledContent("Name", value: DeviceVM.deviceName)
             LabeledContent("Announcement date", value: DeviceVM.announcementDate)
             LabeledContent("Release date", value: DeviceVM.releaseDate)
@@ -89,4 +103,7 @@ struct DeviceSpecs: View {
     }
     .darkSchemePreferred()
     .environment(DeviceVM())
+#if os(iOS)
+    .environment(DevicePictureVM())
+#endif
 }

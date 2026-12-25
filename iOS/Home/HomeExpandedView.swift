@@ -1,12 +1,12 @@
 #if os(iOS)
 import SwiftUI
 
-/// System specs that grow out of the system tile and collapse back into it
+/// A page that grows out of a tile and collapses back into it
 ///
 /// A copy of the tile travels between its place on the Home screen and its place in the list,
 /// while the page is revealed behind it. The page itself never moves, as its margins and toolbar
 /// depend on its position on the screen
-struct HomeSystemExpandedView: View {
+struct HomeExpandedView<Tile: View, Page: View>: View {
     @ObservedObject private var store = ValueStore.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
@@ -15,8 +15,10 @@ struct HomeSystemExpandedView: View {
     let sourceFrame: CGRect
     @Binding var isSourceHidden: Bool
     let onCollapse: () -> Void
+    @ViewBuilder let tile: (_ isNameHidden: Bool) -> Tile
+    @ViewBuilder let page: (HomeTileExpansion) -> Page
     
-    @State private var phase = HomeSystemExpansionPhase.measuring
+    @State private var phase = HomeExpansionPhase.measuring
     
     /// 0 when the view looks like the tile, 1 when it fills the screen
     @State private var progress = 0.0
@@ -38,6 +40,14 @@ struct HomeSystemExpandedView: View {
         listFrame ?? sourceFrame
     }
     
+    private var expansion: HomeTileExpansion {
+        HomeTileExpansion(
+            isTileHidden: phase != .expanded,
+            isNameHidden: isTileNameHidden,
+            onFrameChange: updateListFrame
+        )
+    }
+    
     private var tileFrame: CGRect {
         sourceFrame.interpolated(to: targetFrame, progress: progress)
     }
@@ -55,7 +65,7 @@ struct HomeSystemExpandedView: View {
                     .ignoresSafeArea()
                 
                 NavigationStack {
-                    SystemSpecs(isTileHidden: phase != .expanded, isTileNameHidden: isTileNameHidden, onTileFrameChange: updateListFrame)
+                    page(expansion)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button("Close", systemImage: "xmark", action: collapse)
@@ -66,12 +76,12 @@ struct HomeSystemExpandedView: View {
                         .scrollDisabled(phase != .expanded)
                         .simultaneousGesture(edgeDrag)
                 }
-                .modifier(HomeSystemPageFade(progress: progress))
+                .modifier(HomePageFade(progress: progress))
                 
-                HomeSystemTile(isNameHidden: isTileNameHidden)
+                tile(isTileNameHidden)
                     // Moves the tile as a whole instead of animating its icon and texts one by one
                     .geometryGroup()
-                    .modifier(HomeSystemTileWidth(source: sourceFrame, target: targetFrame, progress: progress))
+                    .modifier(HomeMovingTileWidth(source: sourceFrame, target: targetFrame, progress: progress))
                     .frame(height: tileFrame.height)
                     .position(x: 0, y: tileFrame.midY)
                     .ignoresSafeArea()
@@ -80,7 +90,7 @@ struct HomeSystemExpandedView: View {
                     .accessibilityHidden(true)
             }
             .mask {
-                HomeSystemExpansionShape(source: sourceFrame, tile: targetFrame, progress: progress)
+                HomeExpansionShape(source: sourceFrame, tile: targetFrame, progress: progress)
                     .ignoresSafeArea()
             }
         }
@@ -240,10 +250,13 @@ struct HomeSystemExpandedView: View {
 #Preview {
     @Previewable @State var isSourceHidden = false
     
-    HomeSystemExpandedView(
+    HomeExpandedView(
         sourceFrame: CGRect(x: 16, y: 300, width: 361, height: 144),
-        isSourceHidden: $isSourceHidden
-    ) {}
+        isSourceHidden: $isSourceHidden,
+        onCollapse: {},
+        tile: { HomeSystemTile(isNameHidden: $0) },
+        page: { SystemSpecs($0) }
+    )
         .environment(SystemVM())
         .environment(SoftwareUpdateVM())
         .darkSchemePreferred()

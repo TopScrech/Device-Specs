@@ -3,18 +3,10 @@ import SwiftUI
 struct SystemSpecs: View {
     @Environment(SystemVM.self) private var vm
 #if os(iOS)
-    private let isTileHidden: Bool
-    private let isTileNameHidden: Bool
-    private let onTileFrameChange: (CGRect) -> Void
+    private let expansion: HomeTileExpansion
     
-    /// - Parameters:
-    ///   - isTileHidden: Whether a copy of the system tile is currently shown in its place
-    ///   - isTileNameHidden: Whether the system tile shows only the version
-    ///   - onTileFrameChange: Reports the global frame of the system tile
-    init(isTileHidden: Bool = false, isTileNameHidden: Bool = false, onTileFrameChange: @escaping (CGRect) -> Void = { _ in }) {
-        self.isTileHidden = isTileHidden
-        self.isTileNameHidden = isTileNameHidden
-        self.onTileFrameChange = onTileFrameChange
+    init(_ expansion: HomeTileExpansion = HomeTileExpansion()) {
+        self.expansion = expansion
     }
 #endif
     
@@ -22,16 +14,9 @@ struct SystemSpecs: View {
         List {
             Section {
 #if os(iOS)
-                HomeSystemTile(isNameHidden: isTileNameHidden)
-                    .opacity(isTileHidden ? 0 : 1)
-                    .onGeometryChange(for: CGRect.self) {
-                        $0.frame(in: .global)
-                    } action: {
-                        onTileFrameChange($0)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+                HomeTileRow(expansion) {
+                    HomeSystemTile(isNameHidden: expansion.isNameHidden)
+                }
 #else
                 LabeledContent("Operating system", value: SystemVM.operatingSystem)
                 LabeledContent("Build", value: SystemVM.buildNumber)

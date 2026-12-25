@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// Changes the width of the moving tile without the bounce of the spring, so that it never goes past the margins
-struct HomeSystemTileWidth: ViewModifier, @MainActor Animatable {
+struct HomeMovingTileWidth: ViewModifier, @MainActor Animatable {
     let source: CGRect
     let target: CGRect
     var progress: Double
