@@ -3,6 +3,7 @@ import SwiftUI
 struct NetworkSpecs: View {
 #if os(iOS)
     @ObservedObject private var store = ValueStore.shared
+    @State private var cellular = CellularVM()
 #endif
 
     @State private var network = NetworkVM()
@@ -61,6 +62,10 @@ struct NetworkSpecs: View {
                 }
             }
             
+#if os(iOS)
+            CellularSection(services: cellular.services, dataService: cellular.dataService)
+#endif
+            
             Section {
                 if let pathStatus = connectivity.pathStatus {
                     LabeledContent("Status", value: pathStatus)
@@ -92,6 +97,11 @@ struct NetworkSpecs: View {
             
             _ = await (getIPAddresses, getWiFiInfo)
         }
+#if os(iOS)
+        .task {
+            await cellular.monitor()
+        }
+#endif
     }
 }
 
