@@ -9,7 +9,7 @@ struct PrivacyPolicyButton: View {
             safariCover = true
         }
         .foregroundStyle(.foreground)
-        .safariCover($safariCover, url: "https://topscrech.dev/privacy.pdf")
+        .safariCover($safariCover, url: "https://topscrech.dev/device-specs-privacy.pdf")
     }
 }
 
