@@ -7,7 +7,11 @@ struct SpeedTestHistoryView: View {
         List {
             ForEach(history.records) { record in
                 NavigationLink {
-                    SpeedTestResultsView(record.results, connection: record.results.connection)
+                    SpeedTestResultsView(
+                        record.results,
+                        connection: record.results.connection,
+                        provider: record.results.provider ?? .cloudflare
+                    )
                         .navigationTitle(Text(record.date, format: .dateTime.day().month().hour().minute()))
                         .navigationBarTitleDisplayMode(.inline)
                 } label: {

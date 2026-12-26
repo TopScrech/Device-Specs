@@ -6,11 +6,11 @@ nonisolated enum SpeedTestLatency {
     private static let attempts = 8
     
     /// Round trips in milliseconds, empty if the server can't be reached
-    static func measure() async -> [Double] {
+    static func measure(to host: String) async -> [Double] {
         var results: [Double] = []
         
         for _ in 0..<attempts {
-            guard !Task.isCancelled, let result = await handshake() else {
+            guard !Task.isCancelled, let result = await handshake(with: host) else {
                 break
             }
             
@@ -21,14 +21,14 @@ nonisolated enum SpeedTestLatency {
     }
     
     /// Keeps measuring until it's cancelled, to run alongside a transfer
-    static func monitor() async -> [Double] {
+    static func monitor(to host: String) async -> [Double] {
         var results: [Double] = []
         
         // The connection isn't busy yet at the start of the transfer
         try? await Task.sleep(for: .seconds(1))
         
         while !Task.isCancelled {
-            if let result = await handshake() {
+            if let result = await handshake(with: host) {
                 results.append(result)
             }
             
@@ -39,12 +39,12 @@ nonisolated enum SpeedTestLatency {
     }
     
     /// Times the TCP handshake, as the server spends longer on answering a request than the request spends on the way
-    private static func handshake() async -> Double? {
+    private static func handshake(with host: String) async -> Double? {
         let options = NWProtocolTCP.Options()
         options.connectionTimeout = 5
         
         let connection = NWConnection(
-            host: NWEndpoint.Host(SpeedTestServer.host),
+            host: NWEndpoint.Host(host),
             port: .https,
             using: NWParameters(tls: nil, tcp: options)
         )

@@ -3,6 +3,7 @@ import ScrechKit
 /// Way from the network of the device to the server, with the latency between them
 struct SpeedTestRouteCard: View {
     let connection: SpeedTestConnection?
+    let provider: SpeedTestProvider
     let server: String?
     let latency: Double?
     let isMeasuringLatency: Bool
@@ -59,10 +60,11 @@ struct SpeedTestRouteCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
                 VStack(alignment: .trailing, spacing: 0) {
-                    Text(server ?? "-")
+                    // The provider takes the place of the location if it's unknown
+                    Text(server ?? provider.title)
                         .headline()
                     
-                    Text("Server")
+                    (server == nil ? Text("Server") : Text(verbatim: provider.title))
                         .caption()
                         .secondary()
                 }
@@ -81,6 +83,7 @@ struct SpeedTestRouteCard: View {
     VStack {
         SpeedTestRouteCard(
             connection: SpeedTestConnection(type: .wifi, name: "Home Wi-Fi"),
+            provider: .cloudflare,
             server: "Amsterdam (AMS)",
             latency: 7,
             isMeasuringLatency: false
@@ -88,6 +91,7 @@ struct SpeedTestRouteCard: View {
         
         SpeedTestRouteCard(
             connection: SpeedTestConnection(type: .cellular, name: "5G"),
+            provider: .apple,
             server: nil,
             latency: nil,
             isMeasuringLatency: true
@@ -95,6 +99,7 @@ struct SpeedTestRouteCard: View {
         
         SpeedTestRouteCard(
             connection: SpeedTestConnection(type: .wifi, name: nil),
+            provider: .cloudflare,
             server: nil,
             latency: nil,
             isMeasuringLatency: false
@@ -102,6 +107,7 @@ struct SpeedTestRouteCard: View {
         
         SpeedTestRouteCard(
             connection: SpeedTestConnection(type: .wifi, name: "Neighbors-Guest-Network-5GHz"),
+            provider: .cloudflare,
             server: "Ho Chi Minh City (SGN)",
             latency: 214,
             isMeasuringLatency: false

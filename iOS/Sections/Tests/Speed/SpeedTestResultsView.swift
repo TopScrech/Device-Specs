@@ -4,6 +4,7 @@ import SwiftUI
 struct SpeedTestResultsView: View {
     private let results: SpeedTestResults
     private let connection: SpeedTestConnection?
+    private let provider: SpeedTestProvider
     private let phase: SpeedTestPhase
     private let currentHistory: [SpeedTestSample]
     
@@ -11,11 +12,13 @@ struct SpeedTestResultsView: View {
     init(
         _ results: SpeedTestResults,
         connection: SpeedTestConnection?,
+        provider: SpeedTestProvider,
         phase: SpeedTestPhase = .idle,
         currentHistory: [SpeedTestSample] = []
     ) {
         self.results = results
         self.connection = connection
+        self.provider = provider
         self.phase = phase
         self.currentHistory = currentHistory
     }
@@ -25,6 +28,7 @@ struct SpeedTestResultsView: View {
             VStack(spacing: 12) {
                 SpeedTestRouteCard(
                     connection: connection,
+                    provider: provider,
                     server: results.server,
                     latency: results.latency?.median,
                     isMeasuringLatency: phase == .latency
@@ -70,6 +74,6 @@ struct SpeedTestResultsView: View {
 }
 
 #Preview {
-    SpeedTestResultsView(.mock, connection: SpeedTestResults.mock.connection)
+    SpeedTestResultsView(.mock, connection: SpeedTestResults.mock.connection, provider: .cloudflare)
         .darkSchemePreferred()
 }

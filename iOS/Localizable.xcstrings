@@ -1511,6 +1511,130 @@
         }
       }
     },
+    "Agree" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أوافق"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zustimmen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συμφωνώ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyväksy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אישור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहमत"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setuju"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동의"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akkoord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zgadzam się"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согласиться"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkänn"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabul et"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Погодитися"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同意"
+          }
+        }
+      }
+    },
     "Allow microphone access in Settings to run this test" : {
       "localizations" : {
         "ar" : {
@@ -10508,6 +10632,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "循环计数"
+          }
+        }
+      }
+    },
+    "Daily M-Lab limit reached" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم بلوغ الحد اليومي لـ M-Lab"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den daglige grænse for M-Lab er nået"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tageslimit von M-Lab erreicht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συμπληρώθηκε το ημερήσιο όριο του M-Lab"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite diario de M-Lab"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Labin päivittäinen raja on saavutettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite quotidienne de M-Lab atteinte"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגעת למגבלה היומית של M-Lab"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab की दैनिक सीमा पूरी हो गई"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batas harian M-Lab tercapai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite giornaliero di M-Lab raggiunto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Labの1日の上限に達しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab 일일 한도에 도달했습니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daglimiet van M-Lab bereikt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnięto dzienny limit M-Lab"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достигнут дневной лимит M-Lab"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den dagliga gränsen för M-Lab har nåtts"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlük M-Lab sınırına ulaşıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Досягнуто денного ліміту M-Lab"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到 M-Lab 每日上限"
           }
         }
       }
@@ -21624,6 +21872,254 @@
       "comment" : "A label displayed below the battery icon.",
       "isCommentAutoGenerated" : true
     },
+    "M-Lab publishes your test results and IP address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنشر M-Lab نتائج اختبارك وعنوان IP الخاص بك"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab offentliggør dine testresultater og din IP-adresse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab veröffentlicht deine Testergebnisse und deine IP-Adresse"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το M-Lab δημοσιεύει τα αποτελέσματα της δοκιμής και τη διεύθυνση IP σας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publica los resultados de tu prueba y tu dirección IP"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab julkaisee testituloksesi ja IP-osoitteesi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publie les résultats de votre test et votre adresse IP"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab מפרסם את תוצאות הבדיקה ואת כתובת ה-IP שלך"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab आपके परीक्षण के परिणाम और IP पता प्रकाशित करता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab memublikasikan hasil tes dan alamat IP Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab pubblica i risultati del test e il tuo indirizzo IP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Labはテスト結果とIPアドレスを公開します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab은 테스트 결과와 IP 주소를 공개합니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publiceert je testresultaten en IP-adres"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publikuje wyniki testu i Twój adres IP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab публикует результаты теста и ваш IP-адрес"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publicerar dina testresultat och din IP-adress"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab, test sonuçlarınızı ve IP adresinizi yayımlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab публікує результати тесту та вашу IP-адресу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab 会公开你的测试结果和 IP 地址"
+          }
+        }
+      }
+    },
+    "M-Lab permanently publishes your test results and IP address as open data. You must be at least 16 to use it" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنشر M-Lab نتائج اختبارك وعنوان IP الخاص بك بشكل دائم كبيانات مفتوحة. يجب ألا يقل عمرك عن 16 عامًا لاستخدامها"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab offentliggør permanent dine testresultater og din IP-adresse som åbne data. Du skal være mindst 16 år for at bruge det"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab veröffentlicht deine Testergebnisse und deine IP-Adresse dauerhaft als offene Daten. Du musst mindestens 16 Jahre alt sein, um es zu nutzen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το M-Lab δημοσιεύει μόνιμα τα αποτελέσματα της δοκιμής και τη διεύθυνση IP σας ως ανοιχτά δεδομένα. Πρέπει να είστε τουλάχιστον 16 ετών για να το χρησιμοποιήσετε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publica de forma permanente los resultados de tu prueba y tu dirección IP como datos abiertos. Debes tener al menos 16 años para usarlo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab julkaisee testituloksesi ja IP-osoitteesi pysyvästi avoimena datana. Käyttäjän on oltava vähintään 16-vuotias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publie définitivement les résultats de votre test et votre adresse IP en tant que données ouvertes. Vous devez avoir au moins 16 ans pour l’utiliser"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab מפרסם לצמיתות את תוצאות הבדיקה ואת כתובת ה-IP שלך כנתונים פתוחים. השימוש מותר מגיל 16 ומעלה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab आपके परीक्षण के परिणाम और IP पता स्थायी रूप से ओपन डेटा के तौर पर प्रकाशित करता है। इसका उपयोग करने के लिए आपकी आयु कम से कम 16 वर्ष होनी चाहिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab memublikasikan hasil tes dan alamat IP Anda secara permanen sebagai data terbuka. Anda harus berusia minimal 16 tahun untuk menggunakannya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab pubblica in modo permanente i risultati del test e il tuo indirizzo IP come dati aperti. Devi avere almeno 16 anni per usarlo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Labはテスト結果とIPアドレスをオープンデータとして恒久的に公開します。利用できるのは16歳以上の方のみです"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab은 테스트 결과와 IP 주소를 공개 데이터로 영구적으로 게시합니다. 만 16세 이상만 사용할 수 있습니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publiceert je testresultaten en IP-adres permanent als open data. Je moet minstens 16 jaar zijn om het te gebruiken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab trwale publikuje wyniki testu i Twój adres IP jako otwarte dane. Aby z niego korzystać, musisz mieć co najmniej 16 lat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab навсегда публикует результаты теста и ваш IP-адрес как открытые данные. Использовать его можно с 16 лет"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab publicerar permanent dina testresultat och din IP-adress som öppna data. Du måste vara minst 16 år för att använda det"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab, test sonuçlarınızı ve IP adresinizi açık veri olarak kalıcı biçimde yayımlar. Kullanmak için en az 16 yaşında olmalısınız"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab назавжди публікує результати тесту та вашу IP-адресу як відкриті дані. Користуватися ним можна з 16 років"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-Lab 会将你的测试结果和 IP 地址作为开放数据永久公开。你必须年满 16 岁才能使用"
+          }
+        }
+      }
+    },
     "Mac 2" : {
       "shouldTranslate" : false
     },
@@ -29103,6 +29599,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "公网 IP 地址"
+          }
+        }
+      }
+    },
+    "Publish your test results?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد نشر نتائج اختبارك؟"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du offentliggøre dine testresultater?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testergebnisse veröffentlichen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημοσίευση των αποτελεσμάτων της δοκιμής;"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Publicar los resultados de tu prueba?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Julkaistaanko testituloksesi?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publier les résultats de votre test ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לפרסם את תוצאות הבדיקה?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने परीक्षण के परिणाम प्रकाशित करें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publikasikan hasil tes Anda?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblicare i risultati del test?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テスト結果を公開しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "테스트 결과를 공개하시겠습니까?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je testresultaten publiceren?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opublikować wyniki testu?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опубликовать результаты теста?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicera dina testresultat?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test sonuçlarınız yayımlansın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опублікувати результати тесту?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要公开你的测试结果吗？"
           }
         }
       }
@@ -37553,6 +38173,130 @@
         }
       }
     },
+    "The test connects to Apple, which can see your IP address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتصل الاختبار بـ Apple التي يمكنها رؤية عنوان IP الخاص بك"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testen opretter forbindelse til Apple, som kan se din IP-adresse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Test verbindet sich mit Apple, das deine IP-Adresse sehen kann"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η δοκιμή συνδέεται με την Apple, η οποία μπορεί να δει τη διεύθυνση IP σας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prueba se conecta a Apple, que puede ver tu dirección IP"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testi muodostaa yhteyden Appleen, joka näkee IP-osoitteesi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le test se connecte à Apple, qui peut voir votre adresse IP"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הבדיקה מתחברת ל-Apple, שיכולה לראות את כתובת ה-IP שלך"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परीक्षण Apple से कनेक्ट होता है, जो आपका IP पता देख सकता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes ini terhubung ke Apple, yang dapat melihat alamat IP Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il test si connette a Apple, che può vedere il tuo indirizzo IP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テストではAppleに接続し、AppleにIPアドレスが表示されます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "테스트는 Apple에 연결되며, Apple은 사용자의 IP 주소를 볼 수 있습니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De test maakt verbinding met Apple, dat je IP-adres kan zien"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test łączy się z Apple, które może zobaczyć Twój adres IP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тест подключается к Apple, которому виден ваш IP-адрес"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testet ansluter till Apple, som kan se din IP-adress"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test, IP adresinizi görebilen Apple’a bağlanır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тест підключається до Apple, якому видно вашу IP-адресу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测试会连接到 Apple，对方可以看到你的 IP 地址"
+          }
+        }
+      }
+    },
     "The test connects to Cloudflare, which can see your IP address" : {
       "localizations" : {
         "ar" : {
@@ -39540,6 +40284,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "Try again tomorrow or choose another server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حاول مجددًا غدًا أو اختر خادمًا آخر"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igen i morgen, eller vælg en anden server"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuche es morgen erneut oder wähle einen anderen Server"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δοκιμάστε ξανά αύριο ή επιλέξτε άλλον διακομιστή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inténtalo de nuevo mañana o elige otro servidor"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä huomenna uudelleen tai valitse toinen palvelin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayez demain ou choisissez un autre serveur"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לנסות שוב מחר או לבחור שרת אחר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कल फिर कोशिश करें या कोई दूसरा सर्वर चुनें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coba lagi besok atau pilih server lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova domani o scegli un altro server"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明日もう一度試すか、別のサーバーを選択してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내일 다시 시도하거나 다른 서버를 선택하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probeer het morgen opnieuw of kies een andere server"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie jutro lub wybierz inny serwer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторите попытку завтра или выберите другой сервер"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Försök igen i morgon eller välj en annan server"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarın tekrar deneyin veya başka bir sunucu seçin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробуйте ще раз завтра або виберіть інший сервер"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请明天重试或选择其他服务器"
           }
         }
       }

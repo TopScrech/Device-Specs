@@ -2,7 +2,7 @@ import Foundation
 import os
 
 /// Keeps several connections busy until it's stopped, as a single one often can't use the whole bandwidth
-nonisolated final class SpeedTestTransfer: NSObject, URLSessionDataDelegate {
+nonisolated final class SpeedTestTransfer: NSObject, SpeedTestTransferring, URLSessionDataDelegate {
     private struct State {
         var sessions: [URLSession] = []
         var bytes: Int64 = 0
@@ -15,10 +15,12 @@ nonisolated final class SpeedTestTransfer: NSObject, URLSessionDataDelegate {
     
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "SpeedTestTransfer")
     private let direction: SpeedTestDirection
+    private let provider: SpeedTestProvider
     private let state = OSAllocatedUnfairLock(initialState: State())
     
-    init(_ direction: SpeedTestDirection) {
+    init(_ direction: SpeedTestDirection, provider: SpeedTestProvider) {
         self.direction = direction
+        self.provider = provider
     }
     
     var bytes: Int64 {
@@ -68,7 +70,7 @@ nonisolated final class SpeedTestTransfer: NSObject, URLSessionDataDelegate {
                 return
             }
             
-            SpeedTestServer.task(for: direction, in: session)?.resume()
+            provider.task(for: direction, in: session)?.resume()
         }
     }
     
@@ -86,7 +88,7 @@ nonisolated final class SpeedTestTransfer: NSObject, URLSessionDataDelegate {
             return .cancel
         }
         
-        let location = SpeedTestServer.location(from: response)
+        let location = provider.location(from: response)
         state.withLock { $0.location = location }
         
         return .allow

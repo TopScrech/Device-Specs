@@ -32,6 +32,7 @@ final class SpeedTestVM {
     private(set) var finishedTests = 0
     
     var isFailed = false
+    private(set) var failure = SpeedTestFailure.connection
     
     @ObservationIgnored private var task: Task<Void, Never>?
     
@@ -75,16 +76,16 @@ final class SpeedTestVM {
         await cellular.monitor()
     }
     
-    func start() {
+    func start(with provider: SpeedTestProvider) {
         guard !isRunning else {
             return
         }
         
-        results = SpeedTestResults(connection: currentConnection)
+        results = SpeedTestResults(provider: provider, connection: currentConnection)
         phase = .latency
         
         task = Task {
-            await run()
+            await run(with: provider)
         }
     }
     
@@ -101,8 +102,24 @@ final class SpeedTestVM {
     }
     
     /// Leaves the state alone once cancelled, as another test could already be running
-    private func run() async {
-        let latency = await SpeedTestLatency.measure()
+    private func run(with provider: SpeedTestProvider) async {
+        let endpoint: SpeedTestEndpoint
+        
+        do {
+            endpoint = try await SpeedTestEndpoint(provider)
+        } catch {
+            if !Task.isCancelled {
+                fail(error as? SpeedTestFailure ?? .connection)
+            }
+            
+            return
+        }
+        
+        guard !Task.isCancelled else {
+            return
+        }
+        
+        let latency = await SpeedTestLatency.measure(to: endpoint.host)
         
         guard !Task.isCancelled else {
             return
@@ -110,7 +127,7 @@ final class SpeedTestVM {
         
         results.latency = LatencyStats(latency)
         phase = .download
-        let download = await measure(.download)
+        let download = await measure(.download, with: endpoint)
         
         guard !Task.isCancelled else {
             return
@@ -123,7 +140,7 @@ final class SpeedTestVM {
         
         results.download = download
         phase = .upload
-        let upload = await measure(.upload)
+        let upload = await measure(.upload, with: endpoint)
         
         guard !Task.isCancelled else {
             return
@@ -140,13 +157,17 @@ final class SpeedTestVM {
         finish()
     }
     
-    private func fail() {
+    private func fail(_ failure: SpeedTestFailure = .connection) {
+        self.failure = failure
         isFailed = true
         finish()
     }
     
-    private func measure(_ direction: SpeedTestDirection) async -> SpeedTestMeasurement? {
-        let transfer = SpeedTestTransfer(direction)
+    private func measure(
+        _ direction: SpeedTestDirection,
+        with endpoint: SpeedTestEndpoint
+    ) async -> SpeedTestMeasurement? {
+        let transfer = endpoint.transfer(direction)
         let clock = ContinuousClock()
         let start = clock.now
         
@@ -158,7 +179,7 @@ final class SpeedTestVM {
         transfer.start()
         
         let latencyTask = Task {
-            await SpeedTestLatency.monitor()
+            await SpeedTestLatency.monitor(to: endpoint.host)
         }
         
         defer {

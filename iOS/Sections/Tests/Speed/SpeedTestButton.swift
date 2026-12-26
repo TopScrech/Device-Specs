@@ -3,10 +3,20 @@ import ScrechKit
 struct SpeedTestButton: View {
     @Environment(SpeedTestVM.self) private var vm
     
+    @Binding var provider: SpeedTestProvider
     let action: () -> Void
     
     var body: some View {
         VStack {
+            Picker("Server", selection: $provider) {
+                ForEach(SpeedTestProvider.allCases, id: \.self) {
+                    Text(verbatim: $0.title)
+                }
+            }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: 320)
+            .disabled(vm.isRunning)
+            
             if #available(iOS 26, *) {
                 button
                     .buttonStyle(.glassProminent)
@@ -15,10 +25,15 @@ struct SpeedTestButton: View {
                     .buttonStyle(.borderedProminent)
             }
             
-            Text("The test connects to Cloudflare, which can see your IP address")
+            provider.privacyNote
                 .caption()
                 .secondary()
                 .multilineTextAlignment(.center)
+            
+            if provider == .mLab, let url = URL(string: "https://www.measurementlab.net/privacy/") {
+                Link("Privacy Policy", destination: url)
+                    .caption()
+            }
         }
         .padding(.horizontal)
         .padding(.vertical, 8)

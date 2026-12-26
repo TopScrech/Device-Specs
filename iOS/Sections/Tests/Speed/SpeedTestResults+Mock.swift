@@ -6,6 +6,7 @@ extension SpeedTestResults {
         latency: LatencyStats([6.8, 7.9, 7, 6.5, 7.4, 7]),
         download: SpeedTestMeasurement(speed: 3724, latency: 11, history: mockHistory(speed: 3724)),
         upload: SpeedTestMeasurement(speed: 893, latency: 6, history: mockHistory(speed: 893)),
+        provider: .cloudflare,
         server: "Amsterdam (AMS)",
         connection: SpeedTestConnection(type: .wifi, name: "Home Wi-Fi"),
         dataUsed: 3_040_000_000
