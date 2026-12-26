@@ -3,6 +3,7 @@ import SwiftUI
 struct CellularSection: View {
     let services: [CellularService]
     let dataService: CellularService?
+    let addresses: InterfaceAddresses
     
     var body: some View {
         if !services.isEmpty {
@@ -20,6 +21,14 @@ struct CellularSection: View {
                         }
                     }
                 }
+                
+                if !addresses.ipv4.isEmpty {
+                    LabeledContent("Local IP address", value: addresses.ipv4)
+                }
+                
+                if !addresses.ipv6.isEmpty {
+                    LabeledContent("IPv6 address", value: addresses.ipv6.joined(separator: "\n"))
+                }
             }
         }
     }
@@ -32,7 +41,7 @@ struct CellularSection: View {
     ]
     
     List {
-        CellularSection(services: services, dataService: services.first)
+        CellularSection(services: services, dataService: services.first, addresses: InterfaceAddresses())
     }
     .darkSchemePreferred()
 }

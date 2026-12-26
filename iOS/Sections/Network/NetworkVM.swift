@@ -6,17 +6,22 @@ import OSLog
 final class NetworkVM {
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "NetworkVM")
     private(set) var publicIP = ""
-    private(set) var localIP = ""
-    private(set) var broadcastAddress = ""
-    private(set) var subnetMask = ""
+    private(set) var wifi = InterfaceAddresses()
+#if os(iOS)
+    private(set) var cellular = InterfaceAddresses()
+#endif
     private(set) var router: String?
     
     /// Local values are shown right away, without waiting for the public IP request
     func getIPAddresses() async {
-        getLocalAddresses()
+        wifi = InterfaceAddresses(interface: "en0")
         
         async let getRouter: () = getRouter()
         async let getPublicIP: () = getPublicIP()
+        
+#if os(iOS)
+        await getCellularAddresses()
+#endif
         
         _ = await (getRouter, getPublicIP)
     }
@@ -78,60 +83,15 @@ final class NetworkVM {
         
         return ipv6
     }
+#if os(iOS)
     
-    private func getLocalAddresses() {
-        var ifaddr: UnsafeMutablePointer<ifaddrs>?
-        
-        guard getifaddrs(&ifaddr) == 0 else {
+    /// The interface name comes from the cellular path, since it can differ between SIMs
+    private func getCellularAddresses() async {
+        for await path in NWPathMonitor(requiredInterfaceType: .cellular) {
+            let interface = path.availableInterfaces.first { $0.type == .cellular }
+            cellular = interface.map { InterfaceAddresses(interface: $0.name) } ?? InterfaceAddresses()
             return
         }
-        
-        defer {
-            freeifaddrs(ifaddr)
-        }
-        
-        // Clears the previous values if Wi-Fi is no longer connected
-        localIP = ""
-        broadcastAddress = ""
-        subnetMask = ""
-        
-        var ptr = ifaddr
-        
-        while let interface = ptr?.pointee {
-            ptr = interface.ifa_next
-            
-            guard
-                let address = interface.ifa_addr,
-                address.pointee.sa_family == UInt8(AF_INET),
-                String.decodeCString(interface.ifa_name) == "en0"
-            else {
-                continue
-            }
-            
-            localIP = numericHost(address)
-            
-            if let netmask = interface.ifa_netmask {
-                subnetMask = numericHost(netmask)
-            }
-            
-            // ifa_dstaddr holds the broadcast address on broadcast interfaces
-            if interface.ifa_flags & UInt32(IFF_BROADCAST) != 0, let broadcast = interface.ifa_dstaddr {
-                broadcastAddress = numericHost(broadcast)
-            }
-        }
     }
-    
-    private func numericHost(_ address: UnsafePointer<sockaddr>) -> String {
-        var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-        
-        guard getnameinfo(
-            address, socklen_t(address.pointee.sa_len),
-            &host, socklen_t(host.count),
-            nil, 0, NI_NUMERICHOST
-        ) == 0 else {
-            return ""
-        }
-        
-        return String.decodeCString(host)
-    }
+#endif
 }

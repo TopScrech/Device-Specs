@@ -7,14 +7,19 @@ struct NetworkSpecs: View {
     var body: some View {
         List {
             LabeledContent("Public IP address", value: network.publicIP)
-            LabeledContent("Local IP address", value: network.localIP)
-            LabeledContent("Broadcast address", value: network.broadcastAddress)
+            LabeledContent("Local IP address", value: network.wifi.ipv4)
+            
+            if !network.wifi.ipv6.isEmpty {
+                LabeledContent("IPv6 address", value: network.wifi.ipv6.joined(separator: "\n"))
+            }
+            
+            LabeledContent("Broadcast address", value: network.wifi.broadcast)
             
             if let router = network.router {
                 LabeledContent("Router", value: router)
             }
             
-            LabeledContent("Subnet mask", value: network.subnetMask)
+            LabeledContent("Subnet mask", value: network.wifi.subnetMask)
             
             Section {
                 LabeledContent("Network type", value: connectivity.type)
