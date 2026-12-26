@@ -7,37 +7,31 @@ struct SpeedTestButton: View {
     let action: () -> Void
     
     var body: some View {
-        VStack {
-            Picker("Server", selection: $provider) {
-                ForEach(SpeedTestProvider.allCases, id: \.self) {
-                    Text(verbatim: $0.title)
-                }
-            }
-            .pickerStyle(.segmented)
-            .frame(maxWidth: 320)
-            .disabled(vm.isRunning)
-            
+        HStack {
             if #available(iOS 26, *) {
+                picker
+                    .buttonStyle(.glass)
+                
                 button
                     .buttonStyle(.glassProminent)
             } else {
+                picker
+                    .buttonStyle(.bordered)
+                
                 button
                     .buttonStyle(.borderedProminent)
             }
-            
-            provider.privacyNote
-                .caption()
-                .secondary()
-                .multilineTextAlignment(.center)
-            
-            if provider == .mLab, let url = URL(string: "https://www.measurementlab.net/privacy/") {
-                Link("Privacy Policy", destination: url)
-                    .caption()
-            }
         }
+        .controlSize(.large)
+        .frame(maxWidth: 480)
         .padding(.horizontal)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
+    }
+    
+    private var picker: some View {
+        SpeedTestProviderPicker(provider: $provider)
+            .disabled(vm.isRunning)
     }
     
     private var button: some View {
@@ -47,10 +41,11 @@ struct SpeedTestButton: View {
                 systemImage: vm.isRunning ? "stop.fill" : "play.fill"
             )
             .bold()
-            .frame(maxWidth: 320)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity)
             .contentTransition(.symbolEffect(.replace))
         }
-        .controlSize(.large)
         .tint(vm.isRunning ? .red : .blue)
     }
 }

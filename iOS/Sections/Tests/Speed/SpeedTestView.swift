@@ -2,6 +2,7 @@ import ScrechKit
 
 struct SpeedTestView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     
     @AppStorage("speed_test_provider") private var provider = SpeedTestProvider.cloudflare
     @AppStorage("speed_test_mlab_consent") private var hasMLabConsent = false
@@ -56,6 +57,12 @@ struct SpeedTestView: View {
             Button("Agree") {
                 hasMLabConsent = true
                 vm.start(with: provider)
+            }
+            
+            if let url = URL(string: "https://www.measurementlab.net/privacy/") {
+                Button("Privacy Policy") {
+                    openURL(url)
+                }
             }
             
             Button("Cancel", role: .cancel) {}
