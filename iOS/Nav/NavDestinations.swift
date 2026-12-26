@@ -1,3 +1,3 @@
 enum NavDestinations: Hashable {
-    case toSensors, toUwbTest, toTests, toSettings, toDebugSettings
+    case toSensors, toUwbTest, toSpeedTest, toTests, toSettings, toDebugSettings
 }

@@ -498,8 +498,8 @@ class NearbyVM: NSObject, NISessionDelegate {
         
         if case NIError.userDidNotAllow = error {
             updateInformationLabel("Nearby Interactions access required in Settings")
-            alertTitle = "Access Required"
-            alertMessage = "NIPeekaboo requires access to Nearby Interactions. Update this in Settings."
+            alertTitle = String(localized: "Access Required")
+            alertMessage = String(localized: "Allow Device Specs to access nearby devices in Settings")
             showAlert = true
             return
         }
@@ -669,7 +669,7 @@ class NearbyVM: NSObject, NISessionDelegate {
     
     private func mpcFailed(_ message: String) {
         logger.error("\(message, privacy: .public)")
-        updateInformationLabel(message)
+        updateStatus(message)
     }
     
     // MARK: - Visualizations
@@ -746,7 +746,11 @@ class NearbyVM: NSObject, NISessionDelegate {
         }
     }
     
-    private func updateInformationLabel(_ description: String) {
+    private func updateInformationLabel(_ description: LocalizedStringResource) {
+        updateStatus(String(localized: description))
+    }
+    
+    private func updateStatus(_ description: String) {
         withAnimation(.easeOut(duration: 0.3)) {
             status = description
         }

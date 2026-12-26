@@ -16,6 +16,9 @@ extension View {
             case .toUwbTest:
                 UWBTestView()
                 
+            case .toSpeedTest:
+                SpeedTestView()
+                
             case .toTests:
                 TestList()
             }

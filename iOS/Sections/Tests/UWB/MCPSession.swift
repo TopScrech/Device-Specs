@@ -164,11 +164,11 @@ class MPCSession: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, M
     }
     
     private func handleBrowsingFailure() {
-        failureHandler?("Unable to browse for peers, check Local Network access")
+        failureHandler?(String(localized: "Unable to browse for peers, check Local Network access"))
     }
     
     private func handleAdvertisingFailure() {
-        failureHandler?("Unable to advertise peer, check Local Network access")
+        failureHandler?(String(localized: "Unable to advertise peer, check Local Network access"))
     }
     
     private func handleFoundPeer(_ peerID: MCPeerID, info: [String: String]?) {
