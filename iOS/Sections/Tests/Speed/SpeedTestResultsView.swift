@@ -1,50 +1,75 @@
 import SwiftUI
 
+/// Results of a running or finished test
 struct SpeedTestResultsView: View {
     private let results: SpeedTestResults
+    private let connection: SpeedTestConnection?
+    private let phase: SpeedTestPhase
+    private let currentHistory: [SpeedTestSample]
     
-    init(_ results: SpeedTestResults) {
+    /// - Parameter currentHistory: Speed of the running transfer over time
+    init(
+        _ results: SpeedTestResults,
+        connection: SpeedTestConnection?,
+        phase: SpeedTestPhase = .idle,
+        currentHistory: [SpeedTestSample] = []
+    ) {
         self.results = results
+        self.connection = connection
+        self.phase = phase
+        self.currentHistory = currentHistory
     }
     
     var body: some View {
-        Section {
-            LabeledContent("Latency") {
-                SpeedTestValueView(results.latency?.median, unit: "ms")
+        ScrollView {
+            VStack(spacing: 12) {
+                SpeedTestRouteCard(
+                    connection: connection,
+                    server: results.server,
+                    latency: results.latency?.median,
+                    isMeasuringLatency: phase == .latency
+                )
+                
+                SpeedTestDirectionCard(
+                    .download,
+                    measurement: results.download,
+                    liveHistory: phase == .download ? currentHistory : nil
+                )
+                
+                SpeedTestDirectionCard(
+                    .upload,
+                    measurement: results.upload,
+                    liveHistory: phase == .upload ? currentHistory : nil
+                )
+                
+                HStack(spacing: 12) {
+                    SpeedTestTile("Jitter") {
+                        if phase == .latency {
+                            ProgressView()
+                        } else {
+                            SpeedTestValueView(results.latency?.jitter, unit: "ms")
+                        }
+                    }
+                    
+                    SpeedTestTile("Data used") {
+                        if results.dataUsed > 0 {
+                            Text(results.dataUsed, format: .byteCount(style: .decimal))
+                        } else {
+                            Text(verbatim: "-")
+                        }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
-            
-            LabeledContent("Jitter") {
-                SpeedTestValueView(results.latency?.jitter, unit: "ms")
-            }
+            .padding(.horizontal)
+            .padding(.bottom)
         }
-        
-        Section("Download") {
-            SpeedTestMeasurementView(results.download)
-        }
-        
-        Section("Upload") {
-            SpeedTestMeasurementView(results.upload)
-        }
-        
-        Section {
-            LabeledContent("Server", value: results.server ?? "-")
-            
-            LabeledContent("Data used", value: results.dataUsed, format: .byteCount(style: .decimal))
-                .monospacedDigit()
-        }
+        .background(Color(.systemGroupedBackground))
+        .scrollIndicators(.never)
     }
 }
 
 #Preview {
-    List {
-        SpeedTestResultsView(
-            SpeedTestResults(
-                latency: LatencyStats([12, 14, 11, 12]),
-                download: SpeedTestMeasurement(speed: 427.9, latency: 38),
-                server: "Amsterdam (AMS)",
-                dataUsed: 412_000_000
-            )
-        )
-    }
-    .darkSchemePreferred()
+    SpeedTestResultsView(.mock, connection: SpeedTestResults.mock.connection)
+        .darkSchemePreferred()
 }

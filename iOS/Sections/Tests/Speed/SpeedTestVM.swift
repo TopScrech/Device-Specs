@@ -1,9 +1,10 @@
 import Foundation
 import Network
+import NetworkExtension
 
 @Observable
 final class SpeedTestVM {
-    private static let duration = 8.0
+    static let duration = 8.0
     
     /// Fast connections stop earlier to save data, but not before the result is reliable
     private static let minDuration = 4.0
@@ -15,17 +16,48 @@ final class SpeedTestVM {
     
     private(set) var phase = SpeedTestPhase.idle
     
-    private(set) var results = SpeedTestResults()
+    private(set) var results: SpeedTestResults
     
-    /// Megabits per second
-    private(set) var currentSpeed = 0.0
+    /// Speed of the running transfer over time
+    private(set) var currentHistory: [SpeedTestSample] = []
     
     /// Cellular data or a personal hotspot
     private(set) var isExpensive = false
     
+    private var connectionType: SpeedTestConnectionType?
+    private var wifiName: String?
+    private let cellular = CellularVM()
+    
+    /// Tests finished since the screen was opened
+    private(set) var finishedTests = 0
+    
     var isFailed = false
     
     @ObservationIgnored private var task: Task<Void, Never>?
+    
+    let history: SpeedTestHistory
+    
+    init(_ results: SpeedTestResults, history: SpeedTestHistory) {
+        self.results = results
+        self.history = history
+    }
+    
+    /// Network of the shown results, or the current one if there aren't any
+    var connection: SpeedTestConnection? {
+        results.connection ?? currentConnection
+    }
+    
+    private var currentConnection: SpeedTestConnection? {
+        connectionType.map {
+            let name = switch $0 {
+            case .wifi: wifiName
+            case .cellular: (cellular.dataService ?? cellular.services.first)?.technology
+            case .ethernet: String?.none
+            }
+            
+            return SpeedTestConnection(type: $0, name: name)
+        }
+    }
     
     var isRunning: Bool {
         phase != .idle
@@ -34,7 +66,13 @@ final class SpeedTestVM {
     func monitorNetwork() async {
         for await path in NWPathMonitor() {
             isExpensive = path.isExpensive
+            wifiName = await NEHotspotNetwork.fetchCurrent()?.ssid
+            connectionType = SpeedTestConnectionType(path)
         }
+    }
+    
+    func monitorCellular() async {
+        await cellular.monitor()
     }
     
     func start() {
@@ -42,7 +80,7 @@ final class SpeedTestVM {
             return
         }
         
-        results = SpeedTestResults()
+        results = SpeedTestResults(connection: currentConnection)
         phase = .latency
         
         task = Task {
@@ -59,7 +97,7 @@ final class SpeedTestVM {
     private func finish() {
         task = nil
         phase = .idle
-        currentSpeed = 0
+        currentHistory = []
     }
     
     /// Leaves the state alone once cancelled, as another test could already be running
@@ -97,6 +135,8 @@ final class SpeedTestVM {
         }
         
         results.upload = upload
+        history.add(results)
+        finishedTests += 1
         finish()
     }
     
@@ -113,7 +153,7 @@ final class SpeedTestVM {
         var meter = SpeedMeter()
         var elapsed = 0.0
         let previousDataUsed = results.dataUsed
-        currentSpeed = 0
+        currentHistory = []
         
         transfer.start()
         
@@ -136,7 +176,7 @@ final class SpeedTestVM {
             let bytes = transfer.bytes
             elapsed = (clock.now - start) / .seconds(1)
             meter.add(bytes: bytes, at: elapsed)
-            currentSpeed = meter.current
+            currentHistory.append(SpeedTestSample(time: elapsed, speed: meter.current))
             results.dataUsed = previousDataUsed + bytes
             results.server = transfer.location ?? results.server
             
@@ -166,6 +206,6 @@ final class SpeedTestVM {
         latencyTask.cancel()
         let latency = LatencyStats(await latencyTask.value)
         
-        return SpeedTestMeasurement(speed: meter.average, latency: latency?.median)
+        return SpeedTestMeasurement(speed: meter.average, latency: latency?.median, history: currentHistory)
     }
 }

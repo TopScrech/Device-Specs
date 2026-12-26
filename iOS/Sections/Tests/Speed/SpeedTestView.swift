@@ -3,32 +3,41 @@ import ScrechKit
 struct SpeedTestView: View {
     @Environment(\.scenePhase) private var scenePhase
     
-    @State private var vm = SpeedTestVM()
+    @State private var vm: SpeedTestVM
     @State private var isDataAlertPresented = false
     
+    init() {
+        _vm = State(initialValue: SpeedTestVM(SpeedTestResults(), history: SpeedTestHistory()))
+    }
+    
+    /// Shows a finished test with a history that isn't saved
+    init(mock results: SpeedTestResults) {
+        _vm = State(initialValue: SpeedTestVM(results, history: .mock))
+    }
+    
     var body: some View {
-        List {
-            Section {
-                SpeedTestStatusView(phase: vm.phase, speed: vm.currentSpeed)
-            }
-            
-            Section {
-                Button(
-                    vm.isRunning ? "Stop" : "Start",
-                    systemImage: vm.isRunning ? "stop.fill" : "play.fill",
-                    action: toggle
-                )
-            } footer: {
-                Text("The test connects to Cloudflare, which can see your IP address")
-            }
-            
-            SpeedTestResultsView(vm.results)
-        }
+        SpeedTestResultsView(
+            vm.results,
+            connection: vm.connection,
+            phase: vm.phase,
+            currentHistory: vm.currentHistory
+        )
+        .modifier(SpeedTestBottomBar {
+            SpeedTestButton(action: toggle)
+        })
         .navigationTitle("Network speed")
-        .scrollIndicators(.never)
-        .sensoryFeedback(.success, trigger: vm.results.upload) { _, upload in
-            upload != nil
+        .toolbar {
+            NavigationLink {
+                SpeedTestHistoryView()
+                    .environment(vm.history)
+            } label: {
+                Label("History", systemImage: "clock.arrow.circlepath")
+            }
+            // Leaving the screen stops the test
+            .disabled(vm.isRunning)
         }
+        .environment(vm)
+        .sensoryFeedback(.success, trigger: vm.finishedTests)
         .alert("Use cellular data?", isPresented: $isDataAlertPresented) {
             Button("Start") {
                 vm.start()
@@ -41,8 +50,14 @@ struct SpeedTestView: View {
         .alert("The speed test failed", isPresented: $vm.isFailed) {} message: {
             Text("Check your connection or try again later")
         }
+        .onAppear {
+            vm.history.load()
+        }
         .task {
             await vm.monitorNetwork()
+        }
+        .task {
+            await vm.monitorCellular()
         }
         .onChange(of: scenePhase) {
             if scenePhase == .background {
@@ -68,6 +83,13 @@ struct SpeedTestView: View {
 #Preview {
     NavigationStack {
         SpeedTestView()
+    }
+    .darkSchemePreferred()
+}
+
+#Preview("Results") {
+    NavigationStack {
+        SpeedTestView(mock: .mock)
     }
     .darkSchemePreferred()
 }

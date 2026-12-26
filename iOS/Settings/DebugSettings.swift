@@ -20,6 +20,12 @@ struct DebugSettings: View {
             }
 
             Section {
+                NavigationLink {
+                    SpeedTestView(mock: .mock)
+                } label: {
+                    Label(String("Network speed with mock data"), systemImage: "speedometer")
+                }
+
                 Button(String("iPhones"), systemImage: "iphone") {
                     showIPhones = true
                 }

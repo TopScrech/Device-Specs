@@ -3,15 +3,13 @@ import SwiftUI
 struct SpeedTestValueView: View {
     private let value: Double?
     private let unit: LocalizedStringKey
+    private let fractionLength: Int
     
-    init(_ value: Double?, unit: LocalizedStringKey) {
+    /// - Parameter fractionLength: By default only small values have a fraction, as it's noise for the large ones
+    init(_ value: Double?, unit: LocalizedStringKey, fractionLength: Int? = nil) {
         self.value = value
         self.unit = unit
-    }
-    
-    /// Slow connections need the fraction, while it's only noise for the fast ones
-    private var fractionLength: Int {
-        (value ?? 0) < 10 ? 1 : 0
+        self.fractionLength = fractionLength ?? ((value ?? 0) < 10 ? 1 : 0)
     }
     
     var body: some View {

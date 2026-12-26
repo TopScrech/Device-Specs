@@ -1,5 +1,5 @@
 /// Summary of round trips in milliseconds
-nonisolated struct LatencyStats {
+nonisolated struct LatencyStats: Codable {
     let median: Double
     
     /// Average difference between neighboring samples, missing if there is nothing to compare
