@@ -2,46 +2,60 @@ import SwiftUI
 
 @Observable
 final class AccessibilityVM {
-    var filter = ""
+    private(set) var groups = AccessibilityVM.currentGroups
     
-    var filteredParams: [AccessibilityParam] {
-        if filter.isEmpty {
-            accessibilityParams
-        } else {
-            accessibilityParams.filter {
-                String(localized: $0.name).localizedStandardContains(filter)
-            }
-        }
+    var params: [AccessibilityParam] {
+        groups.flatMap(\.params)
     }
     
-    private let accessibilityParams: [AccessibilityParam] = [
-        .init("VoiceOver",                          isEnabled: UIAccessibility.isVoiceOverRunning),
-        .init("Reduce Motion",                      isEnabled: UIAccessibility.isReduceMotionEnabled),
-        .init("Reduce Transparency",                isEnabled: UIAccessibility.isReduceTransparencyEnabled),
-        AccessibilityVM.buttonShapesParam,
-        .init("Bold Text",                          isEnabled: UIAccessibility.isBoldTextEnabled),
-        .init("Assistive Touch",                    isEnabled: UIAccessibility.isAssistiveTouchRunning),
-        .init("Closed Captioning",                  isEnabled: UIAccessibility.isClosedCaptioningEnabled),
-        .init("Darker System Colors",               isEnabled: UIAccessibility.isDarkerSystemColorsEnabled),
-        .init("Grayscale",                          isEnabled: UIAccessibility.isGrayscaleEnabled),
-        .init("Guided Access",                      isEnabled: UIAccessibility.isGuidedAccessEnabled),
-        .init("Invert Colors",                      isEnabled: UIAccessibility.isInvertColorsEnabled),
-        .init("Mono Audio",                         isEnabled: UIAccessibility.isMonoAudioEnabled),
-        .init("On/Off Switch Labels",               isEnabled: UIAccessibility.isOnOffSwitchLabelsEnabled),
-        .init("Shake to Undo",                      isEnabled: UIAccessibility.isShakeToUndoEnabled),
-        .init("Speak Screen",                       isEnabled: UIAccessibility.isSpeakScreenEnabled),
-        .init("Speak Selection",                    isEnabled: UIAccessibility.isSpeakSelectionEnabled),
-        .init("Switch Control",                     isEnabled: UIAccessibility.isSwitchControlRunning),
-        .init("Video Autoplay",                     isEnabled: UIAccessibility.isVideoAutoplayEnabled),
-        .init("Prefers Cross Fade Transitions",     isEnabled: UIAccessibility.prefersCrossFadeTransitions),
-        .init("Should Differentiate Without Color", isEnabled: UIAccessibility.shouldDifferentiateWithoutColor)
-    ]
+    var enabledCount: Int {
+        params.count(where: \.isEnabled)
+    }
     
-    private static var buttonShapesParam: AccessibilityParam {
+    func refresh() {
+        groups = Self.currentGroups
+    }
+    
+    private static var currentGroups: [AccessibilityGroup] {
+        [
+            .init("Speech", params: [
+                .init("VoiceOver", icon: "voiceover", isEnabled: UIAccessibility.isVoiceOverRunning),
+                .init("Speak Screen", icon: "speaker.wave.2.bubble", isEnabled: UIAccessibility.isSpeakScreenEnabled),
+                .init("Speak Selection", icon: "text.bubble", isEnabled: UIAccessibility.isSpeakSelectionEnabled)
+            ]),
+            .init("Display and text", params: [
+                .init("Bold Text", icon: "bold", isEnabled: UIAccessibility.isBoldTextEnabled),
+                .init("Button Shapes", icon: "button.horizontal", isEnabled: isButtonShapesEnabled),
+                .init("On/Off Switch Labels", icon: "switch.2", isEnabled: UIAccessibility.isOnOffSwitchLabelsEnabled),
+                .init("Reduce Transparency", icon: "square.on.square", isEnabled: UIAccessibility.isReduceTransparencyEnabled),
+                .init("Darker System Colors", icon: "circle.lefthalf.filled", isEnabled: UIAccessibility.isDarkerSystemColorsEnabled),
+                .init("Should Differentiate Without Color", icon: "triangle.circle", isEnabled: UIAccessibility.shouldDifferentiateWithoutColor),
+                .init("Invert Colors", icon: "circle.righthalf.filled", isEnabled: UIAccessibility.isInvertColorsEnabled),
+                .init("Grayscale", icon: "paintpalette", isEnabled: UIAccessibility.isGrayscaleEnabled)
+            ]),
+            .init("Motion", params: [
+                .init("Reduce Motion", icon: "figure.walk.motion", isEnabled: UIAccessibility.isReduceMotionEnabled),
+                .init("Prefers Cross Fade Transitions", icon: "square.on.square.intersection.dashed", isEnabled: UIAccessibility.prefersCrossFadeTransitions),
+                .init("Video Autoplay", icon: "play.rectangle", isEnabled: UIAccessibility.isVideoAutoplayEnabled)
+            ]),
+            .init("Touch and control", params: [
+                .init("Assistive Touch", icon: "dot.circle.and.hand.point.up.left.fill", isEnabled: UIAccessibility.isAssistiveTouchRunning),
+                .init("Switch Control", icon: "square.grid.3x3.middle.filled", isEnabled: UIAccessibility.isSwitchControlRunning),
+                .init("Shake to Undo", icon: "iphone.gen3.radiowaves.left.and.right", isEnabled: UIAccessibility.isShakeToUndoEnabled),
+                .init("Guided Access", icon: "lock", isEnabled: UIAccessibility.isGuidedAccessEnabled)
+            ]),
+            .init("Hearing", params: [
+                .init("Closed Captioning", icon: "captions.bubble", isEnabled: UIAccessibility.isClosedCaptioningEnabled),
+                .init("Mono Audio", icon: "ear", isEnabled: UIAccessibility.isMonoAudioEnabled)
+            ])
+        ]
+    }
+    
+    private static var isButtonShapesEnabled: Bool {
 #if os(visionOS)
-        .init("Button Shapes", isEnabled: AccessibilitySettings.showBordersEnabled)
+        AccessibilitySettings.showBordersEnabled
 #else
-        .init("Button Shapes", isEnabled: UIAccessibility.buttonShapesEnabled)
+        UIAccessibility.buttonShapesEnabled
 #endif
     }
 }

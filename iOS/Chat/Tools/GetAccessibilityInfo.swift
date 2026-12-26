@@ -10,11 +10,11 @@ struct GetAccessibilityInfo: Tool {
     
     @MainActor
     func call(arguments: Arguments) async throws -> AccessibilityInfo {
-        let params = AccessibilityVM().filteredParams
+        let params = AccessibilityVM().params
         
         return AccessibilityInfo(
-            enabledSettings: params.filter { $0.isEnabled == true }.map(\.name.key),
-            disabledSettings: params.filter { $0.isEnabled == false }.map(\.name.key)
+            enabledSettings: params.filter(\.isEnabled).map(\.name.key),
+            disabledSettings: params.filter { !$0.isEnabled }.map(\.name.key)
         )
     }
 }

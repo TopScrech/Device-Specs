@@ -1,13 +1,17 @@
 import SwiftUI
 
 struct AccessibilityParam: Identifiable {
-    let id = UUID()
-    
     let name: LocalizedStringResource
-    let isEnabled: Bool?
+    let icon: String
+    let isEnabled: Bool
     
-    init(_ name: LocalizedStringResource, isEnabled: Bool? = nil) {
+    var id: String {
+        name.key
+    }
+    
+    init(_ name: LocalizedStringResource, icon: String, isEnabled: Bool) {
         self.name = name
+        self.icon = icon
         self.isEnabled = isEnabled
     }
 }
