@@ -37,6 +37,7 @@ struct SceneLeafRenderer {
         drawButtons(in: context, facingViewer: false)
         drawBlock(leaf.body, in: context)
         drawButtons(in: context, facingViewer: true)
+        drawPorts(in: context)
         
         if isScreenVisible {
             drawScreen(in: context, transform(phone.device.frontTransform, depth: -backDepth))
@@ -89,6 +90,25 @@ struct SceneLeafRenderer {
     private func drawButtons(in context: GraphicsContext, facingViewer: Bool) {
         for button in leaf.buttons where (direction(button.normal).y > 0) == facingViewer {
             context.fill(outline(of: button.block), with: .color(Color(white: 0.5)))
+        }
+    }
+    
+    private func drawPorts(in context: GraphicsContext) {
+        for port in leaf.ports where direction(port.normal).y > 0 {
+            let transform = projection.planeTransform(
+                at: place(port.origin),
+                x: direction(port.axis),
+                y: direction([0, 0, 1])
+            )
+            
+            if let opening = port.opening?.applying(transform) {
+                context.fill(opening, with: .color(.black))
+                context.stroke(opening, with: .color(.white.opacity(0.75)), lineWidth: 0.5)
+            }
+            
+            for contact in port.contacts {
+                context.fill(contact.applying(transform), with: .color(Color(white: 0.72)))
+            }
         }
     }
     

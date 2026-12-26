@@ -7,6 +7,7 @@ struct SceneLeaf {
     let side: Double
     let body: SceneBlock
     let buttons: [(block: SceneBlock, normal: SIMD3<Double>)]
+    let ports: [ScenePort]
     let cameraBase: SceneBlock?
     let lenses: [SceneBlock]
     
@@ -39,6 +40,10 @@ struct SceneLeaf {
         
         buttons = model.buttons.filter { $0.leaf == leaf.side }.map {
             Self.button($0, size: model.size, back: back, depth: depth)
+        }
+        
+        ports = model.ports.filter { $0.leaf == leaf.side }.map {
+            ScenePort($0, size: model.size, back: back, depth: depth)
         }
         
         cameraBase = camera?.base.map {
@@ -75,14 +80,6 @@ struct SceneLeaf {
         let corners = [(bounds.minX, -0.02), (bounds.maxX, -0.02), (bounds.maxX, button.height * 1.5), (bounds.minX, button.height * 1.5)]
             .map { button.edge.point(along: $0.0, height: $0.1, in: size).applying(back) }
         
-        // Edges are named the way they are seen from behind
-        let normal: SIMD3<Double> = switch button.edge {
-        case .left: [1, 0, 0]
-        case .right: [-1, 0, 0]
-        case .top: [0, 1, 0]
-        case .bottom: [0, -1, 0]
-        }
-        
-        return (SceneBlock(corners, from: depth * 0.18, to: -depth * 0.18), normal)
+        return (SceneBlock(corners, from: depth * 0.18, to: -depth * 0.18), button.edge.normal)
     }
 }

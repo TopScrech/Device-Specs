@@ -1,4 +1,5 @@
 import SwiftUI
+import simd
 
 struct UWBSceneView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -63,4 +64,21 @@ struct UWBSceneView: View {
 
 #Preview("Searching") {
     UWBSceneView(peerName: "", distance: nil, direction: nil, range: 2)
+}
+
+#Preview("Charging ports") {
+    // Tops point down, so the bottom edges face the viewer
+    let upsideDown = simd_quatd(angle: -.pi / 3, axis: [1, 0, 0])
+    
+    var attitude = SceneAttitude()
+    attitude.update(own: upsideDown, peer: upsideDown)
+    
+    return UWBSceneView(
+        peerName: "iPhone",
+        distance: 2,
+        direction: [0.5, 0.2, -0.84],
+        range: 2,
+        attitude: attitude,
+        ownDevice: SceneDevice(.duoOpen, millimeters: 84.1, depth: 5.48)
+    )
 }

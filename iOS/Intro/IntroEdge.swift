@@ -5,6 +5,16 @@ import CoreGraphics
 enum IntroEdge {
     case left, right, top, bottom
     
+    /// Direction out of the device in space (x right, y up from the front)
+    var normal: SIMD3<Double> {
+        switch self {
+        case .left: [1, 0, 0]
+        case .right: [-1, 0, 0]
+        case .top: [0, 1, 0]
+        case .bottom: [0, -1, 0]
+        }
+    }
+    
     /// Point on a plane parallel to the edge
     func point(along position: CGFloat, height: CGFloat, in size: CGSize) -> CGPoint {
         switch self {

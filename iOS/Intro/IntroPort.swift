@@ -5,6 +5,9 @@ import SwiftUI
 struct IntroPort {
     /// Converts millimeters to the units of an edge
     struct Scale {
+        /// Thickness of a device in units of elevation, used for the size of its connectors
+        static let bodyElevation: CGFloat = 0.105
+        
         let unit: CGFloat
         
         /// Units of elevation, thin devices are drawn thicker than they are
@@ -12,7 +15,7 @@ struct IntroPort {
         
         init(unit: CGFloat, depth: CGFloat) {
             self.unit = unit
-            elevation = 0.105 / depth
+            elevation = Self.bodyElevation / depth
         }
     }
     
