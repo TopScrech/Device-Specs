@@ -1,4 +1,5 @@
 import ScrechKit
+import TipKit
 
 struct UWBTestView: View {
     @Environment(\.displayScale) private var displayScale
@@ -12,7 +13,8 @@ struct UWBTestView: View {
         
         VStack(spacing: 20) {
             if vm.distance.isEmpty {
-                Text("Open this app section on another UWB-capable device")
+                TipView(UWBShareTip())
+                    .tipViewStyle(UWBShareTipViewStyle())
             }
             
             Text(vm.distance)

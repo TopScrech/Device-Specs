@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(iOS)
+import TipKit
+#endif
 
 @main
 struct DeviceSpecsApp: App {
@@ -12,6 +15,9 @@ struct DeviceSpecsApp: App {
     init() {
 #if canImport(MetricKit) && !os(tvOS)
         _ = MetricKitManager.shared
+#endif
+#if os(iOS)
+        try? Tips.configure()
 #endif
     }
     
