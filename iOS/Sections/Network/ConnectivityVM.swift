@@ -126,7 +126,7 @@ final class ConnectivityVM {
         if interfaces.isEmpty {
             return "-"
         } else {
-            return interfaces.joined(separator: "\n")
+            return interfaces.joined(separator: " + ")
         }
     }
     
