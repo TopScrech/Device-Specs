@@ -72,6 +72,10 @@ struct SceneLeafRenderer {
         if let cutout = phone.device.cutout {
             context.fill(cutout.applying(transform), with: .color(.black))
         }
+        
+        if let camera = leaf.underDisplayCamera {
+            context.fill(camera.applying(transform), with: .color(.black))
+        }
     }
     
     private func drawBack(in context: GraphicsContext, _ transform: CGAffineTransform) {

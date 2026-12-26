@@ -19,6 +19,9 @@ struct IntroModel {
     /// Notch, Dynamic Island or a camera on the display
     let cutout: Path?
     
+    /// Camera under the display, which can only be seen while the display is off
+    var underDisplayCamera: IntroLens?
+    
     /// Only drawn in the camera specs, too small to be visible in the intro
     let frontCamera: IntroLens
     

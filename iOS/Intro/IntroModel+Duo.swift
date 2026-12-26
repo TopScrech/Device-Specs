@@ -28,6 +28,9 @@ extension IntroModel {
         /// Distance from the outer edge of the half with the outer display to the middle of the charging port
         static let portOffset: CGFloat = 41.4
         
+        /// Center of the camera under the inner display
+        static let innerCamera = CGPoint(x: 115.8, y: 10.55)
+        
         static let magSafeCenter = CGPoint(x: 41, y: 61)
         
         static func scaled(_ rect: CGRect) -> CGRect {
@@ -101,6 +104,10 @@ extension IntroModel {
             screenCorners: screenCorners,
             bodyCorner: 12.6 * unit,
             cutout: nil,
+            underDisplayCamera: IntroLens(
+                center: CGPoint(x: Duo.innerCamera.x * unit, y: Duo.innerCamera.y * unit),
+                radius: 2.16 * unit
+            ),
             
             // Belongs to the outer display, which is not visible from the front
             frontCamera: IntroLens(center: CGPoint(x: (Duo.coverOffset + 74) * unit, y: 10 * unit), radius: 1.5 * unit),

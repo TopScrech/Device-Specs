@@ -91,10 +91,32 @@ struct IntroDeviceRenderer {
             line(&context, detail, on: plane, opacity: 0.5 * detailOpacity)
         }
         
-        if let cutout = model.cutout?.applying(projection.transform(plane)) {
-            context.fill(cutout, with: .color(.black.opacity(detailOpacity)))
-            context.stroke(cutout, with: .color(.white.opacity(0.5 * detailOpacity)), lineWidth: 0.8)
+        if let cutout = model.cutout {
+            drawCutout(context, cutout, on: plane, opacity: detailOpacity)
         }
+        
+        // Lies on one of the halves, so it follows the bend
+        drawUnderDisplayCamera(
+            context,
+            on: isFlat ? plane : IntroPlane(layer: 0, leaf: .right),
+            opacity: detailOpacity * (1 - screenOn)
+        )
+    }
+    
+    /// Hidden by the image once the display is on
+    func drawUnderDisplayCamera(_ context: GraphicsContext, on plane: IntroPlane, opacity: Double) {
+        guard opacity > 0, let camera = model.underDisplayCamera else {
+            return
+        }
+        
+        drawCutout(context, IntroShape.circle(camera.center, camera.radius), on: plane, opacity: opacity)
+    }
+    
+    private func drawCutout(_ context: GraphicsContext, _ shape: Path, on plane: IntroPlane, opacity: Double) {
+        let cutout = shape.applying(projection.transform(plane))
+        
+        context.fill(cutout, with: .color(.black.opacity(opacity)))
+        context.stroke(cutout, with: .color(.white.opacity(0.5 * opacity)), lineWidth: 0.8)
     }
     
     /// Fills the corners once the frame is gone, a real display hides them but screen recordings don't

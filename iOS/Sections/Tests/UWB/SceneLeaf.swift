@@ -13,6 +13,7 @@ struct SceneLeaf {
     
     // Flat paths in the units of the intro
     let screen: Path
+    let underDisplayCamera: Path?
     let back: Path
     let coverScreen: Path?
     let cameraDetails: [Path]
@@ -59,6 +60,12 @@ struct SceneLeaf {
         }
         
         screen = leaf.screen
+        
+        // Lies on one of the halves only
+        underDisplayCamera = model.underDisplayCamera.flatMap {
+            leaf.screen.contains($0.center) ? IntroShape.circle($0.center, $0.radius) : nil
+        }
+        
         self.back = leaf.housing.body
         coverScreen = leaf.housing.coverScreen
         cameraDetails = camera?.details ?? []

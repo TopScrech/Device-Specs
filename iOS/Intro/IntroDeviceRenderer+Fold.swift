@@ -41,6 +41,12 @@ extension IntroDeviceRenderer {
         slid.concatenate(slide)
         drawStillDisplay(&slid, home: home, in: space, pose: pose)
         
+        drawUnderDisplayCamera(
+            slid,
+            on: IntroPlane(layer: 0, leaf: .whole),
+            opacity: detailOpacity * (1 - pose.screenOn)
+        )
+        
         if space.showsBack {
             drawScreenOutline(
                 slid,
