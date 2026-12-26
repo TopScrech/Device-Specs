@@ -18,6 +18,11 @@ final class DisplayVM {
 
     static var displays: [DeviceDisplay] { Device.current.displays ?? [] }
 
+    /// Only the iPhone Duo has an outer display
+    static var isFoldable: Bool {
+        displays.contains { $0.role == .outer }
+    }
+
     static var diagonalSize: String {
         guard let display = Device.current.display else { return "Unknown" }
         return diagonalDescription(display)
@@ -33,9 +38,13 @@ final class DisplayVM {
         Device.current.display.map { "\($0.ppi) PPI" }
     }
 
+    static func resolutionDescription(_ display: DeviceDisplay) -> String {
+        "\(display.resolution.width) x \(display.resolution.height)"
+    }
+
     static var resolution: String {
-        if let resolution = Device.current.display?.resolution {
-            return "\(resolution.width) x \(resolution.height)"
+        if let display = Device.current.display {
+            return resolutionDescription(display)
         }
 #if os(iOS) || os(tvOS)
         if let bounds = activeScreen?.nativeBounds {

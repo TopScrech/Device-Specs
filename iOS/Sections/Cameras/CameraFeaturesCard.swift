@@ -18,7 +18,7 @@ struct CameraFeaturesCard: View {
                 Label("LiDAR", systemImage: "app.background.dotted")
             }
         }
-        .labelStyle(CameraFeatureLabelStyle())
+        .labelStyle(SpecLabelStyle())
         .homeCard()
     }
 }

@@ -1,4 +1,4 @@
-import SwiftUI
+import ScrechKit
 
 #if os(iOS)
 @available(iOS 27.1, *)
@@ -7,13 +7,18 @@ struct HingeSpecsView: View {
     @State private var hasReceivedContext = false
 
     var body: some View {
-        Section("Hinge") {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Hinge")
+                .headline()
+            
             if let hinge {
                 LabeledContent("Current angle") {
                     Text("\(hinge.angle.degrees, format: .number.precision(.fractionLength(0...1)))°")
                         .monospacedDigit()
                 }
 
+                Divider()
+                
                 LabeledContent("Status") {
                     Text(DisplayVM.hingeStatusDescription(hinge.status))
                 }
@@ -22,6 +27,7 @@ struct HingeSpecsView: View {
                     .secondary()
             }
         }
+        .homeCard()
         .onHingeChange { _, newContext in
             hinge = newContext.hinge
             hasReceivedContext = true

@@ -10,9 +10,6 @@ struct SensorsSpecs: View {
     @State private var activity = ActivityVM()
     @State private var proximity = ProximityVM()
     
-    /// Only the iPhone Duo has an outer display
-    private let isFoldable = DisplayVM.displays.contains { $0.role == .outer }
-    
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
@@ -35,7 +32,7 @@ struct SensorsSpecs: View {
                     
                     ProximityTile()
                     
-                    if #available(iOS 27.1, *), isFoldable {
+                    if #available(iOS 27.1, *), DisplayVM.isFoldable {
                         HingeTile()
                     }
                     
