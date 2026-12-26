@@ -1,4 +1,5 @@
 import SwiftUI
+import Device
 
 struct SensorsSpecs: View {
     @State private var location = LocationVM()
@@ -8,6 +9,9 @@ struct SensorsSpecs: View {
     @State private var magnetic = MagneticVM()
     @State private var activity = ActivityVM()
     @State private var proximity = ProximityVM()
+    
+    /// Only the iPhone Duo has an outer display
+    private let isFoldable = DisplayVM.displays.contains { $0.role == .outer }
     
     var body: some View {
         ScrollView {
@@ -30,6 +34,10 @@ struct SensorsSpecs: View {
                     OrientationTile()
                     
                     ProximityTile()
+                    
+                    if #available(iOS 27.1, *), isFoldable {
+                        HingeTile()
+                    }
                     
                     if activity.status == .authorized {
                         ActivityTile()
