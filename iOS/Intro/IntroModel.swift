@@ -19,6 +19,9 @@ struct IntroModel {
     /// Notch, Dynamic Island or a camera on the display
     let cutout: Path?
     
+    /// Only drawn in the camera specs, too small to be visible in the intro
+    let frontCamera: IntroLens
+    
     /// Home button and earpiece around the display
     var frontDetails: [Path] = []
     let leaves: [IntroLeaf]

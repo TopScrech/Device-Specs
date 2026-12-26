@@ -101,6 +101,9 @@ extension IntroModel {
             screenCorners: screenCorners,
             bodyCorner: 12.6 * unit,
             cutout: nil,
+            
+            // Belongs to the outer display, which is not visible from the front
+            frontCamera: IntroLens(center: CGPoint(x: (Duo.coverOffset + 74) * unit, y: 10 * unit), radius: 1.5 * unit),
             leaves: leaves,
             buttons: Self.duoButtons(leaf: .right),
             ports: [IntroPort(
@@ -154,6 +157,7 @@ extension IntroModel {
             screen: screen,
             screenCorners: screenCorners,
             cutout: IntroShape.circle(CGPoint(x: 74 * unit, y: 10 * unit), 2.2 * unit),
+            frontCamera: IntroLens(center: CGPoint(x: 74 * unit, y: 10 * unit), radius: 1.5 * unit),
             leaves: leaves,
             buttons: Self.duoButtons(leaf: .whole),
             

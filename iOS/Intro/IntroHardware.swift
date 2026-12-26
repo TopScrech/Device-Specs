@@ -46,7 +46,7 @@ struct IntroHardware {
     
     /// Keeps the bezels and changes the display
     func resized(toScreen pixels: CGSize, ppi: CGFloat) -> IntroHardware {
-        let bezel: CGFloat = front == .clean ? 18 : 5
+        let bezel: CGFloat = front == .clean || front == .cleanLandscape ? 18 : 5
         
         return IntroHardware(
             pixels.width / ppi * 25.4 + bezel,

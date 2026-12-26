@@ -18,20 +18,17 @@ final class CameraVM {
     }
     
     private static let liveMainCameraMegapixels: Int? = {
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
-            return nil
-        }
-        
-        let pixels = device.formats
-            .flatMap(\.supportedMaxPhotoDimensions)
-            .map { Int($0.width) * Int($0.height) }
-            .max()
-        
-        return pixels.map { $0 / 1_000_000 }
+        AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)?.maxPhotoMegapixels
     }()
 #endif
     
-    init() {
+    init(cameras: [Camera] = []) {
+        self.cameras = cameras
+    }
+    
+    func load() {
+        guard cameras.isEmpty else { return }
+        
         test()
     }
     
@@ -48,14 +45,12 @@ final class CameraVM {
     }
     
     func parseDevice(_ device: AVCaptureDevice) -> Camera? {
-        var position = ""
+        let position: CameraPosition
         var exposure = ""
         var colorSpace = ""
         var photoHDR: HDRGeneration?
         
-        let apperture = numberToString(device.lensAperture)
         let manufacturer = device.manufacturer
-        let formats = device.formats
         let iso = numberToString(device.iso)
         let name = device.localizedName
         
@@ -95,43 +90,40 @@ final class CameraVM {
         
         switch device.position {
         case .back:
-            position = "Back"
+            position = .back
             photoHDR = Device.current.cameraHDR?.rear
             
         case .front:
-            position = "Front"
+            position = .front
             photoHDR = Device.current.cameraHDR?.front
             
         default:
-            position = "Unknown"
+            return nil
         }
         
         return Camera(
             name: name,
-            lensApperture: apperture,
             position: position,
+            lensAperture: device.lensAperture,
+            megapixels: device.maxPhotoMegapixels,
+            focalLength: device.focalLengthIn35mm,
+            fieldOfView: device.widestFieldOfView,
             exposure: exposure,
             colorSpace: colorSpace,
             iso: iso,
             manufacturer: manufacturer,
             photoHDR: photoHDR?.name ?? "-",
-            formats: formats
+            hdrVideo: device.bestHDRVideo,
+            supportsExtendedDynamicRangeVideo: device.formats.contains(where: \.isVideoHDRSupported)
         )
     }
     
     func test() {
+        // Combined cameras, such as the triple or the TrueDepth one, only repeat the specs of these
         let deviceTypes: [AVCaptureDevice.DeviceType] = [
             .builtInWideAngleCamera,
-            .builtInDualCamera,
-            .builtInDualWideCamera,
-            .builtInLiDARDepthCamera,
-            .builtInTelephotoCamera,
-            .builtInTripleCamera,
-            .builtInTrueDepthCamera,
             .builtInUltraWideCamera,
-            .continuityCamera,
-            .external,
-            .microphone
+            .builtInTelephotoCamera
         ]
         
         let discoverySession = AVCaptureDevice.DiscoverySession(

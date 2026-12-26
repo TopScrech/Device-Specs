@@ -76,7 +76,10 @@ extension IntroModel {
         
         self.depthScale = depthScale
         
-        cutout = Self.cutout(hardware.front, screen: screen)
+        let cutout = Self.cutout(hardware.front, screen: screen)
+        
+        self.cutout = cutout
+        frontCamera = hardware.frontCamera(size: size, screen: screen, cutout: cutout?.boundingRect)
         frontDetails = hardware.front == .homeButton ? Self.homeButton(size: size, screen: screen, unit: unit) : []
         buttons = hardware.buttons.buttons(size: size, screenHeight: pixels.height / pixelsPerPoint)
         
@@ -117,7 +120,7 @@ extension IntroModel {
                 style: .continuous
             )
             
-        case .homeButton, .clean:
+        case .homeButton, .clean, .cleanLandscape:
             return nil
         }
     }

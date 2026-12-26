@@ -28,16 +28,16 @@ extension IntroHardware {
             IntroHardware(132.6, 195.3, 5.4, displayCorner: 47, front: .clean, camera: .padMini, buttons: .roundMiniPad, internals: .padMini)
             
         case "iPad13,18", "iPad13,19", "iPad15,7", "iPad15,8":
-            IntroHardware(179.5, 248.6, 7, displayCorner: 25, front: .clean, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .edge)
+            IntroHardware(179.5, 248.6, 7, displayCorner: 25, front: .cleanLandscape, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .edge)
             
         case "iPad13,1", "iPad13,2", "iPad13,16", "iPad13,17":
             IntroHardware(178.5, 247.6, 6.1, displayCorner: 18, front: .clean, camera: .pad(hasFlash: false), buttons: .flatPad, internals: .padSide, keyboard: .back)
             
         case "iPad14,8", "iPad14,9", "iPad15,3", "iPad15,4", "iPad16,8", "iPad16,9":
-            IntroHardware(178.5, 247.6, 6.1, displayCorner: 18, front: .clean, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .back)
+            IntroHardware(178.5, 247.6, 6.1, displayCorner: 18, front: .cleanLandscape, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .back)
             
         case "iPad14,10", "iPad14,11", "iPad15,5", "iPad15,6", "iPad16,10", "iPad16,11":
-            IntroHardware(214.9, 280.6, 6.1, displayCorner: 18, front: .clean, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .back)
+            IntroHardware(214.9, 280.6, 6.1, displayCorner: 18, front: .cleanLandscape, camera: .pad(hasFlash: false), buttons: .colorPad, internals: .padSide, keyboard: .back)
             
         case "iPad8,1", "iPad8,2", "iPad8,3", "iPad8,4":
             IntroHardware(178.5, 247.6, 5.9, displayCorner: 18, front: .clean, camera: .padPro2018, buttons: .flatPad, internals: .padCenter, keyboard: .back)
@@ -55,7 +55,7 @@ extension IntroHardware {
             IntroHardware(214.9, 280.6, 6.4, displayCorner: 18, front: .clean, camera: .padPro2020, buttons: .flatPad, internals: .padCenter, keyboard: .back)
             
         case "iPad16,3", "iPad16,4", "iPad17,1", "iPad17,2":
-            IntroHardware(177.5, 249.7, 5.3, displayCorner: 30, front: .clean, camera: .padPro2024, buttons: .thinPad, internals: .padCenter, keyboard: .back)
+            IntroHardware(177.5, 249.7, 5.3, displayCorner: 30, front: .cleanLandscape, camera: .padPro2024, buttons: .thinPad, internals: .padCenter, keyboard: .back)
             
         case "iPad16,5", "iPad16,6", "iPad17,3", "iPad17,4":
             .iPadPro13
@@ -68,7 +68,7 @@ extension IntroHardware {
     static let iPadPro13 = IntroHardware(
         215.5, 281.6, 5.1,
         displayCorner: 30,
-        front: .clean,
+        front: .cleanLandscape,
         camera: .padPro2024,
         buttons: .thinPad,
         internals: .padCenter,
