@@ -57,6 +57,11 @@ final class ActivityVM {
     private func updateActivity(_ activityData: CMMotionActivity?) {
         guard let activityData else { return }
         
+        // Updates only arrive once access is granted, which may happen after the page has appeared
+        if status != .authorized {
+            status = .authorized
+        }
+        
         let updatedActivity: String
         switch true {
         case activityData.walking:

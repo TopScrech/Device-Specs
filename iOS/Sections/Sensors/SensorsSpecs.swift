@@ -1,64 +1,65 @@
 import SwiftUI
 
 struct SensorsSpecs: View {
+    @State private var location = LocationVM()
     @State private var orientation = OrientationVM()
     @State private var altitude = AltitudeVM()
     @State private var pressure = PressureVM()
+    @State private var magnetic = MagneticVM()
     @State private var activity = ActivityVM()
     @State private var proximity = ProximityVM()
     
     var body: some View {
-        List {
-            LabeledContent("Proximity sensor triggered", value: proximity.isDeviceCloseToUser.yesOrNo())
-                .onAppear {
-                    proximity.onAppear()
-                }
-            
-            LocationSensors()
-            
-            Section("Rotation") {
-                LabeledContent("Roll", value: orientation.roll)
-                LabeledContent("Pitch", value: orientation.pitch)
-                LabeledContent("Yaw", value: orientation.yaw)
-                LabeledContent("Orientation", value: orientation.orientation)
-            }
-            .onAppear {
-                orientation.onAppear()
-            }
-            
-            Section("Acceleration") {
-                LabeledContent("X Axis", value: orientation.x)
-                LabeledContent("Y Axis", value: orientation.y)
-                LabeledContent("Z Axis", value: orientation.z)
-            }
-            
-            Section("Altimeter") {
-                if let pressure = pressure.pressureKilo {
-                    LabeledContent("Pressure", value: pressure)
-                }
+        ScrollView {
+            VStack(spacing: 12) {
+                CompassTile()
                 
-                LabeledContent("Relative altitude", value: altitude.relativeAltitude)
-                LabeledContent("Absolute altitude", value: altitude.absoluteAltitude)
-            }
-            .onAppear {
-                altitude.onAppear()
-                pressure.onAppear()
-            }
-            
-            MagneticFieldData()
-            
-            if let status = activity.status, status == .authorized {
-                Section("Motion coprocessor") {
-                    LabeledContent("Activity", value: activity.activity)
-                    LabeledContent("Confidence", value: activity.confidence)
+                AltimeterTile()
+                
+                TestGrid {
+                    RotationTile()
+                    
+                    AccelerationTile()
+                    
+                    LocationTile()
+                    
+                    if let field = magnetic.rawMagneticField {
+                        MagneticFieldTile(field)
+                    }
+                    
+                    OrientationTile()
+                    
+                    ProximityTile()
+                    
+                    if activity.status == .authorized {
+                        ActivityTile()
+                    }
                 }
             }
+            .padding(.horizontal)
+            .padding(.bottom)
         }
+        .background {
+            SensorBodyView()
+        }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("Sensors")
         .monospacedDigit()
         .scrollIndicators(.never)
+        .environment(location)
+        .environment(orientation)
+        .environment(altitude)
+        .environment(pressure)
+        .environment(activity)
+        .environment(proximity)
         .onAppear {
+            location.onAppear()
+            orientation.onAppear()
+            altitude.onAppear()
+            pressure.onAppear()
+            magnetic.onAppear()
             activity.onAppear()
+            proximity.onAppear()
         }
     }
 }

@@ -5,11 +5,13 @@ import OSLog
 @Observable
 final class LocationVM: NSObject, CLLocationManagerDelegate {
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "LocationVM")
-    private(set) var latitude = 0.0
-    private(set) var longitude = 0.0
-    private(set) var trueHeading = 0.0
-    private(set) var magneticHeading = 0.0
-    private(set) var headingAccuracy = 0.0
+    private(set) var latitude: Double?
+    private(set) var longitude: Double?
+    
+    // Missing until there is a valid reading, as Core Location marks invalid ones with negative values
+    private(set) var trueHeading: Double?
+    private(set) var magneticHeading: Double?
+    private(set) var headingAccuracy: Double?
     
     private var locationManager: CLLocationManager
     private var isMonitoring = false
@@ -32,6 +34,15 @@ final class LocationVM: NSObject, CLLocationManagerDelegate {
         locationManager.startUpdatingHeading()
     }
     
+#if os(iOS)
+    /// Reports the heading of the top of a view instead of the top of the hardware
+    func follow(_ view: UIView) {
+        if #available(iOS 27, *) {
+            locationManager.headingBody = view
+        }
+    }
+#endif
+    
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         if let location = locations.first {
             let coordinate = location.coordinate
@@ -42,9 +53,11 @@ final class LocationVM: NSObject, CLLocationManagerDelegate {
     }
     
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
-        trueHeading = newHeading.trueHeading
-        magneticHeading = newHeading.magneticHeading
-        headingAccuracy = newHeading.headingAccuracy
+        let isValid = newHeading.headingAccuracy >= 0
+        
+        trueHeading = isValid && newHeading.trueHeading >= 0 ? newHeading.trueHeading : nil
+        magneticHeading = isValid ? newHeading.magneticHeading : nil
+        headingAccuracy = isValid ? newHeading.headingAccuracy : nil
     }
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {

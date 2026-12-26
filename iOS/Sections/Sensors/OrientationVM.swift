@@ -3,19 +3,23 @@ import CoreMotion
 
 @Observable
 final class OrientationVM {
+    static let updateInterval = 0.1
+    
     private var motionManager = CMMotionManager()
     @ObservationIgnored private var orientationNotificationTask: Task<Void, Never>?
     private var isMonitoring = false
     
-    // Rotation
-    private(set) var roll = "0.0g"
-    private(set) var pitch = "0.0g"
-    private(set) var yaw = "0.0g"
+    private(set) var hasMotion = false
     
-    // Acceleration
-    private(set) var x = "0.0g"
-    private(set) var y = "0.0g"
-    private(set) var z = "0.0g"
+    // Rotation in degrees
+    private(set) var roll = 0.0
+    private(set) var pitch = 0.0
+    private(set) var yaw = 0.0
+    
+    // Acceleration in g, without gravity
+    private(set) var x = 0.0
+    private(set) var y = 0.0
+    private(set) var z = 0.0
     
     private(set) var orientation = ""
     
@@ -29,28 +33,37 @@ final class OrientationVM {
         listenToDeviceOrientation()
     }
     
+    /// Reports motion along the axes of a view instead of the hardware ones
+    func follow(_ view: UIView) {
+        if #available(iOS 27, *) {
+            motionManager.deviceMotionBody = view
+        }
+    }
+    
     private func startFetchingMotionData() {
         guard motionManager.isDeviceMotionAvailable else {
             return
         }
         
-        motionManager.deviceMotionUpdateInterval = 1
+        motionManager.deviceMotionUpdateInterval = Self.updateInterval
         
-        motionManager.startDeviceMotionUpdates(to: .main) { motion, error in
-            guard let motion else {
+        motionManager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
+            guard let self, let motion else {
                 return
             }
             
             let attitude = motion.attitude
             let acceleration = motion.userAcceleration
             
-            self.roll = String(format: "%.2fg", attitude.roll)
-            self.pitch = String(format: "%.2fg", attitude.pitch)
-            self.yaw = String(format: "%.2fg", attitude.yaw)
+            self.hasMotion = true
             
-            self.x = String(format: "%.2fg", acceleration.x)
-            self.y = String(format: "%.2fg", acceleration.y)
-            self.z = String(format: "%.2fg", acceleration.z)
+            self.roll = attitude.roll * 180 / .pi
+            self.pitch = attitude.pitch * 180 / .pi
+            self.yaw = attitude.yaw * 180 / .pi
+            
+            self.x = acceleration.x
+            self.y = acceleration.y
+            self.z = acceleration.z
         }
     }
     

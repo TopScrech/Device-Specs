@@ -8,7 +8,16 @@ final class AltitudeVM: NSObject {
     private var locationManager = CLLocationManager()
     private var isMonitoring = false
     
-    private(set) var relativeAltitude = "0.0 m"
+    /// Altitude in meters compared to where the updates started
+    private var measuredAltitude = 0.0
+    
+    /// Measured altitude at the last reset
+    private var baseAltitude = 0.0
+    
+    var relativeAltitude: String {
+        (measuredAltitude - baseAltitude).formatted(.number.precision(.fractionLength(2))) + " m"
+    }
+    
     private(set) var absoluteAltitude = "0.0 m"
     
     override init() {
@@ -31,6 +40,11 @@ final class AltitudeVM: NSObject {
         locationManager.startUpdatingLocation()
     }
     
+    /// Makes the current altitude the new zero
+    func resetRelativeAltitude() {
+        baseAltitude = measuredAltitude
+    }
+    
     func fetchRelativeAltitude() {
         startRelativeAltitudeUpdates()
     }
@@ -48,7 +62,7 @@ final class AltitudeVM: NSObject {
             let relativeAltitude = data.relativeAltitude.doubleValue
 
             Task { @MainActor [weak self] in
-                self?.relativeAltitude = relativeAltitude.formatted(.number.precision(.fractionLength(2))) + " m"
+                self?.measuredAltitude = relativeAltitude
             }
         }
     }
