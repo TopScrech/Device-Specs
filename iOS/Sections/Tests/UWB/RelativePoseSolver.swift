@@ -75,7 +75,12 @@ struct RelativePoseSolver {
             return []
         }
         
-        let yaws = compassYaw.map { [$0, $0 + 1, $0 - 1] } ?? [0, .pi / 2, .pi, -.pi / 2]
+        let yaws: [Double] = if let compassYaw {
+            [compassYaw, compassYaw + 1, compassYaw - 1]
+        } else {
+            [0, .pi / 2, .pi, -.pi / 2]
+        }
+        
         var solutions: [Solution] = []
         
         for yaw in yaws {
