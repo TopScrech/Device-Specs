@@ -65,15 +65,6 @@
       }
     },
     {
-      "identity" : "screchcam",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/TopScrech/ScrechCam",
-      "state" : {
-        "revision" : "3365a2c8a930d0f3e90ee39fd85d16ec373d6089",
-        "version" : "1.0.2"
-      }
-    },
-    {
       "identity" : "screchkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/TopScrech/ScrechKit",

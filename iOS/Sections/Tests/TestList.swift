@@ -3,7 +3,7 @@ import ScrechKit
 struct TestList: View {
     @Environment(NavState.self) private var nav
     
-    @State private var sheetCamera = false
+    @State private var isCameraTestPresented = false
     @State private var isTouchTestPresented = false
     
     var body: some View {
@@ -58,9 +58,12 @@ struct TestList: View {
                     }
                     
                     Button {
-                        sheetCamera = true
+                        isCameraTestPresented = true
                     } label: {
                         TestLabel("Camera", icon: "camera")
+                    }
+                    .fullScreenCover(isPresented: $isCameraTestPresented) {
+                        CameraTest()
                     }
                     
                     TorchTest()
@@ -84,9 +87,6 @@ struct TestList: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Tests")
         .scrollIndicators(.never)
-        .sheet($sheetCamera) {
-            CameraTest()
-        }
     }
 }
 
