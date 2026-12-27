@@ -25,6 +25,12 @@ struct TestList: View {
                     }
                     .disabled(!NFCTestVM.isSupported)
                     
+                    NavigationLink {
+                        BluetoothTestView()
+                    } label: {
+                        TestLabel("Bluetooth", icon: "antenna.radiowaves.left.and.right")
+                    }
+                    
                     SpeedTestCard()
                     
                     if #available(iOS 18, *) {
