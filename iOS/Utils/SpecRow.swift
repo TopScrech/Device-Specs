@@ -1,6 +1,6 @@
 import ScrechKit
 
-struct CameraSpecRow: View {
+struct SpecRow: View {
     private let title: LocalizedStringKey
     private let value: String
     

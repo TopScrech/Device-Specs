@@ -28,6 +28,15 @@ final class ProcessorVM {
         Device.current.neuralEngineCores() ?? "-"
     }
     
+    /// Built into the GPU cores, nil for unknown chips
+    static var hasNeuralAccelerators: Bool? {
+        ProcessorVM.cpu?.hasNeuralAccelerators
+    }
+    
+    static var gpuCores: String? {
+        Device.current.gpuCoreCount.map(String.init)
+    }
+    
     static var cpuName: String {
         ProcessorVM.cpu?.description ?? "Unknown"
     }
@@ -44,11 +53,24 @@ final class ProcessorVM {
         ProcessorVM.cpu?.maxClockSpeed ?? "Unknown"
     }
     
+    static var hasNeuralEngine: Bool {
+        neuralEngineCores != "-" || neuralEngineTOPS != "-"
+    }
+    
     var instructionSet: String {
         ProcessorVM.cpu?.instructionSet ?? "Unknown"
     }
     
     var cpuUsage: [Double] = []
+    
+    var averageCPUUsage: Double {
+        cpuUsage.isEmpty ? 0 : cpuUsage.reduce(0, +) / Double(cpuUsage.count)
+    }
+    
+    private static let host = mach_host_self()
+    
+    /// Ticks of every core at the last measurement, in the order of the `CPU_STATE` constants
+    @ObservationIgnored private var previousTicks: [[UInt32]] = []
     
     var cores: Int {
         info.processorCount
@@ -62,40 +84,14 @@ final class ProcessorVM {
         info.activeProcessorCount
     }
     
-    var processName: String {
-        info.processName
-    }
-    
-    var environment: [String: String] {
-        info.environment
-    }
-    
-    var hostName: String {
-        info.hostName
-    }
-    
-    var processIdentifier: String {
-        info.processIdentifier.description
-    }
-    
-    var arguments: [String] {
-        info.arguments
+    /// Mentions active cores only when some are not
+    var coreCountDescription: String {
+        activeCores == cores ? String(coreCount) : "\(cores) (\(activeCores) active)"
     }
     
 #if os(iOS)
     @available(iOS 18, *)
-    var performanceProfile: String {
-        if info.hasPerformanceProfile(.sustained) {
-            "Sustained"
-        } else if info.hasPerformanceProfile(.default) {
-            "Default"
-        } else {
-            "-"
-        }
-    }
-    
-    @available(iOS 18, *)
-    var iphonePerformanceGamingSertified: Bool {
+    var isCertifiedForPerformanceGaming: Bool {
         info.isDeviceCertified(for: .iPhonePerformanceGaming)
     }
 #endif
@@ -114,32 +110,53 @@ final class ProcessorVM {
 #endif
     }
     
+    /// Measures the load every second until the task is cancelled
+    func monitorCPUUsage() async {
+        while !Task.isCancelled {
+            cpuUsagePerCore()
+            
+            try? await Task.sleep(for: .seconds(1))
+        }
+    }
+    
+    /// Load of every core since the last call, or since boot for the first one
     func cpuUsagePerCore() {
-        var numCPUsU: UInt32 = 0
-        var cpuInfo: processor_info_array_t!
-        var numCPUInfo: mach_msg_type_number_t = 0
-        let processorCount = ProcessInfo.processInfo.processorCount
+        var coreCount: natural_t = 0
+        var info: processor_info_array_t?
+        var infoCount: mach_msg_type_number_t = 0
         
-        let result = host_processor_info(mach_host_self(), (PROCESSOR_CPU_LOAD_INFO), &numCPUsU, &cpuInfo, &numCPUInfo)
+        let result = host_processor_info(Self.host, PROCESSOR_CPU_LOAD_INFO, &coreCount, &info, &infoCount)
         
-        guard result == KERN_SUCCESS else {
+        guard result == KERN_SUCCESS, let info else {
             return
         }
         
-        var coreUsage = [Double]()
-        
-        for i in 0..<processorCount {
-            let user = Double(cpuInfo[Int(CPU_STATE_MAX * Int32(i) + CPU_STATE_USER)])
-            let system = Double(cpuInfo[Int(CPU_STATE_MAX * Int32(i) + CPU_STATE_SYSTEM)])
-            let idle = Double(cpuInfo[Int(CPU_STATE_MAX * Int32(i) + CPU_STATE_IDLE)])
-            let nice = Double(cpuInfo[Int(CPU_STATE_MAX * Int32(i) + CPU_STATE_NICE)])
-            
-            let total = user + system + idle + nice
-            let usage = (user + system + nice) / total
-            
-            coreUsage.append(usage)
+        defer {
+            let size = vm_size_t(infoCount) * vm_size_t(MemoryLayout<integer_t>.stride)
+            vm_deallocate(mach_task_self_, vm_address_t(UInt(bitPattern: info)), size)
         }
         
-        cpuUsage = coreUsage
+        let stateCount = Int(CPU_STATE_MAX)
+        
+        let ticks = (0..<Int(coreCount)).map { core in
+            (0..<stateCount).map { state in
+                UInt32(bitPattern: info[core * stateCount + state])
+            }
+        }
+        
+        let hasPrevious = previousTicks.count == ticks.count
+        
+        cpuUsage = ticks.enumerated().map { core, current in
+            // The counters wrap around
+            let elapsed = current.enumerated().map { state, value in
+                Double(hasPrevious ? value &- previousTicks[core][state] : value)
+            }
+            
+            let total = elapsed.reduce(0, +)
+            
+            return total > 0 ? 1 - elapsed[Int(CPU_STATE_IDLE)] / total : 0
+        }
+        
+        previousTicks = ticks
     }
 }
