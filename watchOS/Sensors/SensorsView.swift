@@ -2,9 +2,8 @@ import SwiftUI
 
 struct SensorsView: View {
     private var orientation = OrientationVM()
-    private var altitude = AltitudeVM()
-    private var pressure = PressureVM()
-    private var activity = ActivityVM()
+    @State private var altimeter = AltimeterVM()
+    @State private var activity = ActivityVM()
     
     var body: some View {
         List {
@@ -26,12 +25,12 @@ struct SensorsView: View {
             }
             
             Section("Altimeter") {
-                if let pressure = pressure.pressureKilo {
+                if let pressure = altimeter.pressureKilo {
                     LabeledContent("Pressure", value: pressure)
                 }
                 
-                LabeledContent("Relative altitude", value: altitude.relativeAltitude)
-                LabeledContent("Absolute altitude", value: altitude.absoluteAltitude)
+                LabeledContent("Relative altitude", value: altimeter.relativeAltitude)
+                LabeledContent("Absolute altitude", value: altimeter.absoluteAltitude)
             }
             
             MagneticFieldData()
@@ -43,6 +42,10 @@ struct SensorsView: View {
         }
         .navigationTitle("Sensors")
         .monospacedDigit()
+        .onAppear {
+            altimeter.onAppear()
+            activity.onAppear()
+        }
     }
 }
 

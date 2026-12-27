@@ -3,7 +3,7 @@ import CoreLocation
 @preconcurrency import CoreMotion
 
 @Observable
-final class AltitudeVM: NSObject {
+final class AltimeterVM: NSObject {
     private nonisolated(unsafe) let altimeter = CMAltimeter()
     private var locationManager = CLLocationManager()
     private var isMonitoring = false
@@ -19,6 +19,7 @@ final class AltitudeVM: NSObject {
     }
     
     private(set) var absoluteAltitude = "0.0 m"
+    private(set) var pressureKilo: String?
     
     override init() {
         super.init()
@@ -31,7 +32,7 @@ final class AltitudeVM: NSObject {
         
         isMonitoring = true
         setupLocationManager()
-        fetchRelativeAltitude()
+        startAltimeterUpdates()
     }
     
     private func setupLocationManager() {
@@ -45,11 +46,8 @@ final class AltitudeVM: NSObject {
         baseAltitude = measuredAltitude
     }
     
-    func fetchRelativeAltitude() {
-        startRelativeAltitudeUpdates()
-    }
-
-    private nonisolated func startRelativeAltitudeUpdates() {
+    /// Every update carries both the relative altitude and the pressure
+    private nonisolated func startAltimeterUpdates() {
         guard CMAltimeter.isRelativeAltitudeAvailable() else {
             return
         }
@@ -60,9 +58,11 @@ final class AltitudeVM: NSObject {
             }
 
             let relativeAltitude = data.relativeAltitude.doubleValue
+            let pressureInKilopascals = data.pressure.doubleValue
 
             Task { @MainActor [weak self] in
                 self?.measuredAltitude = relativeAltitude
+                self?.pressureKilo = pressureInKilopascals.formatted(.number.precision(.fractionLength(2))) + " kPa"
             }
         }
     }
@@ -74,7 +74,7 @@ final class AltitudeVM: NSObject {
     }
 }
 
-extension AltitudeVM: CLLocationManagerDelegate {
+extension AltimeterVM: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         if let latestLocation = locations.last {
             absoluteAltitude = latestLocation.altitude.formatted(.number.precision(.fractionLength(2))) + " m"
