@@ -48,6 +48,10 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
         )
     }
     
+    private var motion: HomeTileMotion {
+        HomeTileMotion(progress: progress, growth: targetFrame.height - sourceFrame.height)
+    }
+    
     private var tileFrame: CGRect {
         sourceFrame.interpolated(to: targetFrame, progress: progress)
     }
@@ -79,6 +83,7 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
                 .modifier(HomePageFade(progress: progress))
                 
                 tile(isTileNameHidden)
+                    .environment(\.homeTileMotion, motion)
                     // Moves the tile as a whole instead of animating its icon and texts one by one
                     .geometryGroup()
                     .modifier(HomeMovingTileWidth(source: sourceFrame, target: targetFrame, progress: progress))

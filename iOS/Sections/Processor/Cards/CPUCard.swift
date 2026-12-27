@@ -1,42 +1,21 @@
-import ScrechKit
+import SwiftUI
 
+/// The place on the page where the processor tile lands
 struct CPUCard: View {
-    @Environment(ProcessorVM.self) private var vm
+    private let expansion: HomeTileExpansion
+    
+    init(_ expansion: HomeTileExpansion) {
+        self.expansion = expansion
+    }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            ZStack {
-                HomeChipView(ProcessorVM.cpuName)
+        HomeProcessorTile()
+            .environment(\.homeTileMotion, HomeTileMotion(progress: 1))
+            .opacity(expansion.isTileHidden ? 0 : 1)
+            .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .global)
+            } action: {
+                expansion.onFrameChange($0)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: ProcessorVM.cpuName))
-            
-            VStack(spacing: 10) {
-                SpecRow("Core count", value: vm.coreCountDescription)
-                
-                SpecRow("Max. clock speed", value: ProcessorVM.clockSpeed)
-                
-                SpecRow("Technology node", value: ProcessorVM.techNode)
-                
-                if let transistorCount = ProcessorVM.transistorCount {
-                    SpecRow("Transistors", value: transistorCount)
-                }
-                
-                SpecRow("Architecture", value: vm.arch)
-                
-                if vm.microArch != "-" {
-                    SpecRow("Microarchitecture", value: vm.microArch)
-                }
-                
-                SpecRow("Instruction set", value: vm.instructionSet)
-                
-                if #available(iOS 18, *) {
-                    SpecRow("Certified for iPhone performance gaming", value: vm.isCertifiedForPerformanceGaming.yesOrNo())
-                }
-            }
-        }
-        .homeCard()
     }
 }

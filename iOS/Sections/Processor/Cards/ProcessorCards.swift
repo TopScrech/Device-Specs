@@ -1,10 +1,16 @@
 import ScrechKit
 
 struct ProcessorCards: View {
+    private let expansion: HomeTileExpansion
+    
+    init(_ expansion: HomeTileExpansion) {
+        self.expansion = expansion
+    }
+    
     var body: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 340), spacing: 12)], spacing: 12) {
-                CPUCard()
+                CPUCard(expansion)
                 
                 CPULoadCard()
                 
