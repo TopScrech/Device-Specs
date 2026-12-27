@@ -51,6 +51,12 @@ struct TestList: View {
                         TestLabel("Microphone", icon: "mic")
                     }
                     
+                    NavigationLink {
+                        SpeakerTestView()
+                    } label: {
+                        TestLabel("Speakers", icon: "speaker.wave.2")
+                    }
+                    
                     Button {
                         sheetCamera = true
                     } label: {
