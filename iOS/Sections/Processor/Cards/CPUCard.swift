@@ -6,7 +6,7 @@ struct CPUCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ZStack {
-                HomeChipView(ProcessorVM.cpuName, hasGlow: false)
+                HomeChipView(ProcessorVM.cpuName)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)

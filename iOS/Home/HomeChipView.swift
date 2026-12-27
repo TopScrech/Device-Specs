@@ -5,19 +5,15 @@ struct HomeChipView: View {
     private let family: String
     private let tier: String?
     private let style: HomeChipStyle
-    private let hasGlow: Bool
     
-    init(_ name: String, hasGlow: Bool = true) {
+    init(_ name: String) {
         let parts = name.split(separator: " ", maxSplits: 1)
         let family = String(parts.first ?? "")
         let tier = parts.count > 1 ? String(parts[1]) : nil
         
         self.family = family
         self.tier = tier
-        
-        let style = HomeChipStyle(family: family, tier: tier)
-        self.style = style
-        self.hasGlow = hasGlow && style.hasGlow
+        style = HomeChipStyle(family: family, tier: tier)
     }
     
     @ScaledMetric private var scaledSize = 120.0
@@ -57,7 +53,7 @@ struct HomeChipView: View {
                     .strokeBorder(style.rim, lineWidth: size * (style.hasGlow ? 0.017 : 0.012))
             }
             .background {
-                if hasGlow {
+                if style.hasGlow {
                     shape
                         .stroke(style.rim, lineWidth: size * 0.08)
                         .blur(radius: size * 0.09)
