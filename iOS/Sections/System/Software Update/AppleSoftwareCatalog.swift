@@ -11,6 +11,7 @@ nonisolated struct AppleSoftwareCatalog: Decodable {
     struct AssetSets: Decodable {
         /// Includes iPadOS, tvOS and watchOS releases as well
         let iOS: [Asset]
+        let visionOS: [Asset]?
     }
     
     struct Asset: Decodable {
@@ -26,7 +27,7 @@ nonisolated struct AppleSoftwareCatalog: Decodable {
     }
     
     func releases(for device: String) -> [SoftwareRelease] {
-        publicAssetSets.iOS
+        (publicAssetSets.iOS + (publicAssetSets.visionOS ?? []))
             .filter { $0.supportedDevices.contains(device) }
             .map { SoftwareRelease(version: $0.version, build: $0.build) }
     }

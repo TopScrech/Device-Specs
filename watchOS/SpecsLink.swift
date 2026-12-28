@@ -4,17 +4,20 @@ struct SpecsLink<Destination: View>: View {
     private let name: LocalizedStringKey
     private let icon: String
     private let spec: String
+    private let update: String?
     private let destination: () -> Destination
     
     init(
         _ name: LocalizedStringKey,
         icon: String,
         spec: String = "",
+        update: String? = nil,
         destination: @escaping () -> Destination
     ) {
         self.name = name
         self.icon = icon
         self.spec = spec
+        self.update = update
         self.destination = destination
     }
     
@@ -29,7 +32,7 @@ struct SpecsLink<Destination: View>: View {
                     Text(name)
                     
                     if !spec.isEmpty {
-                        Text(spec)
+                        SystemVersionText(spec, update: update)
                             .semibold()
                             .footnote()
                             .secondary()

@@ -15,14 +15,24 @@ final class SystemVM {
         UIFont.familyNames.count.description
     }
     
-    static var operatingSystem: String {
+    static var systemName: String {
 #if os(watchOS)
-        let wkDevice = WKInterfaceDevice.current()
-        return wkDevice.systemName + " " + wkDevice.systemVersion
+        WKInterfaceDevice.current().systemName
 #else
-        let uiDevice = UIDevice.current
-        return uiDevice.systemName + " " + uiDevice.systemVersion
+        UIDevice.current.systemName
 #endif
+    }
+    
+    static var systemVersion: String {
+#if os(watchOS)
+        WKInterfaceDevice.current().systemVersion
+#else
+        UIDevice.current.systemVersion
+#endif
+    }
+    
+    static var operatingSystem: String {
+        systemName + " " + systemVersion
     }
     
     static var buildNumber: String {

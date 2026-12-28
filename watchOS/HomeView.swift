@@ -1,10 +1,13 @@
 import ScrechKit
 
 struct HomeView: View {
+    @ObservedObject private var store = ValueStore.shared
+    
     @State private var battery = BatteryVM()
     @State private var processor = ProcessorVM()
     @State private var display = DisplayVM()
     @State private var system = SystemVM()
+    @State private var softwareUpdate = SoftwareUpdateVM()
     @State private var device = DeviceVM()
     @State private var memory = MemoryVM()
     
@@ -15,9 +18,10 @@ struct HomeView: View {
                     .environment(device)
             }
             
-            SpecsLink("System", icon: "apple.terminal", spec: SystemVM.operatingSystem) {
+            SpecsLink("System", icon: "apple.terminal", spec: SystemVM.operatingSystem, update: softwareUpdate.update?.title) {
                 SystemSpecs()
                     .environment(system)
+                    .environment(softwareUpdate)
             }
             
             SpecsLink("Display", icon: "iphone", spec: DisplayVM.diagonalSize.replacing("≈", with: "")) {
@@ -54,8 +58,17 @@ struct HomeView: View {
                     TestList()
                 }
             }
+            
+            Section {
+                SpecsLink("Settings", icon: "gear") {
+                    SettingsView()
+                }
+            }
         }
         .navigationTitle("Device Specs")
+        .task(id: store.checkBetaSoftware) {
+            await softwareUpdate.check(includingBetas: store.checkBetaSoftware)
+        }
     }
 }
 

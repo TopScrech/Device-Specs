@@ -23,10 +23,10 @@ final class SoftwareUpdateVM {
         }
         
         let checker = SoftwareUpdateChecker(
-            system: UIDevice.current.systemName,
+            system: SystemVM.systemName,
             device: Device.current.identifier,
             installed: SoftwareRelease(
-                version: UIDevice.current.systemVersion,
+                version: SystemVM.systemVersion,
                 build: SystemVM.buildNumber
             )
         )

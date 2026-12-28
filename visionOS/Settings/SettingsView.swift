@@ -1,6 +1,8 @@
 import ScrechKit
 
 struct SettingsView: View {
+    @ObservedObject private var store = ValueStore.shared
+    
     private let githubURL = URL(string: "https://github.com/TopScrech/Device-Specs")!
     
     var body: some View {
@@ -9,6 +11,10 @@ struct SettingsView: View {
                 Button("Change language", systemImage: "globe") {
                     openSettings()
                 }
+            }
+            
+            Section {
+                Toggle("Check for beta software", systemImage: "arrow.down.circle", isOn: $store.checkBetaSoftware)
             }
             
             Section {

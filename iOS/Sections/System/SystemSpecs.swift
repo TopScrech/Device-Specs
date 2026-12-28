@@ -8,6 +8,8 @@ struct SystemSpecs: View {
     init(_ expansion: HomeTileExpansion = HomeTileExpansion()) {
         self.expansion = expansion
     }
+#else
+    @Environment(SoftwareUpdateVM.self) private var softwareUpdate
 #endif
     
     var body: some View {
@@ -18,7 +20,10 @@ struct SystemSpecs: View {
                     HomeSystemTile(isNameHidden: expansion.isNameHidden)
                 }
 #else
-                LabeledContent("Operating system", value: SystemVM.operatingSystem)
+                LabeledContent("Operating system") {
+                    SystemVersionText(SystemVM.operatingSystem, update: softwareUpdate.update?.title)
+                }
+                
                 LabeledContent("Build", value: SystemVM.buildNumber)
 #endif
             }
@@ -87,8 +92,6 @@ struct SystemSpecs: View {
         SystemSpecs()
     }
     .environment(SystemVM())
-#if os(iOS) || os(tvOS)
     .environment(SoftwareUpdateVM())
-#endif
     .darkSchemePreferred()
 }

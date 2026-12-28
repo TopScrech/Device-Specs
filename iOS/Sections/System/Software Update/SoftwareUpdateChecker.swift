@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 
 nonisolated struct SoftwareUpdateChecker: Sendable {
-    /// "iOS", "iPadOS" or "tvOS"
+    /// "iOS", "iPadOS", "tvOS", "visionOS" or "watchOS"
     let system: String
     let device: String
     let installed: SoftwareRelease
