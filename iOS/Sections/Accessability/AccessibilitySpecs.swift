@@ -4,22 +4,15 @@ struct AccessibilitySpecs: View {
     @State private var vm = AccessibilityVM()
     
     var body: some View {
-        List {
-            Section {
-                AccessibilitySummary(enabledCount: vm.enabledCount, totalCount: vm.params.count)
-            }
-            
-            ForEach(vm.groups) { group in
-                Section {
-                    ForEach(group.params) {
-                        AccessibilityItem($0)
-                    }
-                } header: {
-                    Text(group.title)
-                }
-            }
+        Group {
+#if os(tvOS)
+            AccessibilityCards()
+#else
+            AccessibilityList()
+                .navigationTitle("Accessibility")
+#endif
         }
-        .navigationTitle("Accessibility")
+        .environment(vm)
         .animation(.default, value: vm.enabledCount)
         .scrollIndicators(.never)
         .task {

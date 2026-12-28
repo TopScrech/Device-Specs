@@ -19,7 +19,6 @@ struct AccessibilityItem: View {
                     .foregroundStyle(param.isEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
         }
-        .focusableRow()
     }
 }
 

@@ -7,7 +7,7 @@
 		<key>Check Package Updates.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>7</integer>
+			<integer>8</integer>
 		</dict>
 		<key>DeviceKitPlayground (Playground).xcscheme</key>
 		<dict>
@@ -17,12 +17,12 @@
 		<key>Package Update Tools.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>8</integer>
+			<integer>9</integer>
 		</dict>
 		<key>iMessage.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>5</integer>
+			<integer>6</integer>
 		</dict>
 		<key>iOS Release.xcscheme</key>
 		<dict>
@@ -37,7 +37,12 @@
 		<key>macOS.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>6</integer>
+			<integer>7</integer>
+		</dict>
+		<key>tvOS Release.xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>4</integer>
 		</dict>
 		<key>tvOS.xcscheme_^#shared#^_</key>
 		<dict>
@@ -47,7 +52,7 @@
 		<key>visionOS.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>4</integer>
+			<integer>5</integer>
 		</dict>
 		<key>watchOS Watch App.xcscheme_^#shared#^_</key>
 		<dict>
