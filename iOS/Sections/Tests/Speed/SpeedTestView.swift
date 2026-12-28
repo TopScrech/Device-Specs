@@ -78,9 +78,11 @@ struct SpeedTestView: View {
         .task {
             await vm.monitorNetwork()
         }
+#if os(iOS)
         .task {
             await vm.monitorCellular()
         }
+#endif
         .onChange(of: scenePhase) {
             if scenePhase == .background {
                 vm.stop()

@@ -16,7 +16,11 @@ struct BluetoothDeviceListView: View {
                         .monospacedDigit()
                 }
             } footer: {
+#if os(visionOS)
+                Text("visionOS hides MAC addresses and iBeacon packets from apps")
+#else
                 Text("iOS hides MAC addresses and iBeacon packets from apps")
+#endif
             }
             
             Section {

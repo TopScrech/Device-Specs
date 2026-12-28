@@ -50698,6 +50698,130 @@
         }
       }
     },
+    "visionOS hides MAC addresses and iBeacon packets from apps" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخفي visionOS عناوين MAC وحزم iBeacon عن التطبيقات"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS skjuler MAC-adresser og iBeacon-pakker for apps"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS verbirgt MAC-Adressen und iBeacon-Pakete vor Apps"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το visionOS αποκρύπτει τις διευθύνσεις MAC και τα πακέτα iBeacon από τις εφαρμογές"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS oculta a las apps las direcciones MAC y los paquetes de iBeacon"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS piilottaa MAC-osoitteet ja iBeacon-paketit apeilta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS masque les adresses MAC et les paquets iBeacon aux apps"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS מסתירה מיישומים כתובות MAC וחבילות iBeacon"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS ऐप्स से MAC पते और iBeacon पैकेट छिपाता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS menyembunyikan alamat MAC dan paket iBeacon dari app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS nasconde alle app gli indirizzi MAC e i pacchetti iBeacon"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOSはMACアドレスとiBeaconパケットをアプリに公開しません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS는 앱에 MAC 주소와 iBeacon 패킷을 공개하지 않습니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS verbergt MAC-adressen en iBeacon-pakketten voor apps"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS ukrywa przed aplikacjami adresy MAC i pakiety iBeacon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS скрывает от приложений MAC-адреса и пакеты iBeacon"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS döljer MAC-adresser och iBeacon-paket för appar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS, MAC adreslerini ve iBeacon paketlerini uygulamalardan gizler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS приховує від програм MAC-адреси та пакети iBeacon"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "visionOS 会对 App 隐藏 MAC 地址和 iBeacon 数据包"
+          }
+        }
+      }
+    },
     "VoiceOver" : {
       "shouldTranslate" : false
     },

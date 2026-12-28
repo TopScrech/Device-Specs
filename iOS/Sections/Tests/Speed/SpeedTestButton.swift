@@ -8,6 +8,13 @@ struct SpeedTestButton: View {
     
     var body: some View {
         HStack {
+#if os(visionOS)
+            picker
+                .buttonStyle(.bordered)
+            
+            button
+                .buttonStyle(.borderedProminent)
+#else
             if #available(iOS 26, *) {
                 picker
                     .buttonStyle(.glass)
@@ -21,6 +28,7 @@ struct SpeedTestButton: View {
                 button
                     .buttonStyle(.borderedProminent)
             }
+#endif
         }
         .controlSize(.large)
         .frame(maxWidth: 480)

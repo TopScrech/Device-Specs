@@ -26,7 +26,7 @@ struct MicPlayButton: View {
                     .modifier(MicPlayButtonBackground())
             }
             .frame(width: 80, height: 80)
-            .contentShape(.circle)
+            .contentShape([.interaction, .hoverEffect], .circle)
             .animation(.snappy, value: isPlaying)
         }
         .buttonStyle(.plain)

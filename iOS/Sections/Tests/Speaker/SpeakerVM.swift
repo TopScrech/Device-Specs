@@ -124,6 +124,11 @@ final class SpeakerVM {
         // Sound goes to the earpiece by default when recording is also possible, no microphone access is needed
         try AVAudioSession.sharedInstance().setCategory(output == .earpiece ? .playAndRecord : .playback)
         
+#if os(visionOS)
+        // The sound would otherwise come from the window and reach both ears
+        try AVAudioSession.sharedInstance().setIntendedSpatialExperience(.bypassed)
+#endif
+        
         player.pan = output.pan
     }
     

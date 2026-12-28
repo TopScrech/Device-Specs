@@ -68,7 +68,9 @@ struct SpeedTestResultsView: View {
             .padding(.horizontal)
             .padding(.bottom)
         }
+#if !os(visionOS)
         .background(Color(.systemGroupedBackground))
+#endif
         .scrollIndicators(.never)
     }
 }

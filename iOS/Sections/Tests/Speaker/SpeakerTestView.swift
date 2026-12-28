@@ -24,8 +24,11 @@ struct SpeakerTestView: View {
             }
             .pickerStyle(.segmented)
             
+#if !os(visionOS)
+            // The Digital Crown changes the volume of Apple Vision Pro
             VolumeSlider()
                 .frame(height: 32)
+#endif
             
             SpeakerPlayButton(playback: vm.playback) {
                 vm.toggle()

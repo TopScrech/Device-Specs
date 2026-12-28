@@ -7,10 +7,15 @@ struct TestGrid<Content: View>: View {
     @ViewBuilder let content: Content
     
     private var columns: [GridItem] {
+#if os(visionOS)
+        // Windows can be resized freely, but their size class is always regular
+        [GridItem(.adaptive(minimum: 200), spacing: 12)]
+#else
         Array(
             repeating: GridItem(.flexible(), spacing: 12),
             count: horizontalSizeClass == .regular ? 4 : 2
         )
+#endif
     }
     
     var body: some View {

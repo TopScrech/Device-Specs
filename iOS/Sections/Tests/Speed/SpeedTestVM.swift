@@ -29,7 +29,7 @@ final class SpeedTestVM {
     
     private var connectionType: SpeedTestConnectionType?
     private var wifiName: String?
-#if !os(tvOS)
+#if os(iOS)
     private let cellular = CellularVM()
 #endif
     
@@ -57,11 +57,11 @@ final class SpeedTestVM {
         connectionType.map {
             let name = switch $0 {
             case .wifi: wifiName
-#if os(tvOS)
-            case .cellular, .ethernet: String?.none
-#else
+#if os(iOS)
             case .cellular: (cellular.dataService ?? cellular.services.first)?.technology
             case .ethernet: String?.none
+#else
+            case .cellular, .ethernet: String?.none
 #endif
             }
             
@@ -83,7 +83,7 @@ final class SpeedTestVM {
         }
     }
     
-#if !os(tvOS)
+#if os(iOS)
     func monitorCellular() async {
         await cellular.monitor()
     }

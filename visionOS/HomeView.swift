@@ -65,7 +65,7 @@ struct HomeView: View {
                 }
 #endif
                 NavigationLink {
-                    AuthTest()
+                    TestList()
                 } label: {
                     Label("Tests", systemImage: "testtube.2")
                 }

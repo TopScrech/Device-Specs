@@ -9,7 +9,12 @@ extension View {
 #else
             .padding()
             .homeSurface(cornerRadius: cornerRadius)
+#if os(visionOS)
+            // The highlight of a card that is looked at follows its corners
+            .contentShape([.interaction, .hoverEffect], .rect(cornerRadius: cornerRadius, style: .continuous))
+#else
             .contentShape(.rect(cornerRadius: cornerRadius, style: .continuous))
+#endif
 #endif
     }
 }
