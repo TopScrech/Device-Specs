@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import SwiftUI
 
 /// A page that grows out of a tile and collapses back into it
@@ -7,7 +7,9 @@ import SwiftUI
 /// while the page is revealed behind it. The page itself never moves, as its margins and toolbar
 /// depend on its position on the screen
 struct HomeExpandedView<Tile: View, Page: View>: View {
+#if os(iOS)
     @ObservedObject private var store = ValueStore.shared
+#endif
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     
@@ -26,7 +28,12 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
     
     /// Shared by the moving tile and the one in the list, so that they always look the same
     @State private var isTileNameHidden = false
+    
+#if os(iOS)
     @GestureState private var isDragging = false
+#else
+    @State private var isTileHighlighted = true
+#endif
     
     /// Frame of the tile in the list
     @State private var listFrame: CGRect?
@@ -41,11 +48,30 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
     }
     
     private var expansion: HomeTileExpansion {
+#if os(tvOS)
+        HomeTileExpansion(
+            isTileHidden: phase != .expanded,
+            isNameHidden: isTileNameHidden,
+            onFrameChange: updateListFrame,
+            onHighlightChange: updateHighlight
+        )
+#else
         HomeTileExpansion(
             isTileHidden: phase != .expanded,
             isNameHidden: isTileNameHidden,
             onFrameChange: updateListFrame
         )
+#endif
+    }
+    
+    /// Frame of the tile as it looks on the Home screen, where the focused one is larger on tvOS
+    private var visibleSourceFrame: CGRect {
+#if os(tvOS)
+        let growth = HomeCardMetrics.focusScale - 1
+        return sourceFrame.insetBy(dx: -sourceFrame.width * growth / 2, dy: -sourceFrame.height * growth / 2)
+#else
+        sourceFrame
+#endif
     }
     
     private var motion: HomeTileMotion {
@@ -65,11 +91,20 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
                 .accessibilityHidden(true)
             
             ZStack {
+#if os(tvOS)
+                HomeBackgroundView()
+#else
                 Color(.systemGroupedBackground)
                     .ignoresSafeArea()
+#endif
                 
                 NavigationStack {
                     page(expansion)
+#if os(tvOS)
+                        // Pages opened from this one still go back as usual
+                        .onExitCommand(perform: collapse)
+                        .scrollDisabled(phase != .expanded)
+#else
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button("Close", systemImage: "xmark", action: collapse)
@@ -79,11 +114,16 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
                         // The moving tile does not follow the list, so scrolling waits until it is gone
                         .scrollDisabled(phase != .expanded)
                         .simultaneousGesture(edgeDrag)
+#endif
                 }
                 .modifier(HomePageFade(progress: progress))
                 
                 tile(isTileNameHidden)
                     .environment(\.homeTileMotion, motion)
+#if os(tvOS)
+                    .homeFocusSurface(isTileHighlighted)
+                    .scaleEffect(1 + (HomeCardMetrics.focusScale - 1) * (1 - progress))
+#endif
                     // Moves the tile as a whole instead of animating its icon and texts one by one
                     .geometryGroup()
                     .modifier(HomeMovingTileWidth(source: sourceFrame, target: targetFrame, progress: progress))
@@ -95,13 +135,16 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
                     .accessibilityHidden(true)
             }
             .mask {
-                HomeExpansionShape(source: sourceFrame, tile: targetFrame, progress: progress)
+                HomeExpansionShape(source: visibleSourceFrame, tile: targetFrame, progress: progress)
                     .ignoresSafeArea()
             }
         }
         .opacity(opacity)
+#if os(iOS)
         .statusBarHidden(!store.showStatusBar)
+#endif
         .accessibilityAction(.escape, collapse)
+#if os(iOS)
         .onGeometryChange(for: Double.self) {
             $0.size.width
         } action: {
@@ -113,11 +156,19 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
                 settle()
             }
         }
+#endif
         .task {
             await expand()
         }
     }
     
+#if os(tvOS)
+    private func updateHighlight(_ isHighlighted: Bool) {
+        if phase == .expanded {
+            isTileHighlighted = isHighlighted
+        }
+    }
+#else
     /// Follows a swipe from the leading edge, as the page has no back gesture of its own
     private var edgeDrag: some Gesture {
         DragGesture(coordinateSpace: .global)
@@ -157,6 +208,7 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
     private func inwardDistance(_ translation: CGSize) -> Double {
         layoutDirection == .rightToLeft ? -translation.width : translation.width
     }
+#endif
     
     private func updateListFrame(_ frame: CGRect) {
         switch phase {
@@ -245,6 +297,9 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
             } else {
                 progress = 0
                 isTileNameHidden = false
+#if os(tvOS)
+                isTileHighlighted = true
+#endif
             }
         } completion: {
             onCollapse()
@@ -252,6 +307,7 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
     }
 }
 
+#if os(iOS)
 #Preview {
     @Previewable @State var isSourceHidden = false
     
@@ -266,4 +322,5 @@ struct HomeExpandedView<Tile: View, Page: View>: View {
         .environment(SoftwareUpdateVM())
         .darkSchemePreferred()
 }
+#endif
 #endif

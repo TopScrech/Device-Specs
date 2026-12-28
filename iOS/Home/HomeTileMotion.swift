@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import SwiftUI
 
 /// How far a tile has grown into its page, for the tiles that change their layout on the way

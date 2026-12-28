@@ -30,6 +30,9 @@ struct HomeView: View {
                     .environment(connectivity)
             }
         }
+        .background {
+            HomeBackgroundView()
+        }
         // Lets the focused card grow past the edges
         .scrollClipDisabled()
         .scrollIndicators(.never)

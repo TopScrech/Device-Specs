@@ -6,19 +6,20 @@ struct HomeCardButtonView<Label: View>: View {
     
     let label: Label
     let isPressed: Bool
+    let isHeld: Bool
+    
+    private var isHighlighted: Bool {
+        isFocused || isHeld
+    }
     
     private var isLifted: Bool {
-        isFocused && !isPressed
+        isHighlighted && !isPressed
     }
     
     var body: some View {
         label
-            .background(
-                .primary.opacity(isFocused ? 0.24 : 0.08),
-                in: .rect(cornerRadius: HomeCardMetrics.cornerRadius, style: .continuous)
-            )
-            .scaleEffect(isLifted ? 1.04 : 1)
-            .animation(.smooth(duration: 0.2), value: isFocused)
-            .animation(.smooth(duration: 0.2), value: isPressed)
+            .homeFocusSurface(isHighlighted)
+            .scaleEffect(isLifted ? HomeCardMetrics.focusScale : 1)
+            .animation(.smooth(duration: 0.2), value: isLifted)
     }
 }

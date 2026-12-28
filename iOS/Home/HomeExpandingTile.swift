@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import SwiftUI
 
 /// Layout of the tiles that are shown both on the Home screen and at the top of their page

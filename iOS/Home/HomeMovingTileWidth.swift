@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import SwiftUI
 
 /// Changes the width of the moving tile without the bounce of the spring, so that it never goes past the margins

@@ -3,6 +3,7 @@ nonisolated enum HomeCardMetrics {
     static let cornerRadius = 44.0
     static let padding = 32.0
     static let spacing = 40.0
+    static let focusScale = 1.04
 #else
     static let cornerRadius = 22.0
 #endif

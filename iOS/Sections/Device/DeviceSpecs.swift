@@ -3,6 +3,9 @@ import SwiftUI
 struct DeviceSpecs: View {
 #if os(iOS)
     @ObservedObject private var store = ValueStore.shared
+#endif
+    
+#if os(iOS) || os(tvOS)
     private let expansion: HomeTileExpansion
     
     init(_ expansion: HomeTileExpansion = HomeTileExpansion()) {
@@ -17,7 +20,7 @@ struct DeviceSpecs: View {
     
     var body: some View {
         List {
-#if os(iOS)
+#if os(iOS) || os(tvOS)
             Section {
                 HomeTileRow(expansion) {
                     HomeDeviceTile(isNameHidden: expansion.isNameHidden)
