@@ -11,7 +11,12 @@ nonisolated final class SpeedTestTransfer: NSObject, SpeedTestTransferring, URLS
         var retriesLeft = 8
     }
     
+#if os(watchOS)
+    /// Apple Watch has less memory and a slower network
+    private static let connectionCount = 4
+#else
     private static let connectionCount = 10
+#endif
     
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "SpeedTestTransfer")
     private let direction: SpeedTestDirection

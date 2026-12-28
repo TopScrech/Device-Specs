@@ -20,10 +20,12 @@ struct BluetoothTestView: View {
                 } description: {
                     Text("Allow Bluetooth access in Settings to run this test")
                 } actions: {
+#if !os(watchOS)
                     Button("Go to Settings") {
                         openSettings()
                     }
                     .buttonStyle(.borderedProminent)
+#endif
                 }
                 
             case .poweredOff:

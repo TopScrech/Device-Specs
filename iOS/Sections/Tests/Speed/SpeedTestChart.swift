@@ -19,10 +19,18 @@ struct SpeedTestChart: View {
         samples.map(\.speed).max() ?? 0
     }
     
+    private var baselineColor: Color {
+#if os(watchOS)
+        .gray.opacity(0.4)
+#else
+        Color(.separator)
+#endif
+    }
+    
     var body: some View {
         Chart {
             RuleMark(y: .value(String("Speed"), 0))
-                .foregroundStyle(Color(.separator))
+                .foregroundStyle(baselineColor)
             
             ForEach(samples, id: \.time) {
                 AreaMark(

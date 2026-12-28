@@ -11,7 +11,7 @@ struct BluetoothValueText: View {
     var body: some View {
         Text(verbatim: value)
             .monospaced()
-#if !os(tvOS)
+#if !os(tvOS) && !os(watchOS)
             .textSelection(.enabled)
 #endif
     }

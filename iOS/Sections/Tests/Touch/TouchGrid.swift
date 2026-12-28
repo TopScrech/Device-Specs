@@ -2,7 +2,11 @@ import CoreGraphics
 
 /// Splits the screen into roughly finger-sized cells and remembers the touched ones
 struct TouchGrid {
+#if os(watchOS)
+    private static let preferredCellSize = 32.0
+#else
     private static let preferredCellSize = 44.0
+#endif
     
     let size: CGSize
     let columns: Int

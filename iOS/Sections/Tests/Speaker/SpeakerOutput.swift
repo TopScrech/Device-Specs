@@ -1,16 +1,18 @@
 import SwiftUI
 
-enum SpeakerOutput: Identifiable {
+nonisolated enum SpeakerOutput: Identifiable {
     case left, both, right, earpiece
     
     var id: Self {
         self
     }
     
+#if !os(watchOS)
     /// Only iPhones have an earpiece
-    static var available: [Self] {
+    @MainActor static var available: [Self] {
         UIDevice.current.userInterfaceIdiom == .phone ? [.left, .both, .right, .earpiece] : [.left, .both, .right]
     }
+#endif
     
     var title: LocalizedStringKey {
         switch self {

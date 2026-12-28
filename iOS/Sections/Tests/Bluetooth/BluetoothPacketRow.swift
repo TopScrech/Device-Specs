@@ -19,14 +19,23 @@ struct BluetoothPacketRow: View {
                 )
                 .secondary()
                 
+#if !os(watchOS)
                 Spacer()
                 
                 if let rssi = packet.rssi {
                     BluetoothSignalView(rssi)
                 }
+#endif
             }
             .footnote()
             .monospacedDigit()
+            
+#if os(watchOS)
+            // Doesn't fit next to the time
+            if let rssi = packet.rssi {
+                BluetoothSignalView(rssi)
+            }
+#endif
             
             if let name = packet.name {
                 BluetoothPacketField("Name", value: name)

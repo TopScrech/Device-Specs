@@ -38,6 +38,11 @@ nonisolated enum SpeedTestLatency {
         return results
     }
     
+#if os(watchOS)
+    private static func handshake(with host: String) async -> Double? {
+        await SpeedTestHTTPLatency.roundTrip(to: host)
+    }
+#else
     /// Times the TCP handshake, as the server spends longer on answering a request than the request spends on the way
     private static func handshake(with host: String) async -> Double? {
         let options = NWProtocolTCP.Options()
@@ -98,4 +103,5 @@ nonisolated enum SpeedTestLatency {
             }
         }
     }
+#endif
 }

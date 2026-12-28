@@ -4,7 +4,7 @@ import TipKit
 /// Explains that the test needs a second device
 struct UWBShareTip: Tip {
     var title: Text {
-        Text("Open this app section on another UWB-capable device")
+        Text("Open this test on another iPhone or your Apple Watch")
     }
     
     var image: Image? {

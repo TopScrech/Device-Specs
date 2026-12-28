@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct TouchGridCanvas: View {
+#if os(watchOS)
+    private static let touchRadius = 28.0
+#else
     private static let touchRadius = 44.0
+#endif
     
     let grid: TouchGrid
     let touches: [CGPoint]
