@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import Device
 
 struct DisplaySpecs: View {
@@ -9,6 +10,8 @@ struct DisplaySpecs: View {
             }
 
             LabeledContent("Color gamut", value: ColorGamut.current)
+
+            LabeledContent("HDR playback", value: AVPlayer.eligibleForHDRPlayback.yesOrNo())
 
             LabeledContent("Brightness", value: "Unavailable")
         }
