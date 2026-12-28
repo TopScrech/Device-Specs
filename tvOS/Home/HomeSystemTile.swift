@@ -5,11 +5,10 @@ struct HomeSystemTile: View {
     var isNameHidden = false
     
     var body: some View {
-        HomeSummaryTile(
-            "System",
-            value: SystemVM.operatingSystem,
-            detail: Text("\(Text("Build")) \(SystemVM.buildNumber)"),
-            isNameHidden: isNameHidden
-        )
+        HomeExpandingTile("System", isNameHidden: isNameHidden) {
+            HomeSystemVersion()
+        } picture: {
+            EmptyView()
+        }
     }
 }

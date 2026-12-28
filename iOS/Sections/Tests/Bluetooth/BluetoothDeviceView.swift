@@ -14,19 +14,23 @@ struct BluetoothDeviceView: View {
                         LabeledContent("Signal strength") {
                             BluetoothSignalView(rssi)
                         }
+                        .focusableRow()
                     }
                     
                     if let txPower = device.txPower {
                         LabeledContent("Transmit power", value: "\(txPower) dBm")
+                            .focusableRow()
                     }
                     
                     if let isConnectable = device.isConnectable {
                         LabeledContent("Connectable", value: isConnectable.yesOrNo())
+                            .focusableRow()
                     }
                     
                     LabeledContent("Last seen") {
                         Text(device.lastSeen, format: .dateTime.hour().minute().second())
                     }
+                    .focusableRow()
                 }
                 .monospacedDigit()
                 
@@ -44,14 +48,17 @@ struct BluetoothDeviceView: View {
                 
                 Section("Identifier") {
                     BluetoothValueText(device.id.uuidString)
+                        .focusableRow()
                 }
                 
                 if let manufacturer = device.manufacturer {
                     Section("Manufacturer") {
                         Text(verbatim: manufacturer)
+                            .focusableRow()
                         
                         if let payload = device.manufacturerPayload {
                             BluetoothValueText(payload.spacedHex)
+                                .focusableRow()
                         }
                     }
                 }
@@ -61,6 +68,7 @@ struct BluetoothDeviceView: View {
                         ForEach(device.services, id: \.self) {
                             // Contains the name of a standard service and the identifier of any other
                             BluetoothValueText($0.description)
+                                .focusableRow()
                         }
                     }
                 }
@@ -75,13 +83,16 @@ struct BluetoothDeviceView: View {
                                 
                                 BluetoothValueText(data.spacedHex)
                             }
+                            .focusableRow()
                         }
                     }
                 }
             }
         }
         .navigationTitle(vm.device(id)?.name ?? String(localized: "Unnamed device"))
+#if !os(tvOS)
         .navigationBarTitleDisplayMode(.inline)
+#endif
         .scrollIndicators(.never)
     }
 }

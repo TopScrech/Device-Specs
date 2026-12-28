@@ -79,6 +79,7 @@ struct SpeedTestRouteCard: View {
     }
 }
 
+#if os(iOS)
 #Preview {
     VStack {
         SpeedTestRouteCard(
@@ -118,3 +119,4 @@ struct SpeedTestRouteCard: View {
     .background(Color(.systemGroupedBackground))
     .darkSchemePreferred()
 }
+#endif

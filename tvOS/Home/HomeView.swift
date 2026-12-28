@@ -1,9 +1,12 @@
 import ScrechKit
 
 struct HomeView: View {
+    @ObservedObject private var store = ValueStore.shared
+    
     @State private var processor = ProcessorVM()
     @State private var display = DisplayVM()
     @State private var system = SystemVM()
+    @State private var softwareUpdate = SoftwareUpdateVM()
     @State private var device = DeviceVM()
     @State private var memory = MemoryVM()
     @State private var connectivity = ConnectivityVM()
@@ -25,6 +28,7 @@ struct HomeView: View {
                     .environment(processor)
                     .environment(display)
                     .environment(system)
+                    .environment(softwareUpdate)
                     .environment(device)
                     .environment(memory)
                     .environment(connectivity)
@@ -38,6 +42,9 @@ struct HomeView: View {
         .scrollIndicators(.never)
         .task {
             memory.getDiskInfo()
+        }
+        .task(id: store.checkBetaSoftware) {
+            await softwareUpdate.check(includingBetas: store.checkBetaSoftware)
         }
         .task {
             await thermalState.monitor()

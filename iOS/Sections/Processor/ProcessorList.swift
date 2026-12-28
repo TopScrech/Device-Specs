@@ -95,9 +95,13 @@ struct ProcessorList: View {
 #endif
             
 #if os(tvOS)
-            NavigationLink("CPU load") {
-                CpuUsageChart(vm.cpuUsage)
-                    .navigationTitle("CPU load")
+            NavigationLink {
+                CPULoadView()
+                    .environment(vm)
+            } label: {
+                LabeledContent("CPU load") {
+                    CPULoadText()
+                }
             }
 #else
             Section("CPU load") {
@@ -106,8 +110,14 @@ struct ProcessorList: View {
 #endif
         }
         .scrollIndicators(.never)
+#if os(tvOS)
+        .task {
+            await vm.monitorCPUUsage()
+        }
+#else
         .refreshableTask {
             vm.cpuUsagePerCore()
         }
+#endif
     }
 }

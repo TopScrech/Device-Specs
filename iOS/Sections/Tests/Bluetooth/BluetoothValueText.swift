@@ -11,6 +11,8 @@ struct BluetoothValueText: View {
     var body: some View {
         Text(verbatim: value)
             .monospaced()
+#if !os(tvOS)
             .textSelection(.enabled)
+#endif
     }
 }

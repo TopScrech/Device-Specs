@@ -6,6 +6,9 @@ struct DisplaySpecs: View {
             LabeledContent("Screen resolution", value: DisplayVM.resolution)
                 .focusableRow()
             
+            LabeledContent("Aspect ratio", value: DisplayVM.aspectRatio)
+                .focusableRow()
+            
             LabeledContent("Refresh rate", value: DisplayVM.refreshRate)
                 .focusableRow()
             

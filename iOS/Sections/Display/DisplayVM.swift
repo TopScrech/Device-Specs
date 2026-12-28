@@ -89,6 +89,12 @@ final class DisplayVM {
     static var roundedCorners: Bool { Device.current.has(.roundedDisplayCorners) }
 
     static var aspectRatio: String {
+#if os(tvOS)
+        // The display is not a part of the device, so the ratio comes from the output
+        if let size = activeScreen?.nativeBounds.size {
+            return DisplayAspectRatioFormatter.format(width: Int(size.width), height: Int(size.height))
+        }
+#endif
         guard let ratio = Device.current.display?.resolution.aspectRatio else { return "Unknown" }
         return DisplayAspectRatioFormatter.format(width: ratio.width, height: ratio.height)
     }

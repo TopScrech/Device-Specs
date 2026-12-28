@@ -87,7 +87,7 @@ struct SystemSpecs: View {
         SystemSpecs()
     }
     .environment(SystemVM())
-#if os(iOS)
+#if os(iOS) || os(tvOS)
     .environment(SoftwareUpdateVM())
 #endif
     .darkSchemePreferred()

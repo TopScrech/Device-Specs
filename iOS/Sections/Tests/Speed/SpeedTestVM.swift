@@ -1,6 +1,9 @@
 import Foundation
 import Network
+
+#if !os(tvOS)
 import NetworkExtension
+#endif
 
 @Observable
 final class SpeedTestVM {
@@ -26,7 +29,9 @@ final class SpeedTestVM {
     
     private var connectionType: SpeedTestConnectionType?
     private var wifiName: String?
+#if !os(tvOS)
     private let cellular = CellularVM()
+#endif
     
     /// Tests finished since the screen was opened
     private(set) var finishedTests = 0
@@ -52,8 +57,12 @@ final class SpeedTestVM {
         connectionType.map {
             let name = switch $0 {
             case .wifi: wifiName
+#if os(tvOS)
+            case .cellular, .ethernet: String?.none
+#else
             case .cellular: (cellular.dataService ?? cellular.services.first)?.technology
             case .ethernet: String?.none
+#endif
             }
             
             return SpeedTestConnection(type: $0, name: name)
@@ -67,14 +76,18 @@ final class SpeedTestVM {
     func monitorNetwork() async {
         for await path in NWPathMonitor() {
             isExpensive = path.isExpensive
+#if !os(tvOS)
             wifiName = await NEHotspotNetwork.fetchCurrent()?.ssid
+#endif
             connectionType = SpeedTestConnectionType(path)
         }
     }
     
+#if !os(tvOS)
     func monitorCellular() async {
         await cellular.monitor()
     }
+#endif
     
     func start(with provider: SpeedTestProvider) {
         guard !isRunning else {

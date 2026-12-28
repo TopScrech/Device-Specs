@@ -92,6 +92,7 @@ struct SpeedTestDirectionCard: View {
     }
 }
 
+#if os(iOS)
 #Preview {
     VStack {
         SpeedTestDirectionCard(.download, measurement: SpeedTestResults.mock.download, liveHistory: nil)
@@ -109,3 +110,4 @@ struct SpeedTestDirectionCard: View {
     .background(Color(.systemGroupedBackground))
     .darkSchemePreferred()
 }
+#endif

@@ -4,7 +4,13 @@ import OSLog
 /// Finished tests, the newest ones first
 @Observable
 final class SpeedTestHistory {
-    private static let url = URL.applicationSupportDirectory.appending(path: "SpeedTests.json")
+#if os(tvOS)
+    /// The only persistent place that apps can write to on Apple TV, the system can clear it when the storage runs low
+    private static let directory = URL.cachesDirectory
+#else
+    private static let directory = URL.applicationSupportDirectory
+#endif
+    private static let url = directory.appending(path: "SpeedTests.json")
     private static let limit = 100
     
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "SpeedTestHistory")
@@ -64,7 +70,7 @@ final class SpeedTestHistory {
         }
         
         do {
-            try FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true)
             try JSONEncoder().encode(records).write(to: Self.url, options: .atomic)
         } catch {
             logger.error("Failed to save the history: \(error)")

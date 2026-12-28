@@ -32,10 +32,12 @@ struct HomeGrid: View {
             
             GridRow {
                 HomeAccessibilityCard()
-                    .gridCellColumns(2)
+                
+                HomeSensorsCard()
                 
                 HomeTestsCard()
-                    .gridCellColumns(2)
+                
+                HomeSettingsCard()
             }
         }
     }

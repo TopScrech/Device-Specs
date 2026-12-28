@@ -21,8 +21,11 @@ final class ValueStore: ObservableObject {
 
 #if os(iOS)
     @AppStorage("show_status_bar") var showStatusBar = true
-    @AppStorage("check_beta_software") var checkBetaSoftware = false
     @AppStorage("current_icon") var currentIcon: AppIcon = .iPhone
+#endif
+    
+#if os(iOS) || os(tvOS)
+    @AppStorage("check_beta_software") var checkBetaSoftware = false
 #endif
     
 #if os(iOS) || os(visionOS)
