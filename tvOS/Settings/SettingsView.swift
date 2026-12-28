@@ -7,6 +7,7 @@ struct SettingsView: View {
         List {
             Toggle("Check for beta software", systemImage: "arrow.down.circle", isOn: $store.checkBetaSoftware)
         }
+        .labelStyle(.list)
         .navigationTitle("Settings")
     }
 }

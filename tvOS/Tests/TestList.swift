@@ -23,6 +23,7 @@ struct TestList: View {
                 }
             }
         }
+        .labelStyle(.list)
         .navigationTitle("Tests")
         .navigationDestination(isPresented: $isSpeedTestPresented) {
             SpeedTestView()

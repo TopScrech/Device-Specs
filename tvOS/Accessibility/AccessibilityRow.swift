@@ -14,7 +14,7 @@ struct AccessibilityRow: View {
     }
     
     var body: some View {
-        HStack {
+        HStack(spacing: 16) {
             Image(systemName: param.icon)
                 .foregroundStyle(param.isEnabled ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 .frame(width: iconWidth)
