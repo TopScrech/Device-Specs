@@ -25,16 +25,23 @@ struct SystemSpecs: View {
             
             Section {
                 AppleIntelligenceSupport()
+                    .focusableRow()
+                
                 FoundationModelsSupport()
+                    .focusableRow()
+                
                 PrivateCloudComputeSupport()
+                    .focusableRow()
             }
             
             Section("Current session") {
                 LabeledContent("Active time", value: vm.systemActiveTime)
                     .animation(.default, value: vm.systemActiveTime)
+                    .focusableRow()
                 
                 LabeledContent("System uptime", value: vm.systemUptime)
                     .animation(.default, value: vm.systemUptime)
+                    .focusableRow()
             }
             .monospacedDigit()
             .numericTransition()

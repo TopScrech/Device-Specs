@@ -14,6 +14,7 @@ struct ClockView: View {
                 .animation(.default, value: context.date)
                 .numericTransition()
             }
+            .focusableRow()
         }
     }
 }

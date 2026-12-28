@@ -28,13 +28,23 @@ struct DeviceSpecs: View {
             }
 #else
             LabeledContent("Device", value: DeviceVM.deviceIdentifier)
+                .focusableRow()
+            
             LabeledContent("Identifier", value: DeviceVM.hardwareIdentifier)
+                .focusableRow()
 #endif
             
             LabeledContent("Name", value: DeviceVM.deviceName)
+                .focusableRow()
+            
             LabeledContent("Announcement date", value: DeviceVM.announcementDate)
+                .focusableRow()
+            
             LabeledContent("Release date", value: DeviceVM.releaseDate)
+                .focusableRow()
+            
             LabeledContent("Internal name", value: vm.internalName)
+                .focusableRow()
             
             VStack(alignment: .leading, spacing: 5) {
                 Text("Identifier for vendor")
@@ -44,20 +54,27 @@ struct DeviceSpecs: View {
                     .minimumScaleFactor(0.8)
                     .lineLimit(1)
             }
+            .focusableRow()
             
             Section {
                 LabeledContent("Thermal state") {
                     Text(thermalState.title)
                 }
+                .focusableRow()
             }
             
             Section("Connectivity") {
                 LabeledContent("Wi-Fi", value: DeviceVM.wifiVersion)
+                    .focusableRow()
+                
                 LabeledContent("Bluetooth", value: DeviceVM.bluetoothVersion)
+                    .focusableRow()
 #if os(iOS) || os(watchOS)
                 LabeledContent("5G", value: DeviceVM.supports5G.yesOrNo())
+                    .focusableRow()
 #endif
                 LabeledContent("Ultra Wideband", value: DeviceVM.uwbSupport.title)
+                    .focusableRow()
             }
             
 #if os(iOS) || os(visionOS)
@@ -66,18 +83,26 @@ struct DeviceSpecs: View {
                 
 #if os(iOS)
                 LabeledContent("Wireless Charging", value: DeviceVM.hasWirelessCharging.yesOrNo())
+                    .focusableRow()
+                
                 LabeledContent("MagSafe", value: DeviceVM.isMagsafeSupported.yesOrNo())
+                    .focusableRow()
+                
                 LabeledContent("Dock connector", value: DeviceVM.dockConnector)
+                    .focusableRow()
 #endif
             }
 #endif
             
             Section("Water resistance") {
                 LabeledContent("Rating", value: DeviceVM.waterResistance)
+                    .focusableRow()
 #if os(watchOS)
                 LabeledContent("System rating", value: vm.waterResistanceSystemRating)
+                    .focusableRow()
 #endif
                 LabeledContent("Description", value: DeviceVM.waterResistanceDescription)
+                    .focusableRow()
             }
 #if os(watchOS)
             DeviceWatchInfo()

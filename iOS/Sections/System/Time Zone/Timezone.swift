@@ -8,24 +8,35 @@ struct Timezone: View {
             ClockView()
             
             LabeledContent("Time zone", value: vm.timeZone)
+                .focusableRow()
+            
             LabeledContent("Abbreviation", value: vm.abbreviation)
+                .focusableRow()
+            
             LabeledContent("Seconds from GMT", value: vm.secondsFromGMT)
+                .focusableRow()
             
             LabeledContent("Time zone data version", value: vm.timeZoneDataVersion)
+                .focusableRow()
+            
             LabeledContent("Autoupdating current", value: vm.autoupdatingCurrent)
+                .focusableRow()
             
             if vm.showsDaylightSavingTime {
                 Section("Daylight saving time") {
                     if let date = vm.nextDaylightSavingTimeTransition {
                         LabeledContent("Next transition", value: date.formatted())
+                            .focusableRow()
                         
                         LabeledContent("Time remaining") {
                             Text(date, style: .relative)
                         }
+                        .focusableRow()
                     }
                     
                     if vm.isDaylightSavingTime {
                         LabeledContent("Time offset", value: vm.daylightSavingTimeOffset)
+                            .focusableRow()
                     }
                 }
             }

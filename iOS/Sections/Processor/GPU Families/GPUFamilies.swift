@@ -8,12 +8,14 @@ struct GPUFamilies: View {
             Section {
                 ForEach(vm.supportedFamilies) {
                     Text($0.name)
+                        .focusableRow()
                 }
             }
             
             Section("Unsupported") {
                 ForEach(vm.unsupportedFamilies) {
                     Text($0.name)
+                        .focusableRow()
                 }
             }
         }
