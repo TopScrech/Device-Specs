@@ -13,6 +13,8 @@ struct DisplaySpecs: View {
                 LabeledContent("Pixel density", value: DisplayVM.pixelDencity ?? "-")
             }
             
+            LabeledContent("Color gamut", value: ColorGamut.current)
+            
             LabeledContent("Rounded corners", value: DisplayVM.roundedCorners.yesOrNo())
         }
         .navigationTitle("Display")

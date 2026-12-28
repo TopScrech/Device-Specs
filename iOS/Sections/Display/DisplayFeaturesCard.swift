@@ -8,6 +8,10 @@ struct DisplayFeaturesCard: View {
             
             Divider()
             
+            DisplayFeatureRow("Color gamut", icon: "paintpalette", value: ColorGamut.current)
+            
+            Divider()
+            
             DisplayFeatureRow("HDR display", icon: "sparkles.tv", value: DisplayVM.supportsHDR.yesOrNo())
             
             Divider()

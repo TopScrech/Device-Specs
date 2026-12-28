@@ -19,6 +19,12 @@ struct HardwareSpecs: View {
                 SpecItem("Provisioning UDID", param: vm.provisioningUDID)
                 SpecItem("Activation Lock Status", param: vm.activationLockStatus)
             }
+            
+            ForEach(NSScreen.screens, id: \.self) { screen in
+                Section(screen.localizedName) {
+                    LabeledContent("Color gamut", value: ColorGamut.name(of: screen))
+                }
+            }
         }
         .navigationTitle("Hardware Info")
         .onAppear {

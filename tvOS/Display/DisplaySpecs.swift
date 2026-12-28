@@ -12,6 +12,9 @@ struct DisplaySpecs: View {
             LabeledContent("Refresh rate", value: DisplayVM.refreshRate)
                 .focusableRow()
             
+            LabeledContent("Color gamut", value: ColorGamut.current)
+                .focusableRow()
+            
             LabeledContent("HDR display", value: DisplayVM.supportsHDR.yesOrNo())
                 .focusableRow()
             

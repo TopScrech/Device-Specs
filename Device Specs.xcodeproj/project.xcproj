@@ -1007,6 +1007,7 @@
             "Chat/DeviceChatMessage.swift",
             "Chat/DeviceChatMessageRow.swift",
             "Localizable.xcstrings",
+            "Sections/Display/ColorGamut.swift",
             "Sections/System/Time Zone/KnownTimeZones.swift",
             "Utils/ValueStore.swift",
             "Vision Pro.icon",

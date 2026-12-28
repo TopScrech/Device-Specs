@@ -8,6 +8,8 @@ struct DisplaySpecs: View {
                 LabeledContent("PPI", value: ppi)
             }
 
+            LabeledContent("Color gamut", value: ColorGamut.current)
+
             LabeledContent("Brightness", value: "Unavailable")
         }
         .navigationTitle("Display")
