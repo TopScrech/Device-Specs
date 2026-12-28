@@ -6,11 +6,14 @@ struct NetworkSpecs: View {
     
     var body: some View {
         List {
-            LabeledContent("Public IP address", value: network.publicIP)
-            LabeledContent("Network type", value: connectivity.type)
+            NetworkAddressSection()
+            
+            NetworkConnectionSection()
         }
+        .environment(network)
         .navigationTitle("Network")
-        .refreshableTask {
+        // There is no pull to refresh on tvOS, so the addresses follow the connection
+        .task(id: connectivity.type) {
             await network.getIPAddresses()
         }
     }
@@ -20,5 +23,6 @@ struct NetworkSpecs: View {
     NavigationStack {
         NetworkSpecs()
     }
+    .environment(ConnectivityVM())
     .darkSchemePreferred()
 }

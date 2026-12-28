@@ -6,6 +6,7 @@ import OSLog
 final class NetworkVM {
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "DeviceSpecs", category: "NetworkVM")
     private(set) var publicIP = ""
+    /// On tvOS these are the addresses of the active interface, which can also be Ethernet
     private(set) var wifi = InterfaceAddresses()
 #if os(iOS)
     private(set) var cellular = InterfaceAddresses()
@@ -14,9 +15,13 @@ final class NetworkVM {
     
     /// Local values are shown right away, without waiting for the public IP request
     func getIPAddresses() async {
+#if os(tvOS)
+        async let getRouter: () = getActiveInterface()
+#else
         wifi = InterfaceAddresses(interface: "en0")
         
         async let getRouter: () = getRouter()
+#endif
         async let getPublicIP: () = getPublicIP()
         
 #if os(iOS)
@@ -56,6 +61,17 @@ final class NetworkVM {
         }
     }
     
+#if os(tvOS)
+    /// Interface names differ between Apple TV models, so the name comes from the current path
+    private func getActiveInterface() async {
+        for await path in NWPathMonitor() {
+            let interface = path.availableInterfaces.first { [.wifi, .wiredEthernet].contains($0.type) }
+            wifi = interface.map { InterfaceAddresses(interface: $0.name) } ?? InterfaceAddresses()
+            router = routerAddress(path.gateways)
+            return
+        }
+    }
+#else
     /// Uses the Wi-Fi path, so the router matches the en0 addresses even when another interface is the default
     private func getRouter() async {
         for await path in NWPathMonitor(requiredInterfaceType: .wifi) {
@@ -63,6 +79,7 @@ final class NetworkVM {
             return
         }
     }
+#endif
     
     /// Prefers IPv4, since IPv6 gateways are usually link-local addresses
     private func routerAddress(_ gateways: [NWEndpoint]) -> String? {

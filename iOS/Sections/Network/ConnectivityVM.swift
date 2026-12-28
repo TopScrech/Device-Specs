@@ -1,6 +1,9 @@
 import Foundation
 import Network
+
+#if !os(tvOS)
 import NetworkExtension
+#endif
 
 @Observable
 final class ConnectivityVM {
@@ -56,7 +59,9 @@ final class ConnectivityVM {
     }
     
     private func updateNetworkStatus(_ path: NWPath) async {
+#if !os(tvOS)
         await getWiFiInfo()
+#endif
         
         liveType = networkActiveInterfacesText(path)
         pathStatus = networkStatusText(path.status)
@@ -84,6 +89,8 @@ final class ConnectivityVM {
         }
     }
     
+#if !os(tvOS)
+    /// Details of the current Wi-Fi network are not available on tvOS
     func getWiFiInfo() async {
         let network = await withCheckedContinuation { continuation in
             NEHotspotNetwork.fetchCurrent {
@@ -111,6 +118,7 @@ final class ConnectivityVM {
         @unknown default: nil
         }
     }
+#endif
     
     private func networkActiveInterfacesText(_ path: NWPath) -> String {
         let interfaces = [
@@ -177,4 +185,6 @@ final class ConnectivityVM {
     }
 }
 
+#if !os(tvOS)
 extension NEHotspotNetwork: @unchecked @retroactive Sendable {}
+#endif

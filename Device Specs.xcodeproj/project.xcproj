@@ -833,8 +833,6 @@
             "Sections/Network/CellularSection.swift",
             "Sections/Network/CellularService.swift",
             "Sections/Network/CellularVM.swift",
-            "Sections/Network/ConnectivityVM.swift",
-            "Sections/Network/DNSServers.swift",
             "Sections/Network/NetworkSpecs.swift",
             "Sections/Processor/Cards/CPUCard.swift",
             "Sections/Processor/Cards/CPUCoreBar.swift",
@@ -1127,7 +1125,6 @@
           "target": "tvOS",
           "inclusions": [
             "Nav/AppContainer.swift",
-            "Network/ConnectivityVM.swift",
             "Tests/TestList.swift",
           ],
         },
