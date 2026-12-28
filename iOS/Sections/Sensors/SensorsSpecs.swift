@@ -8,6 +8,7 @@ struct SensorsSpecs: View {
     @State private var magnetic = MagneticVM()
     @State private var activity = ActivityVM()
     @State private var proximity = ProximityVM()
+    @State private var headphones = HeadphoneMotionVM()
     
     var body: some View {
         ScrollView {
@@ -30,6 +31,10 @@ struct SensorsSpecs: View {
                     OrientationTile()
                     
                     ProximityTile()
+                    
+                    if headphones.isAvailable {
+                        HeadphoneMotionTile()
+                    }
                     
                     if #available(iOS 27.1, *), DisplayVM.isFoldable {
                         HingeTile()
@@ -55,6 +60,7 @@ struct SensorsSpecs: View {
         .environment(altimeter)
         .environment(activity)
         .environment(proximity)
+        .environment(headphones)
         .onAppear {
             location.onAppear()
             orientation.onAppear()
@@ -62,6 +68,7 @@ struct SensorsSpecs: View {
             magnetic.onAppear()
             activity.onAppear()
             proximity.onAppear()
+            headphones.onAppear()
         }
     }
 }
