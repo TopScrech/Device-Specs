@@ -45,7 +45,7 @@ struct SpeedTestResultsSection: View {
             // Missing while the watch is online through the iPhone
             if let connection {
                 LabeledContent("Network") {
-                    connection.type.title
+                    connection.name.map { Text(verbatim: $0) } ?? connection.type.title
                 }
             }
             

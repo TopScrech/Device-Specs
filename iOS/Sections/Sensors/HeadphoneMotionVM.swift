@@ -7,6 +7,9 @@ final class HeadphoneMotionVM: NSObject {
     private let motionManager = CMHeadphoneMotionManager()
     private var isMonitoring = false
     
+    @ObservationIgnored private var lastUpdate: ContinuousClock.Instant?
+    @ObservationIgnored private var needsYawReset = true
+    
     /// Whether the tile has anything to offer, as access may be denied after the page has appeared
     private(set) var isAvailable = false
     
@@ -41,7 +44,32 @@ final class HeadphoneMotionVM: NSObject {
         }
         
         motionManager.delegate = self
-        
+        startUpdates()
+    }
+    
+    /// Restarts the updates when the headphones stop sending readings without disconnecting
+    func recoverStalledUpdates() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(1))
+            
+            guard !Task.isCancelled, let lastUpdate, lastUpdate.duration(to: .now) > .seconds(3) else {
+                continue
+            }
+            
+            Logger().warning("Headphone motion stalled, restarting updates")
+            
+            // Leaves the new updates time to begin
+            self.lastUpdate = .now
+            
+            // The new updates may be measured from another direction
+            needsYawReset = true
+            
+            motionManager.stopDeviceMotionUpdates()
+            startUpdates()
+        }
+    }
+    
+    private func startUpdates() {
         motionManager.startDeviceMotionUpdates(to: .main) { [weak self] motion, error in
             if let error {
                 Logger().error("Failed to update headphone motion: \(error)")
@@ -71,10 +99,15 @@ final class HeadphoneMotionVM: NSObject {
         roll = attitude.roll * 180 / .pi
         pitch = attitude.pitch * 180 / .pi
         measuredYaw = attitude.yaw * 180 / .pi
+        lastUpdate = .now
+        
+        if needsYawReset {
+            needsYawReset = false
+            resetYaw()
+        }
         
         if !hasMotion {
             hasMotion = true
-            resetYaw()
         }
     }
     
@@ -87,5 +120,7 @@ final class HeadphoneMotionVM: NSObject {
 extension HeadphoneMotionVM: CMHeadphoneMotionManagerDelegate {
     func headphoneMotionManagerDidDisconnect(_ manager: CMHeadphoneMotionManager) {
         hasMotion = false
+        needsYawReset = true
+        lastUpdate = nil
     }
 }

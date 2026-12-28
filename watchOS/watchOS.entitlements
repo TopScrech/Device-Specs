@@ -4,6 +4,8 @@
 <dict>
 	<key>com.apple.developer.healthkit</key>
 	<true/>
+	<key>com.apple.developer.networking.wifi-info</key>
+	<true/>
 	<key>com.apple.developer.private-cloud-compute</key>
 	<true/>
 	<key>com.apple.developer.submerged-shallow-depth-and-pressure</key>

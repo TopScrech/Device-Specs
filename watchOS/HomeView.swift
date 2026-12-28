@@ -2,6 +2,7 @@ import ScrechKit
 
 struct HomeView: View {
     @ObservedObject private var store = ValueStore.shared
+    @Environment(\.scenePhase) private var scenePhase
     
     @State private var battery = BatteryVM()
     @State private var processor = ProcessorVM()
@@ -10,9 +11,16 @@ struct HomeView: View {
     @State private var softwareUpdate = SoftwareUpdateVM()
     @State private var device = DeviceVM()
     @State private var memory = MemoryVM()
+    @State private var connectivity = ConnectivityVM()
+    @State private var thermalState = ThermalStateVM()
     
     var body: some View {
         List {
+            if let color = thermalState.warningColor {
+                Label(thermalState.warningTitle, systemImage: "flame.fill")
+                    .foregroundStyle(color)
+            }
+            
             SpecsLink("Device", icon: "info.circle", spec: DeviceVM.deviceIdentifier) {
                 DeviceSpecs()
                     .environment(device)
@@ -45,8 +53,13 @@ struct HomeView: View {
             }
             .symbolRenderingMode(.multicolor)
             
-            SpecsLink("Network", icon: "network") {
+            SpecsLink("Network", icon: "network", spec: connectivity.type) {
                 NetworkSpecs()
+                    .environment(connectivity)
+            }
+            
+            SpecsLink("Accessibility", icon: "accessibility") {
+                AccessibilitySpecs()
             }
             
             Section {
@@ -68,6 +81,14 @@ struct HomeView: View {
         .navigationTitle("Device Specs")
         .task(id: store.checkBetaSoftware) {
             await softwareUpdate.check(includingBetas: store.checkBetaSoftware)
+        }
+        .task {
+            await thermalState.monitor()
+        }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active {
+                thermalState.refresh()
+            }
         }
     }
 }

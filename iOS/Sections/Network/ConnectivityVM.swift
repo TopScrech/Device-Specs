@@ -84,10 +84,25 @@ final class ConnectivityVM {
     /// There is no public API to detect a VPN of another app, so this looks for a tunnel on the current path
     /// System tunnels are not listed there, and neither are VPNs that route only some of the traffic
     private func usesTunnel(_ path: NWPath) -> Bool {
-        path.availableInterfaces.contains { interface in
+#if os(watchOS)
+        // The link to the paired iPhone is a system tunnel, not a VPN
+        if usesPairedIPhone(path) {
+            return false
+        }
+#endif
+        
+        return path.availableInterfaces.contains { interface in
             ["utun", "ipsec", "ppp"].contains { interface.name.hasPrefix($0) }
         }
     }
+    
+#if os(watchOS)
+    /// The connection through the paired iPhone has no interface type of its own and is reported as other
+    private func usesPairedIPhone(_ path: NWPath) -> Bool {
+        path.usesInterfaceType(.other)
+        && ![NWInterface.InterfaceType.wifi, .cellular, .wiredEthernet].contains { path.usesInterfaceType($0) }
+    }
+#endif
     
 #if !os(tvOS)
     /// Details of the current Wi-Fi network are not available on tvOS
@@ -100,11 +115,13 @@ final class ConnectivityVM {
         
         self.liveSsid = network?.ssid
         self.bssid = network?.bssid
+#if !os(watchOS)
         self.signalStrength = network?.signalStrength
         self.isSecure = network?.isSecure
         self.didAutoJoin = network?.didAutoJoin
         self.didJustJoin = network?.didJustJoin
         self.isChosenHelper = network?.isChosenHelper
+#endif
         self.securityType = network.flatMap { securityTypeString($0.securityType) }
     }
     
@@ -121,6 +138,12 @@ final class ConnectivityVM {
 #endif
     
     private func networkActiveInterfacesText(_ path: NWPath) -> String {
+#if os(watchOS)
+        if usesPairedIPhone(path) {
+            return "iPhone"
+        }
+#endif
+        
         let interfaces = [
             NWInterface.InterfaceType.wifi,
             .cellular,

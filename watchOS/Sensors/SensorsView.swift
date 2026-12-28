@@ -4,6 +4,7 @@ struct SensorsView: View {
     private var orientation = OrientationVM()
     @State private var altimeter = AltimeterVM()
     @State private var activity = ActivityVM()
+    @State private var headphones = HeadphoneMotionVM()
     
     var body: some View {
         List {
@@ -39,12 +40,21 @@ struct SensorsView: View {
                 LabeledContent("Activity", value: activity.activity)
                 LabeledContent("Confidence", value: activity.confidence)
             }
+            
+            if headphones.isAvailable {
+                HeadphoneMotionSection()
+            }
         }
         .navigationTitle("Sensors")
         .monospacedDigit()
+        .environment(headphones)
         .onAppear {
             altimeter.onAppear()
             activity.onAppear()
+            headphones.onAppear()
+        }
+        .task {
+            await headphones.recoverStalledUpdates()
         }
     }
 }

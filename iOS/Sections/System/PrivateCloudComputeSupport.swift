@@ -1,12 +1,12 @@
 import SwiftUI
 
-#if canImport(FoundationModels) && !os(tvOS) && !os(watchOS)
+#if canImport(FoundationModels) && !os(tvOS)
 import FoundationModels
 #endif
 
 struct PrivateCloudComputeSupport: View {
     private var isSupported: Bool {
-#if canImport(FoundationModels) && !os(tvOS) && !os(watchOS)
+#if canImport(FoundationModels) && !os(tvOS)
         if #available(anyAppleOS 27, *) {
             PrivateCloudComputeLanguageModel().isAvailable
         } else {
