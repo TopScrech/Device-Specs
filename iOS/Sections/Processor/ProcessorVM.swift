@@ -76,8 +76,17 @@ final class ProcessorVM {
         info.processorCount
     }
     
+    /// Cores by type, nil for chips with a single core type
+    static var coreTypes: CPUCores? {
+        ValueStore.debugValue(
+            Device.current.cpuCores,
+            override: Device.current.identifier.hasPrefix("iPad") ? CPUCores(super: 4, efficiency: 6) : CPUCores(super: 2, efficiency: 4)
+        )
+    }
+    
+    /// The system sees only half of the A10 cores, as one type runs at a time
     var coreCount: Int {
-        ValueStore.debugValue(cores, override: Device.current.identifier.hasPrefix("iPad") ? 10 : 6)
+        ProcessorVM.coreTypes?.total ?? cores
     }
     
     var activeCores: Int {
@@ -86,7 +95,7 @@ final class ProcessorVM {
     
     /// Mentions active cores only when some are not
     var coreCountDescription: String {
-        activeCores == cores ? String(coreCount) : "\(cores) (\(activeCores) active)"
+        activeCores == cores ? String(coreCount) : "\(coreCount) (\(activeCores) active)"
     }
     
 #if os(iOS)

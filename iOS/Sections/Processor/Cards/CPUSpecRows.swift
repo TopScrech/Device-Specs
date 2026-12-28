@@ -8,6 +8,20 @@ struct CPUSpecRows: View {
         VStack(spacing: 10) {
             SpecRow("Core count", value: vm.coreCountDescription)
             
+            if let coreTypes = ProcessorVM.coreTypes {
+                if coreTypes.super > 0 {
+                    SpecRow("Super cores", value: String(coreTypes.super))
+                }
+                
+                if coreTypes.performance > 0 {
+                    SpecRow("Performance cores", value: String(coreTypes.performance))
+                }
+                
+                if coreTypes.efficiency > 0 {
+                    SpecRow("Efficiency cores", value: String(coreTypes.efficiency))
+                }
+            }
+            
             SpecRow("Max. clock speed", value: ProcessorVM.clockSpeed)
             
             SpecRow("Technology node", value: ProcessorVM.techNode)

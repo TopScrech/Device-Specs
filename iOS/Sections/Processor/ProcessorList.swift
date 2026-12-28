@@ -16,7 +16,22 @@ struct ProcessorList: View {
                 }
                 
                 LabeledContent("Architecture", value: vm.arch)
-                LabeledContent("Core count", value: "\(vm.cores) (\(vm.activeCores) active)")
+                LabeledContent("Core count", value: vm.coreCountDescription)
+                
+                if let coreTypes = ProcessorVM.coreTypes {
+                    if coreTypes.super > 0 {
+                        LabeledContent("Super cores", value: String(coreTypes.super))
+                    }
+                    
+                    if coreTypes.performance > 0 {
+                        LabeledContent("Performance cores", value: String(coreTypes.performance))
+                    }
+                    
+                    if coreTypes.efficiency > 0 {
+                        LabeledContent("Efficiency cores", value: String(coreTypes.efficiency))
+                    }
+                }
+                
                 LabeledContent("Max. clock speed", value: ProcessorVM.clockSpeed)
                 LabeledContent("Instruction set", value: vm.instructionSet)
             }

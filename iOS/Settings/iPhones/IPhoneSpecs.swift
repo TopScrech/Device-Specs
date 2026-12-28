@@ -29,6 +29,15 @@ enum IPhoneSpecs {
         add("Release date", date(phone.releaseDate))
         section = .processor
         add("CPU", phone.cpu?.description)
+        
+        if let cores = phone.cpuCoreConfigurations.first {
+            let types = [("Super cores", cores.super), ("Performance cores", cores.performance), ("Efficiency cores", cores.efficiency)]
+            
+            for (title, count) in types where count > 0 {
+                add(title, String(count))
+            }
+        }
+        
         add("Technology node", phone.cpu?.techNode)
         add("Maximum clock speed", phone.cpu?.maxClockSpeed)
         add("Instruction set", phone.cpu?.instructionSet)

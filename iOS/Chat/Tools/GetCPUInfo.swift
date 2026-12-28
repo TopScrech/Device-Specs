@@ -15,7 +15,10 @@ struct GetCPUInfo: Tool {
             name: ProcessorVM.cpuName,
             technode: ProcessorVM.techNode,
             clockSpeed: ProcessorVM.clockSpeed,
-            coreCount: vm.cores,
+            coreCount: vm.coreCount,
+            superCores: ProcessorVM.coreTypes?.super,
+            performanceCores: ProcessorVM.coreTypes?.performance,
+            efficiencyCores: ProcessorVM.coreTypes?.efficiency,
             instructionSet: vm.instructionSet,
             neuralEngineCores: ProcessorVM.neuralEngineCores,
             neuralEngineTOPS: ProcessorVM.neuralEngineTOPS
