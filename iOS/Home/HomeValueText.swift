@@ -49,7 +49,10 @@ struct HomeValueText: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
+#if !os(tvOS)
+        // On tvOS the focus animation would also animate the digits
         .contentTransition(.numericText())
+#endif
     }
 }
 

@@ -3,6 +3,14 @@ import ScrechKit
 struct HomeMemoryCard: View {
     @Environment(MemoryVM.self) private var memory
     
+#if os(tvOS)
+    private let barWidth = 160.0
+    private let barHeight = 200.0
+#else
+    private let barWidth = 96.0
+    private let barHeight = 120.0
+#endif
+    
     var body: some View {
         HomeCardLink {
             MemorySpecs()
@@ -12,7 +20,7 @@ struct HomeMemoryCard: View {
                 HomeCardHeader("Memory")
                 
                 HomeUsageBar(memory.ramUsage ?? 0, axis: .vertical)
-                    .frame(maxWidth: 96, minHeight: 120, maxHeight: .infinity)
+                    .frame(maxWidth: barWidth, minHeight: barHeight, maxHeight: .infinity)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
                 

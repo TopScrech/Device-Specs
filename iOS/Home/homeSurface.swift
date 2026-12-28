@@ -1,3 +1,4 @@
+#if !os(tvOS)
 import SwiftUI
 
 extension View {
@@ -5,3 +6,4 @@ extension View {
         background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: cornerRadius, style: .continuous))
     }
 }
+#endif

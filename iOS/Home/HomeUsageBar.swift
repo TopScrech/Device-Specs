@@ -13,8 +13,24 @@ struct HomeUsageBar: View {
         axis == .vertical
     }
     
-    var body: some View {
+    private var thickness: Double {
+#if os(tvOS)
+        16
+#else
+        8
+#endif
+    }
+    
+    private var track: Color {
+#if os(tvOS)
+        .primary.opacity(0.12)
+#else
         Color(.tertiarySystemFill)
+#endif
+    }
+    
+    var body: some View {
+        track
             .overlay(alignment: isVertical ? .bottom : .leading) {
                 LinearGradient(
                     colors: isVertical ? [.cyan, .blue] : [.indigo, .blue],
@@ -27,8 +43,8 @@ struct HomeUsageBar: View {
                     anchor: isVertical ? .bottom : .leading
                 )
             }
-            .clipShape(.rect(cornerRadius: isVertical ? 20 : 4, style: .continuous))
-            .frame(height: isVertical ? nil : 8)
+            .clipShape(.rect(cornerRadius: isVertical ? 20 : thickness / 2, style: .continuous))
+            .frame(height: isVertical ? nil : thickness)
             .animation(.smooth, value: value)
             .accessibilityElement()
             .accessibilityValue(Text(value, format: .percent.precision(.fractionLength(0))))

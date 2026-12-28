@@ -19,6 +19,10 @@ struct HomeCardLink<Label: View, Destination: View>: View {
             label()
                 .homeCard()
         }
+#if os(tvOS)
+        .buttonStyle(HomeCardButtonStyle())
+#else
         .buttonStyle(.plain)
+#endif
     }
 }

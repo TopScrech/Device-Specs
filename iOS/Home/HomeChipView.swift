@@ -16,12 +16,16 @@ struct HomeChipView: View {
         style = HomeChipStyle(family: family, tier: tier)
     }
     
+#if os(tvOS)
+    private let size = 200.0
+#else
     @ScaledMetric private var scaledSize = 120.0
     
     /// Capped so the tile still fits its card at large text sizes on narrow iPhones
     private var size: Double {
         min(scaledSize, 132)
     }
+#endif
     
     /// One string, so both lines always shrink together
     private var title: AttributedString {
