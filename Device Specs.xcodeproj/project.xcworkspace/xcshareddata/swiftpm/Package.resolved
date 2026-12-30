@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/TopScrech/FanControl-ad",
       "state" : {
-        "revision" : "431503bc14422e47e71c06e9b86670707e3adc3c",
-        "version" : "1.0.2"
+        "revision" : "465e68c450b21a20a1067a703b2c317507f91429",
+        "version" : "1.0.3"
       }
     },
     {
