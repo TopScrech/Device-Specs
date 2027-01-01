@@ -115,7 +115,9 @@ final class MemoryVM {
         var pageSize: vm_size_t = 0
         host_page_size(host, &pageSize)
         
-        let usedMemory = (UInt64(stats.active_count) + UInt64(stats.wire_count)) * UInt64(pageSize)
+        // Physical pages taken by the compressor, not the original size of the data in them
+        let usedPages = UInt64(stats.active_count) + UInt64(stats.wire_count) + UInt64(stats.compressor_page_count)
+        let usedMemory = min(usedPages * UInt64(pageSize), totalMemory)
         let freeMemory = totalMemory - usedMemory
         
         liveTotalRAM = formatBytes(totalMemory)
