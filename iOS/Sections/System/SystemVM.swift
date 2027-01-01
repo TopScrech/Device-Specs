@@ -50,12 +50,15 @@ final class SystemVM {
             .replacing(")", with: "")
     }
     
-    func fetchSystemUptime() {
-        let uptime = ProcessInfo.processInfo.systemUptime
-        systemUptime = timeFormatter(uptime)
+    /// Time the system has been awake since the last restart
+    func fetchSystemActiveTime() {
+        // Despite the name, it does not count the time spent asleep
+        let activeTime = ProcessInfo.processInfo.systemUptime
+        systemActiveTime = timeFormatter(activeTime)
     }
     
-    func fetchSystemActiveTime() {
+    /// Time since the last restart, including sleep
+    func fetchSystemUptime() {
         var bootTime = timeval()
         var mib = [CTL_KERN, KERN_BOOTTIME]
         var size = MemoryLayout<timeval>.stride
@@ -67,13 +70,14 @@ final class SystemVM {
         
         if result != 0 {
             perror("sysctl")
-            systemActiveTime = "Error fetching boot time"
+            systemUptime = "Error fetching boot time"
+            return
         }
         
         let bootDate = Date(timeIntervalSince1970: TimeInterval(bootTime.tv_sec))
-        let activeTimeInterval = Date().timeIntervalSince(bootDate)
+        let uptime = Date().timeIntervalSince(bootDate)
         
-        systemActiveTime = timeFormatter(activeTimeInterval)
+        systemUptime = timeFormatter(uptime)
     }
     
     private func timeFormatter(_ seconds: TimeInterval) -> String {
